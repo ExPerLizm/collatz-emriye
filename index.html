@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Collatz-Emriye v6.6 | Formel &amp; Spektral Doğrulama Paneli</title>
+  <title>Collatz-Emriye v6.6 | Formel &amp; Spektral DoÄŸrulama Paneli</title>
   <style>
     :root { --bg:#0b0f19; --card:#121829; --border:#1e293b; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --text:#e2e8f0; --muted:#94a3b8; }
     body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
@@ -28,7 +28,7 @@
   <div class="header">
     <div>
       <h1 style="margin:0;font-size:24px;">Collatz-Emriye <span style="color:var(--accent);">v6.6</span></h1>
-      <div id="subtitle" style="color:var(--muted);font-size:14px;">2-Adik Dinamikler, Lean 4 Formel Kanıt Zinciri ve RPF Spektral Analizi</div>
+      <div id="subtitle" style="color:var(--muted);font-size:14px;">2-Adik Dinamikler, Lean 4 Formel KanÄ±t Zinciri ve RPF Spektral Analizi</div>
     </div>
     <div class="lang-bar">
       <button class="active" onclick="setLang('tr', this)">TR</button>
@@ -41,40 +41,40 @@
     <div class="card">
       <span class="badge">LEAN 4 CERTIFIED (0 SORRY)</span>
       <h3 id="c1-title">Lemma L5.5: Mersenne Carry Kilidi</h3>
-      <p id="c1-desc" style="font-size:14px;color:var(--muted);">Her m &ge; 2 uzunluğundaki Mersenne kuyruğu (2^m - 1), üst bloktan alt bitlere taşma sızdırmadan tam m-1 adımda 1 (mod 4) frenleme noktasına çöker.</p>
+      <p id="c1-desc" style="font-size:14px;color:var(--muted);">Her m &ge; 2 uzunluÄŸundaki Mersenne kuyruÄŸu (2^m - 1), Ã¼st bloktan alt bitlere taÅŸma sÄ±zdÄ±rmadan tam m-1 adÄ±mda 1 (mod 4) frenleme noktasÄ±na Ã§Ã¶ker.</p>
       <code>T(K&middot;2^(m+1) + 2^m - 1) = (3K+1)&middot;2^m + 2^(m-1) - 1</code>
     </div>
     <div class="card">
       <span class="badge">Z3 128-BIT UNSAT</span>
-      <h3 id="c2-title">Çift-Adacıklı İzolasyon &amp; Rezervuar</h3>
-      <p id="c2-desc" style="font-size:14px;color:var(--muted);">Aralarında tek bir 0 biti (gap &ge; 1) bulunan Mersenne adacıkları birbirini kilitleyemez; kuyruk bitiminde v_2 &ge; 2 rezervuar boşalması tetiklenir.</p>
-      <code>r_ess &le; 0.8665 | Spektral Boşluk = 0.5379 (k=12)</code>
+      <h3 id="c2-title">Ã‡ift-AdacÄ±klÄ± Ä°zolasyon &amp; Rezervuar</h3>
+      <p id="c2-desc" style="font-size:14px;color:var(--muted);">AralarÄ±nda tek bir 0 biti (gap &ge; 1) bulunan Mersenne adacÄ±klarÄ± birbirini kilitleyemez; kuyruk bitiminde v_2 &ge; 2 rezervuar boÅŸalmasÄ± tetiklenir.</p>
+      <code>r_ess &le; 0.8665 | Spektral BoÅŸluk = 0.5379 (k=12)</code>
     </div>
     <div class="card">
       <span class="badge open">OPEN FRONTIER (L6)</span>
-      <h3 id="c3-title">L6 Cantor Kuyruğu Eşiği</h3>
-      <p id="c3-desc" style="font-size:14px;color:var(--muted);">Sıfır yoğunluklu 2-adik Cantor kümesinde (dim_H &approx; 0.94996) v_2 değerlerinin {2, 3} bandında kilitlenmesini dışlayan son kapanış katmanı.</p>
+      <h3 id="c3-title">L6 Cantor KuyruÄŸu EÅŸiÄŸi</h3>
+      <p id="c3-desc" style="font-size:14px;color:var(--muted);">SÄ±fÄ±r yoÄŸunluklu 2-adik Cantor kÃ¼mesinde (dim_H &approx; 0.94996) v_2 deÄŸerlerinin {2, 3} bandÄ±nda kilitlenmesini dÄ±ÅŸlayan son kapanÄ±ÅŸ katmanÄ±.</p>
       <code>&Delta;(3) = ln(3/4) &approx; -0.28768 &lt; 0</code>
     </div>
   </div>
   <div class="sim-box">
-    <h3 id="sim-title" style="margin-top:0;">Canlı Mersenne Kuyruk &amp; v2 Rezervuar Simülatörü</h3>
+    <h3 id="sim-title" style="margin-top:0;">CanlÄ± Mersenne Kuyruk &amp; v2 Rezervuar SimÃ¼latÃ¶rÃ¼</h3>
     <input type="text" id="seedInput" value="739125563391" />
     <button class="run" onclick="runSim()">Analiz Et</button>
-    <button class="run" style="background:#334155;color:#fff;" onclick="document.getElementById('seedInput').value='8159';runSim()">8159 (Çift Adacık)</button>
+    <button class="run" style="background:#334155;color:#fff;" onclick="document.getElementById('seedInput').value='8159';runSim()">8159 (Ã‡ift AdacÄ±k)</button>
     <button class="run" style="background:#334155;color:#fff;" onclick="document.getElementById('seedInput').value='739125563391';runSim()">739125563391 (m=12)</button>
-    <pre id="simOutput">Hazır. Bir başlangıç sayısı seçip "Analiz Et" butonuna basın.</pre>
+    <pre id="simOutput">HazÄ±r. Bir baÅŸlangÄ±Ã§ sayÄ±sÄ± seÃ§ip "Analiz Et" butonuna basÄ±n.</pre>
   </div>
   <footer>
-    <strong>Ergin Tekin</strong> (ExPerL) &bull; <a href="https://github.com/ergintekin/collatz-emriye" target="_blank">GitHub Repository</a> &bull; İletişim: <a href="mailto:ergin@outlook.com">ergin@outlook.com</a>
+    <strong>Ergin Tekin</strong> (ExPerL) &bull; <a href="https://github.com/ExPerLizm/collatz-emriye" target="_blank">GitHub Repository</a> &bull; Ä°letiÅŸim: <a href="mailto:ergin@outlook.com">ergin@outlook.com</a>
   </footer>
 </div>
 <script>
 const i18n = {
-  tr: { subtitle:"2-Adik Dinamikler, Lean 4 Formel Kanıt Zinciri ve RPF Spektral Analizi", c1Title:"Lemma L5.5: Mersenne Carry Kilidi", c1Desc:"Her m >= 2 uzunluğundaki Mersenne kuyruğu, üst bloktan alt bitlere taşma sızdırmadan tam m-1 adımda 1 (mod 4) frenleme noktasına çöker.", c2Title:"Çift-Adacıklı İzolasyon & Rezervuar", c2Desc:"Aralarında tek bir 0 biti (gap >= 1) bulunan Mersenne adacıkları birbirini kilitleyemez; kuyruk bitiminde v_2 >= 2 rezervuar boşalması tetiklenir.", c3Title:"L6 Cantor Kuyruğu Eşiği", c3Desc:"Sıfır yoğunluklu 2-adik Cantor kümesinde (dim_H ~ 0.94996) v_2 değerlerinin {2, 3} bandında kilitlenmesini dışlayan son kapanış katmanı.", simTitle:"Canlı Mersenne Kuyruk & v2 Rezervuar Simülatörü" },
+  tr: { subtitle:"2-Adik Dinamikler, Lean 4 Formel KanÄ±t Zinciri ve RPF Spektral Analizi", c1Title:"Lemma L5.5: Mersenne Carry Kilidi", c1Desc:"Her m >= 2 uzunluÄŸundaki Mersenne kuyruÄŸu, Ã¼st bloktan alt bitlere taÅŸma sÄ±zdÄ±rmadan tam m-1 adÄ±mda 1 (mod 4) frenleme noktasÄ±na Ã§Ã¶ker.", c2Title:"Ã‡ift-AdacÄ±klÄ± Ä°zolasyon & Rezervuar", c2Desc:"AralarÄ±nda tek bir 0 biti (gap >= 1) bulunan Mersenne adacÄ±klarÄ± birbirini kilitleyemez; kuyruk bitiminde v_2 >= 2 rezervuar boÅŸalmasÄ± tetiklenir.", c3Title:"L6 Cantor KuyruÄŸu EÅŸiÄŸi", c3Desc:"SÄ±fÄ±r yoÄŸunluklu 2-adik Cantor kÃ¼mesinde (dim_H ~ 0.94996) v_2 deÄŸerlerinin {2, 3} bandÄ±nda kilitlenmesini dÄ±ÅŸlayan son kapanÄ±ÅŸ katmanÄ±.", simTitle:"CanlÄ± Mersenne Kuyruk & v2 Rezervuar SimÃ¼latÃ¶rÃ¼" },
   en: { subtitle:"2-Adic Dynamics, Lean 4 Formal Proof Chain & RPF Spectral Analysis", c1Title:"Lemma L5.5: Mersenne Carry Lock", c1Desc:"Every m >= 2 Mersenne tail collapses in exactly m-1 steps to 1 (mod 4) with zero carry leakage from upper bits.", c2Title:"Double-Island Isolation & Reservoir", c2Desc:"Mersenne islands separated by a single 0-bit (gap >= 1) cannot lock each other; tail collapse triggers a guaranteed v_2 >= 2 discharge.", c3Title:"L6 Cantor Tail Closure Threshold", c3Desc:"Final closure layer targeting the zero-density 2-adic Cantor set (dim_H ~ 0.94996) where valuations remain bounded in {2, 3}.", simTitle:"Live Mersenne Tail & v2 Reservoir Simulator" },
-  de: { subtitle:"2-adische Dynamik, Lean-4-Beweiskette & RPF-Spektralanalyse", c1Title:"Lemma L5.5: Mersenne-Übertragssperre", c1Desc:"Jeder Mersenne-Block mit m >= 2 kollabiert in exakt m-1 Schritten auf 1 (mod 4) ohne Übertragsleck.", c2Title:"Doppelinsel-Isolation & Reservoir", c2Desc:"Durch ein 0-Bit getrennte Mersenne-Inseln (gap >= 1) blockieren sich nicht; am Ende folgt eine v_2 >= 2 Entladung.", c3Title:"L6 Cantor-Abschlussschwelle", c3Desc:"Letzte Abschlussebene für die 2-adische Cantor-Menge (dim_H ~ 0.94996) mit beschränkten v_2-Werten.", simTitle:"Live Mersenne- & v2-Reservoir-Simulator" },
-  ru: { subtitle:"2-адическая динамика, формальные доказательства Lean 4 и спектральный анализ RPF", c1Title:"Лемма L5.5: Барьер переноса Мерсенна", c1Desc:"Любой хвост Мерсенна при m >= 2 схлопывается ровно за m-1 шагов к 1 (mod 4) без утечки переноса.", c2Title:"Изоляция двойных островов и резервуар v2", c2Desc:"Острова Мерсенна, разделённые одним нулевым битом (gap >= 1), не блокируют друг друга и запускают сброс v_2 >= 2.", c3Title:"Порог замыкания Кантора L6", c3Desc:"Финальный слой замыкания для 2-адического множества Кантора (dim_H ~ 0.94996).", simTitle:"Симулятор хвостов Мерсенна и резервуара v2" }
+  de: { subtitle:"2-adische Dynamik, Lean-4-Beweiskette & RPF-Spektralanalyse", c1Title:"Lemma L5.5: Mersenne-Ãœbertragssperre", c1Desc:"Jeder Mersenne-Block mit m >= 2 kollabiert in exakt m-1 Schritten auf 1 (mod 4) ohne Ãœbertragsleck.", c2Title:"Doppelinsel-Isolation & Reservoir", c2Desc:"Durch ein 0-Bit getrennte Mersenne-Inseln (gap >= 1) blockieren sich nicht; am Ende folgt eine v_2 >= 2 Entladung.", c3Title:"L6 Cantor-Abschlussschwelle", c3Desc:"Letzte Abschlussebene fÃ¼r die 2-adische Cantor-Menge (dim_H ~ 0.94996) mit beschrÃ¤nkten v_2-Werten.", simTitle:"Live Mersenne- & v2-Reservoir-Simulator" },
+  ru: { subtitle:"2-Ğ°Ğ´Ğ¸Ñ‡ĞµÑĞºĞ°Ñ Ğ´Ğ¸Ğ½Ğ°Ğ¼Ğ¸ĞºĞ°, Ñ„Ğ¾Ñ€Ğ¼Ğ°Ğ»ÑŒĞ½Ñ‹Ğµ Ğ´Ğ¾ĞºĞ°Ğ·Ğ°Ñ‚ĞµĞ»ÑŒÑÑ‚Ğ²Ğ° Lean 4 Ğ¸ ÑĞ¿ĞµĞºÑ‚Ñ€Ğ°Ğ»ÑŒĞ½Ñ‹Ğ¹ Ğ°Ğ½Ğ°Ğ»Ğ¸Ğ· RPF", c1Title:"Ğ›ĞµĞ¼Ğ¼Ğ° L5.5: Ğ‘Ğ°Ñ€ÑŒĞµÑ€ Ğ¿ĞµÑ€ĞµĞ½Ğ¾ÑĞ° ĞœĞµÑ€ÑĞµĞ½Ğ½Ğ°", c1Desc:"Ğ›ÑĞ±Ğ¾Ğ¹ Ñ…Ğ²Ğ¾ÑÑ‚ ĞœĞµÑ€ÑĞµĞ½Ğ½Ğ° Ğ¿Ñ€Ğ¸ m >= 2 ÑÑ…Ğ»Ğ¾Ğ¿Ñ‹Ğ²Ğ°ĞµÑ‚ÑÑ Ñ€Ğ¾Ğ²Ğ½Ğ¾ Ğ·Ğ° m-1 ÑˆĞ°Ğ³Ğ¾Ğ² Ğº 1 (mod 4) Ğ±ĞµĞ· ÑƒÑ‚ĞµÑ‡ĞºĞ¸ Ğ¿ĞµÑ€ĞµĞ½Ğ¾ÑĞ°.", c2Title:"Ğ˜Ğ·Ğ¾Ğ»ÑÑ†Ğ¸Ñ Ğ´Ğ²Ğ¾Ğ¹Ğ½Ñ‹Ñ… Ğ¾ÑÑ‚Ñ€Ğ¾Ğ²Ğ¾Ğ² Ğ¸ Ñ€ĞµĞ·ĞµÑ€Ğ²ÑƒĞ°Ñ€ v2", c2Desc:"ĞÑÑ‚Ñ€Ğ¾Ğ²Ğ° ĞœĞµÑ€ÑĞµĞ½Ğ½Ğ°, Ñ€Ğ°Ğ·Ğ´ĞµĞ»Ñ‘Ğ½Ğ½Ñ‹Ğµ Ğ¾Ğ´Ğ½Ğ¸Ğ¼ Ğ½ÑƒĞ»ĞµĞ²Ñ‹Ğ¼ Ğ±Ğ¸Ñ‚Ğ¾Ğ¼ (gap >= 1), Ğ½Ğµ Ğ±Ğ»Ğ¾ĞºĞ¸Ñ€ÑƒÑÑ‚ Ğ´Ñ€ÑƒĞ³ Ğ´Ñ€ÑƒĞ³Ğ° Ğ¸ Ğ·Ğ°Ğ¿ÑƒÑĞºĞ°ÑÑ‚ ÑĞ±Ñ€Ğ¾Ñ v_2 >= 2.", c3Title:"ĞŸĞ¾Ñ€Ğ¾Ğ³ Ğ·Ğ°Ğ¼Ñ‹ĞºĞ°Ğ½Ğ¸Ñ ĞšĞ°Ğ½Ñ‚Ğ¾Ñ€Ğ° L6", c3Desc:"Ğ¤Ğ¸Ğ½Ğ°Ğ»ÑŒĞ½Ñ‹Ğ¹ ÑĞ»Ğ¾Ğ¹ Ğ·Ğ°Ğ¼Ñ‹ĞºĞ°Ğ½Ğ¸Ñ Ğ´Ğ»Ñ 2-Ğ°Ğ´Ğ¸Ñ‡ĞµÑĞºĞ¾Ğ³Ğ¾ Ğ¼Ğ½Ğ¾Ğ¶ĞµÑÑ‚Ğ²Ğ° ĞšĞ°Ğ½Ñ‚Ğ¾Ñ€Ğ° (dim_H ~ 0.94996).", simTitle:"Ğ¡Ğ¸Ğ¼ÑƒĞ»ÑÑ‚Ğ¾Ñ€ Ñ…Ğ²Ğ¾ÑÑ‚Ğ¾Ğ² ĞœĞµÑ€ÑĞµĞ½Ğ½Ğ° Ğ¸ Ñ€ĞµĞ·ĞµÑ€Ğ²ÑƒĞ°Ñ€Ğ° v2" }
 };
 function setLang(lang, btn) {
   document.querySelectorAll('.lang-bar button').forEach(b => b.classList.remove('active'));
@@ -91,18 +91,18 @@ function setLang(lang, btn) {
 }
 function runSim() {
   let raw = document.getElementById('seedInput').value.trim();
-  if (!/^\\d+$/.test(raw) || BigInt(raw) < 1n) { document.getElementById('simOutput').textContent = "Lütfen pozitif bir tam sayı girin."; return; }
+  if (!/^\\d+$/.test(raw) || BigInt(raw) < 1n) { document.getElementById('simOutput').textContent = "LÃ¼tfen pozitif bir tam sayÄ± girin."; return; }
   let n = BigInt(raw);
   while (n % 2n === 0n) n /= 2n;
   const start = n; let curr = n; let step = 0; let peak = n; let peakStep = 0;
-  let log = [`Başlangıç (Tek Çekirdek): ${start} | Binary: 0b${start.toString(2)}\\n`];
+  let log = [`BaÅŸlangÄ±Ã§ (Tek Ã‡ekirdek): ${start} | Binary: 0b${start.toString(2)}\\n`];
   while (curr !== 1n && step < 300) {
     step++; let val = 3n * curr + 1n; let v2 = 0n;
     while (val % 2n === 0n) { val /= 2n; v2++; }
     curr = val; if (curr > peak) { peak = curr; peakStep = step; }
-    if (step <= 15 || curr < start || curr === 1n) { log.push(`Adım ${String(step).padStart(2,'0')}: v2=${v2} -> ${curr} (0b${curr.toString(2).slice(-16)})`); }
+    if (step <= 15 || curr < start || curr === 1n) { log.push(`AdÄ±m ${String(step).padStart(2,'0')}: v2=${v2} -> ${curr} (0b${curr.toString(2).slice(-16)})`); }
   }
-  log.push(`\\nZirve: ${peak} (Adım ${peakStep}) | Toplam Syracuse Adımı: ${step}`);
+  log.push(`\\nZirve: ${peak} (AdÄ±m ${peakStep}) | Toplam Syracuse AdÄ±mÄ±: ${step}`);
   document.getElementById('simOutput').textContent = log.join('\\n');
 }
 </script>

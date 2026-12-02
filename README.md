@@ -1,4 +1,4 @@
-# Collatz-Emriye (v6.6) - 2-Adic Dynamics & Machine-Verified Proof Chain
+﻿# Collatz-Emriye (v6.6) - 2-Adic Dynamics & Machine-Verified Proof Chain
 
 **Author:** Ergin Tekin ([https://ergintekin.com.tr](https://ergintekin.com.tr) | ergin@outlook.com)
 
@@ -20,4 +20,5 @@ python verify_l6_spectral.py
 ```powershell
 .\RUN_ALL.ps1
 ```
+
 
