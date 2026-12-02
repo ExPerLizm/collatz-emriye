@@ -251,14 +251,14 @@ function pickSeed(v) {
 
 function runSim() {
   const raw = document.getElementById('seedInput').value.trim();
-  if (!/^\\d+$/.test(raw) || BigInt(raw) < 1n) {
+  if (!/^\d+$/.test(raw) || BigInt(raw) < 1n) {
     document.getElementById('simOut').textContent = "Lütfen pozitif bir tam sayı girin.";
     return;
   }
   let n = BigInt(raw);
   while (n % 2n === 0n) n /= 2n;
   const start = n; let curr = n; let step = 0; let peak = n; let peakStep = 0; let totalV2 = 0n;
-  const out = [`Tek Çekirdek (Odd Seed): ${start} | Binary: 0b${start.toString(2)}\\n`];
+  const out = [`Tek Çekirdek (Odd Seed): ${start} | Binary: 0b${start.toString(2)}\n`];
   while (curr !== 1n && step < 400) {
     step++;
     let val = 3n * curr + 1n;
@@ -273,8 +273,8 @@ function runSim() {
     }
   }
   const avgV2 = step > 0 ? (Number(totalV2) / step).toFixed(4) : "0";
-  out.push(`\\nZirve: ${peak} (Adım ${peakStep}) | Toplam Adım: ${step} | Ortalama v2: ${avgV2} (Teorik Eşik: > 1.5850)`);
-  document.getElementById('simOut').textContent = out.join('\\n');
+  out.push(`\nZirve: ${peak} (Adım ${peakStep}) | Toplam Adım: ${step} | Ortalama v2: ${avgV2} (Teorik Eşik: > 1.5850)`);
+  document.getElementById('simOut').textContent = out.join('\n');
 }
 
 const defaultNotes = [
