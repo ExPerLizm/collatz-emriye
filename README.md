@@ -16,3 +16,8 @@ lean CollatzEmriye_L5_5.lean
 python verify_l5_5.py
 python verify_l6_spectral.py
 ```
+### One-Command Full Audit (Windows PowerShell)
+```powershell
+.\RUN_ALL.ps1
+```
+
