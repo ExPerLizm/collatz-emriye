@@ -7,7 +7,7 @@
   <meta name="description" content="Collatz–Emriye v6.8: 2-adik dinamikler, Lean 4 formel kanıt zinciri (L1–L6), Z3 128-bit sembolik doğrulama ve RPF spektral analizi." />
   <style>
     :root {
-      --bg: #090d16; --card: #111827; --card-alt: #0f172a; --border: #1e293b;
+      --bg: #090d16; --card: #111827; --border: #1e293b;
       --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --text: #f1f5f9; --muted: #94a3b8;
     }
     * { box-sizing: border-box; }
@@ -38,7 +38,7 @@
     button.btn-sec { background: #1e293b; color: var(--text); border: 1px solid #334155; padding: 9px 13px; border-radius: 8px; cursor: pointer; font-size: 13px; }
     pre { background: #070b14; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 14px; overflow-x: auto; font-size: 13px; color: #cbd5e1; max-height: 360px; }
     .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 24px; }
-    .guest-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
+    .guest-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto; }
     .guest-item { background: #070b14; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
     .guest-item small { color: var(--accent); display: block; margin-bottom: 3px; }
     footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
@@ -135,7 +135,7 @@
     </div>
 
     <div class="panel" style="margin-top:0;">
-      <h2 id="t-guest-h">Araştırma Notları &amp; Ziyaretçi Defteri</h2>
+      <h2 id="t-guest-h">Araştırma Notları &amp; Ziyaretçi Defteri <span id="dbBadge" style="font-size:11px;color:var(--ok);font-weight:600;"></span></h2>
       <div class="controls" style="flex-direction:column;align-items:stretch;">
         <input type="text" id="gName" style="width:100%;" placeholder="Adınız / Kurum" />
         <textarea id="gMsg" rows="2" placeholder="Notunuz veya test ettiğiniz başlangıç değeri..."></textarea>
@@ -240,7 +240,7 @@ function setLang(l, btn) {
   document.getElementById('t-run-btn').textContent = t.run;
   document.getElementById('t-repo-h').textContent = t.repoh;
   document.getElementById('t-repo-p').textContent = t.repop;
-  document.getElementById('t-guest-h').textContent = t.guesth;
+  document.getElementById('t-guest-h').childNodes[0].textContent = t.guesth + " ";
   document.getElementById('t-guest-btn').textContent = t.guestb;
 }
 
@@ -280,18 +280,50 @@ function runSim() {
 const defaultNotes = [
   { name: "Ergin Tekin (ExPerL)", msg: "v6.8 çekirdeği Lean 4 (0 sorry) ve Z3 128-bit sembolik doğrulama ile mühürlendi.", date: "2026-12-02" }
 ];
-function renderGuests() {
-  const saved = JSON.parse(localStorage.getItem('ce_guests_v68') || 'null') || defaultNotes;
-  const el = document.getElementById('guestList');
-  el.innerHTML = saved.map(x => `<div class="guest-item"><small>${x.name} &bull; ${x.date}</small>${x.msg}</div>`).join('');
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-function addGuestNote() {
+async function renderGuests() {
+  const el = document.getElementById('guestList');
+  const badge = document.getElementById('dbBadge');
+  let list = null;
+  try {
+    const res = await fetch('api.php?action=list', { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && Array.isArray(data.notes)) {
+        list = data.notes;
+        badge.textContent = data.source === 'mysql' ? '[MySQL Live]' : '[Server Sync]';
+      }
+    }
+  } catch (e) {}
+  if (!list || list.length === 0) {
+    list = JSON.parse(localStorage.getItem('ce_guests_v68') || 'null') || defaultNotes;
+  }
+  el.innerHTML = list.map(x => {
+    const seedTag = x.seed_val ? ` &bull; Seed: ${escHtml(x.seed_val)}` : '';
+    return `<div class="guest-item"><small>${escHtml(x.name || 'Misafir')} &bull; ${escHtml(x.date || '')}${seedTag}</small>${escHtml(x.msg || '')}</div>`;
+  }).join('');
+}
+async function addGuestNote() {
   const name = document.getElementById('gName').value.trim() || "Misafir Araştırmacı";
   const msg = document.getElementById('gMsg').value.trim();
+  const seed = document.getElementById('seedInput').value.trim();
   if (!msg) return;
-  const saved = JSON.parse(localStorage.getItem('ce_guests_v68') || 'null') || defaultNotes;
-  saved.unshift({ name, msg, date: new Date().toISOString().slice(0, 10) });
-  localStorage.setItem('ce_guests_v68', JSON.stringify(saved));
+  let sent = false;
+  try {
+    const res = await fetch('api.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, msg, seed })
+    });
+    if (res.ok) sent = true;
+  } catch (e) {}
+  if (!sent) {
+    const saved = JSON.parse(localStorage.getItem('ce_guests_v68') || 'null') || defaultNotes;
+    saved.unshift({ name, msg, seed_val: seed, date: new Date().toISOString().slice(0, 10) });
+    localStorage.setItem('ce_guests_v68', JSON.stringify(saved));
+  }
   document.getElementById('gMsg').value = "";
   renderGuests();
 }
