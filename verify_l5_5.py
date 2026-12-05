@@ -10,7 +10,7 @@ FAIL_LEDGER_PATH = "`FAIL_LEDGER.md"
 
 
 def log_result(filename: str, entry: str):
-    os.makedirs(os.path.dirname(filename), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(filename)), exist_ok=True)
     with open(filename, "a", encoding="utf-8") as f:
         f.write(entry + "\n")
 
