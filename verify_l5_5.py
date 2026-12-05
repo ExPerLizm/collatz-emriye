@@ -6,7 +6,7 @@ from z3 import (
 )
 
 LEDGER_PATH = "LEDGER.md"
-FAIL_LEDGER_PATH = r"C:\Gemini-Ekip\FAIL_LEDGER.md"
+FAIL_LEDGER_PATH = "`FAIL_LEDGER.md"
 
 
 def log_result(filename: str, entry: str):
