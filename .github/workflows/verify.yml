@@ -1,0 +1,46 @@
+name: Collatz-Emriye Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Z3 & NumPy
+        run: |
+          python -m pip install --upgrade pip
+          pip install z3-solver numpy
+
+      - name: Run Symbolic Z3 & RPF Spectral Verifiers
+        run: |
+          python verify_l5_5.py
+          python verify_l6_spectral.py
+          python verify_l6_cantor.py
+          python verify_l6_multistep_decay.py
+          python verify_l6_pointwise.py
+          python verify_l6_energy.py
+
+      - name: Verify SHA256SUMS.txt Cryptographic Seal
+        run: |
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Install Lean 4 (elan) & Compile Formal Theorems
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:stable
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          $HOME/.elan/bin/lean CollatzEmriye_L5_5.lean
+          $HOME/.elan/bin/lean CollatzEmriye_L6_Cantor.lean
+          $HOME/.elan/bin/lean CollatzEmriye_L6_Energy.lean
