@@ -1,7 +1,7 @@
 import datetime
 from z3 import BitVec, BitVecVal, Solver, unsat, ZeroExt, Extract, LShR, Or
 
-LEDGER_PATH = r'C:\Gemini-Ekip\LEDGER.md'
+LEDGER_PATH = 'LEDGER.md'
 
 def full_syracuse_step_fixed_v2(x_bv, v2_val):
     w = x_bv.size() + 6

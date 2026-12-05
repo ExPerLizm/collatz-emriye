@@ -1,7 +1,7 @@
 import datetime
 from z3 import BitVec, BitVecVal, Solver, unsat, ZeroExt, Extract, LShR, UGT, UGE
 
-LEDGER_PATH = r'C:\Gemini-Ekip\LEDGER.md'
+LEDGER_PATH = 'LEDGER.md'
 
 def verify_pointwise_corridor_descent(bit_width=128):
     '''

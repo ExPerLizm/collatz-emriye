@@ -1,11 +1,11 @@
-﻿import os
+import os
 import datetime
 from z3 import (
     BitVec, BitVecVal, Solver, unsat, sat,
     ZeroExt, Extract, LShR
 )
 
-LEDGER_PATH = r"C:\Gemini-Ekip\LEDGER.md"
+LEDGER_PATH = "LEDGER.md"
 FAIL_LEDGER_PATH = r"C:\Gemini-Ekip\FAIL_LEDGER.md"
 
 

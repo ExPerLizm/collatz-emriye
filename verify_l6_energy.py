@@ -2,7 +2,7 @@ import datetime
 import math
 from z3 import BitVec, BitVecVal, Solver, unsat, ZeroExt, Extract, LShR, UGT, UGE
 
-LEDGER_PATH = r'C:\Gemini-Ekip\LEDGER.md'
+LEDGER_PATH = 'LEDGER.md'
 
 def min_required_v2(m: int) -> int:
     return math.floor(m * math.log2(1.5) + math.log2(3)) + 1

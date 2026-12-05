@@ -2,7 +2,7 @@ import datetime
 import numpy as np
 from fractions import Fraction
 
-LEDGER_PATH = r"C:\Gemini-Ekip\LEDGER.md"
+LEDGER_PATH = "LEDGER.md"
 
 
 def build_truncated_rpf_matrix(k: int, s_param: float = 0.5) -> np.ndarray:

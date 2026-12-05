@@ -2,7 +2,7 @@ import datetime
 from fractions import Fraction
 from z3 import BitVec, BitVecVal, Solver, unsat, ZeroExt, Extract, LShR, Or
 
-LEDGER_PATH = r'C:\Gemini-Ekip\LEDGER.md'
+LEDGER_PATH = 'LEDGER.md'
 
 def verify_mod16_safe_corridor(bit_width=128):
     '''
