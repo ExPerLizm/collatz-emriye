@@ -24,7 +24,7 @@ jobs:
 
       - name: Run Symbolic Z3 & RPF Spectral Verifiers
         run: |
-          ls -la
+          set -e
           for f in verify_*.py; do
             echo "=== Running $f ==="
             python "$f"
