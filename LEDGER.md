@@ -225,3 +225,43 @@
 ## L6-D True Syracuse Contraction (`3^m < 2^v_sum`) on Structured Zero-Measure Families (`test_l6_d_nullset_energy.py`)
 - Corrected `3^m < 2^v_sum` aligns with `first_cur < seed` across all tested terms: on `2^a - 1` (`a = 5..21` odd), both trigger at the same step (`35` for `31`, `9` for `127`, `11` for `511`, `63` for `131071` with `peak/seed = 3994.84`).
 - On `2^a + 1` (`a = 4..20` even) and `2^a - 3` (`a = 5..21` odd), `first_m(3^m < 2^v_sum) = 1` and `first_cur < seed = 1` hold on the first odd step, while subsequent excursions still reach `peak/seed = 11.97` (`257`) and `998.71` (`524285`); general `a -> inf` closure remains open.
+
+## Full Update Sync (3^m < 2^v2_sum Corrected Hit Rates & v6.8 Audit Baseline)
+- Corrected `l6_b_remodel.py` contraction rates (`3^m < 2^v2_sum` on 2000 odd seeds): `m=1: 1000/2000 (0.5000)`, `m=2: 1000/2000 (0.5000)`, `m=3: 1375/2000 (0.6875)`, `m=4: 1315/2000 (0.6575)`, `m=5: 1549/2000 (0.7745)`, `m=6: 1496/2000 (0.7480)`.
+- Verified components: L5.5 binary block identity, mod-16 valuation split (`3/4` inside `x == 1 (mod 4)` corridor vs `3/8` across all odd residues), L6-C (`x > 1, x == 1 (mod 4) => (3x+1)/4 < x`), L6-D (`3^m < 2^v2_sum` aligned with `first_cur < seed` across `2^a - 1`, `2^a + 1`, `2^a - 3` sample families), and `v6.8` alignment across `README.md` and `PROOFS.md`.
+- Open closures: conditional corridor/escape measure bounds across arbitrary `L`, infinite-family exclusion for zero-measure sets, and analytical operator bridge for `r_ess <= 0.8665` (fixed spec parameter; DOI `10.5281/zenodo.24748812`).
+
+## [2026-12-06 08:37:51] Z3 Symbolic Proof Certified: Lemma L5.5 (v6.6)
+- [CERTIFIED - UNSAT] L5.5-K1 Tekil Mersenne -> 1 (mod 4) Cokusu (128-bit, m=17)
+- [CERTIFIED - UNSAT] L5.5-K2 Cift-Adacikli Blok Tampon Izolasyonu (128-bit, a=5, b=7)
+- [CERTIFIED - UNSAT] L5.5-K3 v2 Rezervuar Bosalma Garantisi (128-bit, m=12)
+
+## [2026-12-06 08:37:54] L6 RPF Spectral Contraction & FC-SPEC-12 Audit (v6.6)
+- Derinlik k= 8 (Durum= 128) | |lambda_1|=0.547029 | |lambda_2|=0.001485 | Spektral Bosluk=0.545543
+- Derinlik k=10 (Durum= 512) | |lambda_1|=0.546932 | |lambda_2|=0.002605 | Spektral Bosluk=0.544327
+- Derinlik k=12 (Durum=2048) | |lambda_1|=0.546920 | |lambda_2|=0.009042 | Spektral Bosluk=0.537878
+- Status: L5.5 Carry Isolation verified; r_ess <= 1733/2000 [fixed spec parameter; not derived analytically].
+
+## [2026-12-06 08:38:22] L6-B Multi-Step Cantor Cylinder Measure Decay (Exact Rational)
+- Adim L= 1 | Kacis Olcusu mu(E_L) <= 3/8 (~ 3.75000000e-01)
+- Adim L= 2 | Kacis Olcusu mu(E_L) <= 9/64 (~ 1.40625000e-01)
+- Adim L= 3 | Kacis Olcusu mu(E_L) <= 27/512 (~ 5.27343750e-02)
+- Adim L= 4 | Kacis Olcusu mu(E_L) <= 81/4096 (~ 1.97753906e-02)
+- Adim L= 5 | Kacis Olcusu mu(E_L) <= 243/32768 (~ 7.41577148e-03)
+- Adim L= 6 | Kacis Olcusu mu(E_L) <= 729/262144 (~ 2.78091431e-03)
+- Adim L= 7 | Kacis Olcusu mu(E_L) <= 2187/2097152 (~ 1.04284286e-03)
+- Adim L= 8 | Kacis Olcusu mu(E_L) <= 6561/16777216 (~ 3.91066074e-04)
+- Adim L= 9 | Kacis Olcusu mu(E_L) <= 19683/134217728 (~ 1.46649778e-04)
+- Adim L=10 | Kacis Olcusu mu(E_L) <= 59049/1073741824 (~ 5.49936667e-05)
+- Adim L=11 | Kacis Olcusu mu(E_L) <= 177147/8589934592 (~ 2.06226250e-05)
+- Adim L=12 | Kacis Olcusu mu(E_L) <= 531441/68719476736 (~ 7.73348438e-06)
+
+## [2026-12-06 08:38:22] L6-C Pointwise Well-Founded Descent Certified
+- [2026-12-06 08:38:22] [CERTIFIED - UNSAT] L6-C Pointwise Strict Descent (128-bit): For all x > 1 in Cantor corridor, T(x) < x strictly.
+
+## [2026-12-06 08:38:23] L6-D Climb-Discharge Block Energy Certified (v6.8)
+- [CERTIFIED - UNSAT] Tirmanis m= 1 -> Esik v2>= 3 bosalmasi ile 128-bit kesin daralma (out < n).
+- [CERTIFIED - UNSAT] Tirmanis m= 2 -> Esik v2>= 3 bosalmasi ile 128-bit kesin daralma (out < n).
+- [CERTIFIED - UNSAT] Tirmanis m= 3 -> Esik v2>= 4 bosalmasi ile 128-bit kesin daralma (out < n).
+- [CERTIFIED - UNSAT] Tirmanis m= 5 -> Esik v2>= 5 bosalmasi ile 128-bit kesin daralma (out < n).
+- [CERTIFIED - UNSAT] Tirmanis m=12 -> Esik v2>= 9 bosalmasi ile 128-bit kesin daralma (out < n).
