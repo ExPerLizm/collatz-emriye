@@ -221,3 +221,7 @@
 - Mod-16 split confirmed: `x == 1 (mod 4)` classes `{1, 5, 9, 13}` yield `v_2 in {2, 3}` at rate `3/4` inside the corridor (`3/8` across all odd residues) and `v_2 >= 4` at rate `1/4`.
 - Conditional corridor measure `mu(C_L)` (`1/2, 3/8, 5/16, 7/32, 5/32, 7/64` for `L=1..6`) diverges from naive `(3/4)^L`; repeated `v_2 >= 4` measure `mu(D_L)` is `1/4` at `L=1` and `0` for `L=2..6` in the `2^(L+2)` cylinder check.
 - `L6-D` contraction condition `3^(m+1) < 2^(m+v2_sum)` holds on `500/2000` (`m=1`), `1500/2000` (`m=2`), `1750/2000` (`m=3`), and `2000/2000` (`m=4..6`) odd seeds in the sample window; general `n >= 1` / asymptotic closure remains open.
+
+## L6-D True Syracuse Contraction (`3^m < 2^v_sum`) on Structured Zero-Measure Families (`test_l6_d_nullset_energy.py`)
+- Corrected `3^m < 2^v_sum` aligns with `first_cur < seed` across all tested terms: on `2^a - 1` (`a = 5..21` odd), both trigger at the same step (`35` for `31`, `9` for `127`, `11` for `511`, `63` for `131071` with `peak/seed = 3994.84`).
+- On `2^a + 1` (`a = 4..20` even) and `2^a - 3` (`a = 5..21` odd), `first_m(3^m < 2^v_sum) = 1` and `first_cur < seed = 1` hold on the first odd step, while subsequent excursions still reach `peak/seed = 11.97` (`257`) and `998.71` (`524285`); general `a -> inf` closure remains open.
