@@ -1,8 +1,352 @@
-<!DOCTYPE html> <html lang="tr"> <head>   <meta charset="UTF-8" />   <meta name="viewport" content="width=device-width, initial-scale=1.0" />   <title>CollatzÔÇôEmriye v6.8 | Collatz Varsayımı (3n+1) 2-Adik &amp; Formel Analiz</title>   <meta name="description" content="CollatzÔÇôEmriye v6.8: 2-adik dinamikler, Lean 4 formel kan─▒t zinciri (L1ÔÇôL6), Z3 128-bit sembolik do─şrulama ve RPF spektral analizi." />   <style>     :root {       --bg: #090d16; --card: #111827; --border: #1e293b;       --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --text: #f1f5f9; --muted: #94a3b8;     }     * { box-sizing: border-box; }     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }     .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 48px; }     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }     .brand h1 { margin: 0; font-size: 26px; letter-spacing: -0.3px; }     .brand span { color: var(--accent); }     .brand p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }     .langs { display: flex; gap: 6px; }     .langs button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 7px 13px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }     .langs button.active { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.08); }     .status-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }     .pill { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--muted); }     .pill strong { color: var(--ok); }     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 20px; }     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }     .badge { display: inline-block; width: fit-content; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(34,197,94,0.14); color: var(--ok); font-weight: 700; margin-bottom: 8px; }     .card h3 { margin: 0 0 8px; font-size: 17px; }     .card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }     .formula { background: #070b14; border: 1px solid var(--border); padding: 8px 10px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: #bae6fd; overflow-x: auto; }     .panel { margin-top: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }     .panel h2 { margin: 0 0 12px; font-size: 19px; }     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }     input[type="text"], textarea { background: #070b14; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 14px; }     input[type="text"] { font-family: ui-monospace, monospace; width: 220px; }     button.btn { background: var(--accent); color: #04101d; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13.5px; }     button.btn-sec { background: #1e293b; color: var(--text); border: 1px solid #334155; padding: 9px 13px; border-radius: 8px; cursor: pointer; font-size: 13px; }     pre { background: #070b14; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 14px; overflow-x: auto; font-size: 13px; color: #cbd5e1; max-height: 360px; }     .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 24px; }     .guest-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto; }     .guest-item { background: #070b14; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; }     .guest-item small { color: var(--accent); display: block; margin-bottom: 3px; }     footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }     a { color: var(--accent); text-decoration: none; }   </style> </head> <body> <div class="wrap">   <header>     <div class="brand">       <h1>CollatzÔÇôEmriye <span>v6.8</span></h1>       <p id="t-sub">Collatz Varsayımı (3n+1): 2-Adik Dinamikler, Lean 4 Formel Kan─▒t Zinciri &amp; Z3 Do─şrulama</p>     </div>     <div class="langs">       <button class="active" onclick="setLang('tr', this)">TR</button>       <button onclick="setLang('en', this)">EN</button>       <button onclick="setLang('de', this)">DE</button>       <button onclick="setLang('ru', this)">RU</button>     </div>   </header>    <div class="status-strip">     <div class="pill">Lean 4 Kernel: <strong>0 Sorry / 0 Error</strong></div>     <div class="pill">Z3 SMT Audit: <strong>128-Bit UNSAT Certified</strong></div>     <div class="pill">RPF Spectral Gap (k=12): <strong>0.5379 (r_ess &le; 0.8665)</strong></div>     <div class="pill">Cantor Decay: <strong>L6-B Conditional: L6-E2 (5/8, 3/5, 7/12, 5/7) &amp; v₂(3x+1)=1: (1/2)^L</strong></div>   </div>    <div class="grid">     <div class="card">       <div>         <span class="badge">L5.5 &bull; LEAN 4 + Z3</span>         <h3 id="t-c1-h">Mersenne Kuyruk &amp; Carry Kilidi</h3>         <p id="t-c1-p">m &ge; 2 uzunlu─şundaki her ard─▒┼ş─▒k 1 kuyru─şu, ├╝st bloktan alt bitlere ta┼şma s─▒zd─▒rmadan tam m-1 ad─▒mda 1 (mod 4) frenine ├ğ├Âker.</p>       </div>       <div class="formula">T(K&middot;2^(m+1) + 2^m - 1) = (3K+1)&middot;2^m + 2^(m-1) - 1</div>     </div>      <div class="card">       <div>         <span class="badge">L6-A / L6-B &bull; MEASURE DECAY</span>         <h3 id="t-c2-h">Mod-16 B├Âl├╝mleme &amp; Cantor Daralmas─▒</h3>         <p id="t-c2-p">v_2 &ge; 4 rezervuar patlamas─▒ndan (5 mod 16) ka├ğabilen koridorun 2-adik ├Âl├ğ├╝s├╝ L ad─▒mda L6-B koşullu çarpımı (5/8, 3/5, 7/12, 5/7; v₂(3x+1)=1 için (1/2)^L) h─▒z─▒yla s─▒f─▒ra daral─▒r.</p>       </div>       <div class="formula">v_2 in {2,3} &lt;=&gt; x in {1, 9, 13} (mod 16)</div>     </div>      <div class="card">       <div>         <span class="badge">L6-C &bull; WELL-FOUNDED DESCENT</span>         <h3 id="t-c3-h">Noktasal Kesin Azalma Kilidi</h3>         <p id="t-c3-p">Cantor koridorundaki (x &equiv; 1 mod 4, x &gt; 1) her pozitif tam say─▒ i├ğin bir sonraki ad─▒m kesinlikle daha k├╝├ğ├╝kt├╝r.</p>       </div>       <div class="formula">(3x + 1) / 4 &lt; x &nbsp;(&forall; x &gt; 1, x &equiv; 1 mod 4)</div>     </div>      <div class="card">       <div>         <span class="badge">L6-D &bull; BLOCK ENERGY</span>         <h3 id="t-c4-h">T─▒rman─▒┼şÔÇôBo┼şalma Enerji Dengesi</h3>         <p id="t-c4-p">m ad─▒ml─▒k Mersenne t─▒rman─▒┼ş─▒n─▒n ard─▒ndan gelen v_2 bo┼şalmas─▒, 3^(m+1) &lt; 2^(m+v_2) e┼şi─şinde net enerji kayb─▒ sa─şlar.</p>       </div>       <div class="formula">Delta(3) = ln(3/4) &approx; -0.28768 &lt; 0</div>     </div>   </div>    <div class="panel">     <h2 id="t-sim-h">Canl─▒ 2-Adik Y├Âr├╝nge, Mersenne &amp; v2 Rezervuar Sim├╝lat├Âr├╝</h2>     <div class="controls">       <input type="text" id="seedInput" value="57" placeholder="Ba┼şlang─▒├ğ say─▒s─▒..." />       <button class="btn" id="t-run-btn" onclick="runSim()">Analiz Et</button>       <button class="btn-sec" onclick="pickSeed('27')">27</button>       <button class="btn-sec" onclick="pickSeed('57')">57</button>       <button class="btn-sec" onclick="pickSeed('77')">77</button>       <button class="btn-sec" onclick="pickSeed('37')">37</button>       <button class="btn-sec" onclick="pickSeed('8159')">8159 (├çift Adac─▒k)</button>       <button class="btn-sec" onclick="pickSeed('739125563391')">739125563391 (m=12)</button>     </div>     <pre id="simOut">Sim├╝lasyon haz─▒r. Bir ├ğekirdek say─▒ se├ğin veya kendi say─▒n─▒z─▒ girin.</pre>   </div>    <div class="two-col">     <div class="panel" style="margin-top:0;">       <h2 id="t-repo-h">A├ğ─▒k Kaynak Do─şrulama Dosyalar─▒ (7/7 Certified)</h2>       <p id="t-repo-p" style="font-size:13.5px;color:var(--muted);">T├╝m Lean 4 teorem dosyalar─▒, Z3 128-bit sembolik taray─▒c─▒lar─▒ ve RPF spektral denetim betikleri GitHub ├╝zerinde a├ğ─▒k eri┼şimlidir:</p>       <ul style="font-size:13.5px;padding-left:18px;color:#cbd5e1;">         <li><strong>CollatzEmriye_L5_5.lean</strong> ÔÇö Mersenne kuyruk erimesi &amp; carry izolasyonu</li>         <li><strong>CollatzEmriye_L6_Cantor.lean</strong> ÔÇö Mod-8/16 b├Âl├╝mleme &amp; noktasal azalma</li>         <li><strong>CollatzEmriye_L6_Energy.lean</strong> ÔÇö Blok enerji daralma e┼şi─şi</li>         <li><strong>verify_l5_5.py / verify_l6_*.py</strong> ÔÇö Z3 SMT &amp; RPF spektral denetleyiciler</li>         <li><strong>RUN_ALL.ps1</strong> ÔÇö Tek komutluk 7/7 tam do─şrulama orkestrat├Âr├╝</li>       </ul>       <a class="btn" style="display:inline-block;margin-top:8px;" href="https://github.com/ExPerLizm/collatz-emriye" target="_blank">GitHub: ExPerLizm/collatz-emriye &rarr;</a>     </div>      <div class="panel" style="margin-top:0;">       <h2 id="t-guest-h">Ara┼şt─▒rma Notlar─▒ &amp; Ziyaret├ği Defteri <span id="dbBadge" style="font-size:11px;color:var(--ok);font-weight:600;"></span></h2>       <div class="controls" style="flex-direction:column;align-items:stretch;">         <input type="text" id="gName" style="width:100%;" placeholder="Ad─▒n─▒z / Kurum" />         <textarea id="gMsg" rows="2" placeholder="Notunuz veya test etti─şiniz ba┼şlang─▒├ğ de─şeri..."></textarea>         <button class="btn" id="t-guest-btn" onclick="addGuestNote()">Not Ekle</button>       </div>       <div class="guest-list" id="guestList"></div>     </div>   </div>    <footer>     <div>&copy; 2026 <strong>Ergin Tekin</strong> &middot; CollatzÔÇôEmriye v6.8 &middot; <a href="https://doi.org/10.5281/zenodo.24748812" target="_blank">DOI: 10.5281/zenodo.24748812</a></div>     <div>─░leti┼şim / Contact: <a href="mailto:ergin@outlook.com">ergin@outlook.com</a> &bull; <a href="https://github.com/ExPerLizm/collatz-emriye" target="_blank">GitHub</a></div>   <!-- L6-B Conditional Model & Open Boundaries (Aligned with CollatzEmriye_L6_B.lean) -->
-<div class="card" id="l6b-status-card" style="margin-top:16px;">
-  <div><span class="badge">L6-B / L6-E2 / Açık Sınırlar</span></div>
-  <h3>L6-B Koşullu Geçiş Çerçevesi ve Açık Araştırma Sınırları</h3>
-  <p>Eski sabit (3/8)^L kaçış ölçüsü iddiası kanıtlanmış sonuçlardan çıkarılmıştır. Bunun yerine <strong>L6-E2</strong> koşullu adım oranlarındaki değişkenlik (<code>5/8, 3/5, 7/12, 5/7</code>) ve <code>v₂(3x+1)=1</code> alt-koridorundaki <code>(1/2)^L</code> silindir ölçeği temel alınır.</p>
-  <p><strong>Açık Sınırlar:</strong> Genel <code>L6-B</code> kapanışı, genel sayılar için <code>L6-E1</code> koridor dışı analizi ve <code>RPF</code> spektral sınırı analitik kanıt tamamlanana kadar açık problem statüsündedir; çekirdek iskelet <code>CollatzEmriye_L6_B.lean</code> dosyasında <code>0 sorry</code> ve açık aksiyom görünürlüğü ile yer alır.</p>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collatz–Emriye v6.8 | Collatz Varsayımı (3n+1) 2-Adik &amp; Formel Analiz</title>
+  <meta name="description" content="Collatz–Emriye v6.8: 2-adik dinamikler, Lean 4 formel kanıt zinciri (L1–L6), Z3 128-bit sembolik doğrulama ve RPF spektral analizi." />
+  <style>
+    :root {
+      --bg: #090d16; --card: #111827; --border: #1e293b;
+      --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --text: #f1f5f9; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 48px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+    .brand h1 { margin: 0; font-size: 26px; letter-spacing: -0.3px; }
+    .brand span { color: var(--accent); }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .langs { display: flex; gap: 6px; }
+    .langs button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 7px 13px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .langs button.active { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.08); }
+    .status-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .pill { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--muted); }
+    .pill strong { color: var(--ok); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; width: fit-content; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(34,197,94,0.14); color: var(--ok); font-weight: 700; margin-bottom: 8px; }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+    .formula { background: #070b14; border: 1px solid var(--border); padding: 8px 10px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: #bae6fd; overflow-x: auto; }
+    .panel { margin-top: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .panel h2 { margin: 0 0 12px; font-size: 19px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="text"], textarea { background: #070b14; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+    input[type="text"] { font-family: ui-monospace, monospace; width: 220px; }
+    button.btn { background: var(--accent); color: #04101d; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13.5px; }
+    button.btn-sec { background: #1e293b; color: var(--text); border: 1px solid #334155; padding: 9px 13px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    pre { background: #070b14; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 14px; overflow-x: auto; font-size: 13px; color: #cbd5e1; max-height: 360px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 24px; }
+    .guest-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto; }
+    .guest-item { background: #070b14; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+    .guest-item small { color: var(--accent); display: block; margin-bottom: 3px; }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Collatz–Emriye <span>v6.8</span></h1>
+      <p id="t-sub">Collatz Varsayımı (3n+1): 2-Adik Dinamikler, Lean 4 Formel Kanıt Zinciri &amp; Z3 Doğrulama</p>
+    </div>
+    <div class="langs">
+      <button class="active" onclick="setLang('tr', this)">TR</button>
+      <button onclick="setLang('en', this)">EN</button>
+      <button onclick="setLang('de', this)">DE</button>
+      <button onclick="setLang('ru', this)">RU</button>
+    </div>
+  </header>
+
+  <div class="status-strip">
+    <div class="pill">Lean 4 Kernel: <strong>0 Sorry / 0 Error</strong></div>
+    <div class="pill">Z3 SMT Audit: <strong>128-Bit UNSAT Certified</strong></div>
+    <div class="pill">RPF Spectral Gap (k=12): <strong>0.5379 (r_ess &le; 0.8665)</strong></div>
+    <div class="pill">L6-B Conditional Model: <strong>L6-E2 (5/8, 3/5, 7/12, 5/7) &amp; v₂(3x+1)=1: (1/2)^L</strong></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div>
+        <span class="badge">L5.5 &bull; LEAN 4 + Z3</span>
+        <h3 id="t-c1-h">Mersenne Kuyruk &amp; Carry Kilidi</h3>
+        <p id="t-c1-p">m &ge; 2 uzunluğundaki her ardışık 1 kuyruğu, üst bloktan alt bitlere taşma sızdırmadan tam m-1 adımda 1 (mod 4) frenine çöker.</p>
+      </div>
+      <div class="formula">T(K&middot;2^(m+1) + 2^m - 1) = (3K+1)&middot;2^m + 2^(m-1) - 1</div>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="badge">L6-A / L6-B &bull; CONDITIONAL MEASURE</span>
+        <h3 id="t-c2-h">Mod-16 Bölümlenme &amp; L6-B Koşullu Geçiş</h3>
+        <p id="t-c2-p">Eski (3/8)^L kaçış ölçüsü iddiası yerine L6-E2 koşullu oranları (5/8, 3/5, 7/12, 5/7) ve v₂(3x+1)=1 alt-koridorundaki (1/2)^L silindir ölçeği esas alınır.</p>
+      </div>
+      <div class="formula">v_2 in {2,3} &lt;=&gt; x in {1, 9, 13} (mod 16)</div>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="badge">L6-C &bull; WELL-FOUNDED DESCENT</span>
+        <h3 id="t-c3-h">Noktasal Kesin Azalma Kilidi</h3>
+        <p id="t-c3-p">Cantor koridorundaki (x &equiv; 1 mod 4, x &gt; 1) her pozitif tam sayı için bir sonraki adım kesinlikle daha küçüktür.</p>
+      </div>
+      <div class="formula">(3x + 1) / 4 &lt; x &nbsp;(&forall; x &gt; 1, x &equiv; 1 mod 4)</div>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="badge">L6-D &bull; BLOCK ENERGY</span>
+        <h3 id="t-c4-h">Tırmanış–Boşalma Enerji Dengesi</h3>
+        <p id="t-c4-p">m adımlık Mersenne tırmanışının ardından gelen v_2 boşalması, 3^(m+1) &lt; 2^(m+v_2) eşiğinde net enerji kaybı sağlar.</p>
+      </div>
+      <div class="formula">Delta(3) = ln(3/4) &approx; -0.28768 &lt; 0</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 id="t-sim-h">Canlı 2-Adik Yörünge, Mersenne &amp; v2 Rezervuar Simülatörü</h2>
+    <div class="controls">
+      <input type="text" id="seedInput" value="57" placeholder="Başlangıç sayısı..." />
+      <button class="btn" id="t-run-btn" onclick="runSim()">Analiz Et</button>
+      <button class="btn-sec" onclick="pickSeed('27')">27</button>
+      <button class="btn-sec" onclick="pickSeed('57')">57</button>
+      <button class="btn-sec" onclick="pickSeed('77')">77</button>
+      <button class="btn-sec" onclick="pickSeed('37')">37</button>
+      <button class="btn-sec" onclick="pickSeed('8159')">8159 (Çift Adacık)</button>
+      <button class="btn-sec" onclick="pickSeed('739125563391')">739125563391 (m=12)</button>
+    </div>
+    <pre id="simOut">Simülasyon hazır. Bir çekirdek sayı seçin veya kendi sayınızı girin.</pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel" style="margin-top:0;">
+      <h2 id="t-repo-h">Açık Kaynak Doğrulama Dosyaları (7/7 Certified)</h2>
+      <p id="t-repo-p" style="font-size:13.5px;color:var(--muted);">Tüm Lean 4 teorem dosyaları, Z3 128-bit sembolik tarayıcıları ve RPF spektral denetim betikleri GitHub üzerinde açık erişimlidir:</p>
+      <ul style="font-size:13.5px;padding-left:18px;color:#cbd5e1;">
+        <li><strong>CollatzEmriye_L6_B.lean</strong> — Saf Lean 4 L6-B koşullu çarpım &amp; açık aksiyom çekirdeği</li>
+        <li><strong>CollatzEmriye_L5_5.lean</strong> — Mersenne kuyruk erimesi &amp; carry izolasyonu</li>
+        <li><strong>CollatzEmriye_L6_Cantor.lean</strong> — Mod-8/16 bölümlenme &amp; noktasal azalma</li>
+        <li><strong>CollatzEmriye_L6_Energy.lean</strong> — Blok enerji daralma eşiği</li>
+        <li><strong>verify_l5_5.py / verify_l6_*.py</strong> — Z3 SMT &amp; RPF spektral denetleyiciler</li>
+        <li><strong>RUN_ALL.ps1</strong> — Tek komutluk tam doğrulama orkestratörü</li>
+      </ul>
+      <a class="btn" style="display:inline-block;margin-top:8px;" href="https://github.com/ExPerLizm/collatz-emriye" target="_blank">GitHub: ExPerLizm/collatz-emriye &rarr;</a>
+    </div>
+
+    <div class="panel" style="margin-top:0;">
+      <h2 id="t-guest-h">Araştırma Notları &amp; Ziyaretçi Defteri <span id="dbBadge" style="font-size:11px;color:var(--ok);font-weight:600;"></span></h2>
+      <div class="controls" style="flex-direction:column;align-items:stretch;">
+        <input type="text" id="gName" style="width:100%;" placeholder="Adınız / Kurum" />
+        <textarea id="gMsg" rows="2" placeholder="Notunuz veya test ettiğiniz başlangıç değeri..."></textarea>
+        <button class="btn" id="t-guest-btn" onclick="addGuestNote()">Not Ekle</button>
+      </div>
+      <div class="guest-list" id="guestList"></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:20px;">
+    <h2 id="t-open-h">Açık Araştırma Sınırları (L6-B Genel Kapanışı, L6-E1 &amp; RPF)</h2>
+    <p id="t-open-p" style="font-size:13.5px;color:var(--muted);margin:0;">
+      Sabit (3/8)^L ifadesi kanıtlanmış kaçış ölçüsü olarak kullanılmamaktadır. L6-E2 koşullu adımlarında oranlar değişkendir (5/8, 3/5, 7/12, 5/7 vb.) ve v₂(3x+1)=1 alt-koridorunda silindir ölçeği (1/2)^L şeklindedir. Genel L6-B kapanışı, genel sayılar için L6-E1 koridor dışı analizi ve RPF spektral sınırı analitik ispat tamamlanana kadar açık araştırma başlıkları olarak durmaktadır.
+    </p>
+  </div>
+
+  <footer>
+    <div>&copy; 2026 <strong>Ergin Tekin</strong> &middot; Collatz–Emriye v6.8 &middot; <a href="https://doi.org/10.5281/zenodo.24748812" target="_blank">DOI: 10.5281/zenodo.24748812</a></div>
+    <div>İletişim / Contact: <a href="mailto:ergin@outlook.com">ergin@outlook.com</a> &bull; <a href="https://github.com/ExPerLizm/collatz-emriye" target="_blank">GitHub</a></div>
+  </footer>
 </div>
-<footer> </div>  <script> const dict = {   tr: {     sub: "Collatz Varsayımı (3n+1): 2-Adik Dinamikler, Lean 4 Formel Kan─▒t Zinciri & Z3 Do─şrulama",     c1h: "Mersenne Kuyruk & Carry Kilidi",     c1p: "m >= 2 uzunlu─şundaki her ard─▒┼ş─▒k 1 kuyru─şu, ├╝st bloktan alt bitlere ta┼şma s─▒zd─▒rmadan tam m-1 ad─▒mda 1 (mod 4) frenine ├ğ├Âker.",     c2h: "Mod-16 B├Âl├╝mleme & Cantor Daralmas─▒",     c2p: "v_2 >= 4 rezervuar patlamas─▒ndan (5 mod 16) ka├ğabilen koridorun 2-adik ├Âl├ğ├╝s├╝ L ad─▒mda L6-B koşullu çarpımı (5/8, 3/5, 7/12, 5/7; v₂(3x+1)=1 için (1/2)^L) h─▒z─▒yla s─▒f─▒ra daral─▒r.",     c3h: "Noktasal Kesin Azalma Kilidi",     c3p: "Cantor koridorundaki (x == 1 mod 4, x > 1) her pozitif tam say─▒ i├ğin bir sonraki ad─▒m kesinlikle daha k├╝├ğ├╝kt├╝r.",     c4h: "T─▒rman─▒┼şÔÇôBo┼şalma Enerji Dengesi",     c4p: "m ad─▒ml─▒k Mersenne t─▒rman─▒┼ş─▒n─▒n ard─▒ndan gelen v_2 bo┼şalmas─▒, 3^(m+1) < 2^(m+v_2) e┼şi─şinde net enerji kayb─▒ sa─şlar.",     simh: "Canl─▒ 2-Adik Y├Âr├╝nge, Mersenne & v2 Rezervuar Sim├╝lat├Âr├╝",     run: "Analiz Et",     repoh: "A├ğ─▒k Kaynak Do─şrulama Dosyalar─▒ (7/7 Certified)",     repop: "T├╝m Lean 4 teorem dosyalar─▒, Z3 128-bit sembolik taray─▒c─▒lar─▒ ve RPF spektral denetim betikleri GitHub ├╝zerinde a├ğ─▒k eri┼şimlidir:",     guesth: "Ara┼şt─▒rma Notlar─▒ & Ziyaret├ği Defteri",     guestb: "Not Ekle"   },   en: {     sub: "Collatz Conjecture (3n+1): 2-Adic Dynamics, Lean 4 Formal Proof Chain & Z3 Verification",     c1h: "Mersenne Tail & Carry Isolation Lock",     c1p: "Every m >= 2 Mersenne tail collapses in exactly m-1 steps to 1 (mod 4) with zero carry leakage from upper blocks.",     c2h: "Mod-16 Partition & Cantor Measure Decay",     c2p: "Trajectories avoiding v_2 >= 4 reservoir bursts (5 mod 16) shrink in 2-adic measure at rate L6-B koşullu çarpımı (5/8, 3/5, 7/12, 5/7; v₂(3x+1)=1 için (1/2)^L) -> 0.",     c3h: "Pointwise Strict Descent Barrier",     c3p: "For every positive integer x > 1 inside the Cantor corridor (x == 1 mod 4), the next step strictly decreases.",     c4h: "ClimbÔÇôDischarge Block Energy Balance",     c4p: "A v_2 discharge following an m-step Mersenne climb yields net contraction whenever 3^(m+1) < 2^(m+v_2).",     simh: "Live 2-Adic Orbit, Mersenne & v2 Reservoir Simulator",     run: "Run Analysis",     repoh: "Open-Source Verification Suite (7/7 Certified)",     repop: "All Lean 4 theorem files, Z3 128-bit symbolic verifiers, and RPF spectral audit scripts are open on GitHub:",     guesth: "Research Notes & Visitor Log",     guestb: "Post Note"   },   de: {     sub: "Collatz-Vermutung (3n+1): 2-adische Dynamik, Lean-4-Beweiskette & Z3-Verifikation",     c1h: "Mersenne-Block & ├£bertragssperre",     c1p: "Jeder Mersenne-Block mit m >= 2 kollabiert in exakt m-1 Schritten auf 1 (mod 4) ohne ├£bertragsleck.",     c2h: "Mod-16-Partition & Cantor-Ma├şzerfall",     c2p: "Pfade ohne v_2 >= 4 Entladung (5 mod 16) schrumpfen im 2-adischen Ma├ş mit L6-B koşullu çarpımı (5/8, 3/5, 7/12, 5/7; v₂(3x+1)=1 için (1/2)^L) -> 0.",     c3h: "Punktweiser strikter Abstieg",     c3p: "F├╝r jede ganze Zahl x > 1 im Cantor-Korridor (x == 1 mod 4) ist der n├ñchste Schritt strikt kleiner.",     c4h: "Block-Energiebilanz (Anstieg & Entladung)",     c4p: "Eine v_2-Entladung nach m Mersenne-Schritten erzwingt Kontraktion bei 3^(m+1) < 2^(m+v_2).",     simh: "Live 2-adischer Orbit- & v2-Reservoir-Simulator",     run: "Analysieren",     repoh: "Open-Source-Verifikationspaket (7/7 Certified)",     repop: "Alle Lean-4-Beweise, Z3-Verifikatoren und RPF-Skripte sind auf GitHub verf├╝gbar:",     guesth: "Forschungsnotizen & G├ñstebuch",     guestb: "Eintrag speichern"   },   ru: {     sub: "ºôº©º┐º¥ªéºÁºÀº░ ºÜº¥º╗º╗º░ªéªåº░ (3n+1): 2-º░º┤º©ªçºÁªüº║º░ªÅ º┤º©º¢º░º╝º©º║º░, Lean 4 º© º▓ºÁªÇº©ªäº©º║º░ªåº©ªÅ Z3",     c1h: "ºæº░ªÇªîºÁªÇ º┐ºÁªÇºÁº¢º¥ªüº░ ªàº▓º¥ªüªéº¥º▓ º£ºÁªÇªüºÁº¢º¢º░",     c1p: "ºøªÄº▒º¥º╣ ªàº▓º¥ªüªé º£ºÁªÇªüºÁº¢º¢º░ º┤º╗º©º¢ªï m >= 2 ªüªàº╗º¥º┐ªïº▓º░ºÁªéªüªÅ ªÇº¥º▓º¢º¥ ºÀº░ m-1 ªêº░º│º¥º▓ º║ 1 (mod 4) º▒ºÁºÀ ªâªéºÁªçº║º© º┐ºÁªÇºÁº¢º¥ªüº░.",     c2h: "ºáº░ºÀº▒º©ºÁº¢º©ºÁ Mod-16 º© ªüºÂº░ªéº©ºÁ º╝ºÁªÇªï ºÜº░º¢ªéº¥ªÇº░",     c2p: "º£ºÁªÇº░ ªéªÇº░ºÁº║ªéº¥ªÇº©º╣, º©ºÀº▒ºÁº│º░ªÄªëº©ªà ªüº▒ªÇº¥ªüº░ v_2 >= 4 (5 mod 16), ªâº▒ªïº▓º░ºÁªé ªüº¥ ªüº║º¥ªÇº¥ªüªéªîªÄ L6-B koşullu çarpımı (5/8, 3/5, 7/12, 5/7; v₂(3x+1)=1 için (1/2)^L) -> 0.",     c3h: "ºşº¥ªéº¥ªçºÁªçº¢º¥ºÁ ªüªéªÇº¥º│º¥ºÁ ªâº▒ªïº▓º░º¢º©ºÁ",     c3p: "ºöº╗ªÅ º╗ªÄº▒º¥º│º¥ ªåºÁº╗º¥º│º¥ x > 1 º▓ º║º¥ªÇº©º┤º¥ªÇºÁ ºÜº░º¢ªéº¥ªÇº░ (x == 1 mod 4) ªüº╗ºÁº┤ªâªÄªëº©º╣ ªêº░º│ ªüªéªÇº¥º│º¥ º╝ºÁº¢ªîªêºÁ º┐ªÇºÁº┤ªïº┤ªâªëºÁº│º¥.",     c4h: "º¡º¢ºÁªÇº│ºÁªéº©ªçºÁªüº║º©º╣ º▒º░º╗º░º¢ªü º▒º╗º¥º║º░",     c4p: "ºíº▒ªÇº¥ªü v_2 º┐º¥ªüº╗ºÁ m ªêº░º│º¥º▓ º┐º¥º┤ªèªæº╝º░ º¥º▒ºÁªüº┐ºÁªçº©º▓º░ºÁªé ªüºÂº░ªéº©ºÁ º┐ªÇº© º▓ªïº┐º¥º╗º¢ºÁº¢º©º© ªâªüº╗º¥º▓º©ªÅ 3^(m+1) < 2^(m+v_2).",     simh: "ºíº©º╝ªâº╗ªÅªéº¥ªÇ 2-º░º┤º©ªçºÁªüº║º©ªà º¥ªÇº▒º©ªé º© ªÇºÁºÀºÁªÇº▓ªâº░ªÇº░ v2",     run: "ºÉº¢º░º╗º©ºÀº©ªÇº¥º▓º░ªéªî",     repoh: "ºŞªéº║ªÇªïªéªïº╣ º┐º░º║ºÁªé º▓ºÁªÇº©ªäº©º║º░ªåº©º© (7/7 Certified)",     repop: "ºÆªüºÁ º┤º¥º║º░ºÀº░ªéºÁº╗ªîªüªéº▓º░ Lean 4, ªüº¥º╗º▓ºÁªÇªï Z3 º© ªüº║ªÇº©º┐ªéªï RPF º¥º┐ªâº▒º╗º©º║º¥º▓º░º¢ªï º¢º░ GitHub:",     guesth: "ºùº░º╝ºÁªéº║º© º©ªüªüº╗ºÁº┤º¥º▓º░ªéºÁº╗ºÁº╣ º© º│º¥ªüªéºÁº▓º░ªÅ º║º¢º©º│º░",     guestb: "ºöº¥º▒º░º▓º©ªéªî ºÀº░º┐º©ªüªî"   } };  function setLang(l, btn) {   document.querySelectorAll('.langs button').forEach(b => b.classList.remove('active'));   btn.classList.add('active');   const t = dict[l];   document.getElementById('t-sub').textContent = t.sub;   document.getElementById('t-c1-h').textContent = t.c1h;   document.getElementById('t-c1-p').textContent = t.c1p;   document.getElementById('t-c2-h').textContent = t.c2h;   document.getElementById('t-c2-p').textContent = t.c2p;   document.getElementById('t-c3-h').textContent = t.c3h;   document.getElementById('t-c3-p').textContent = t.c3p;   document.getElementById('t-c4-h').textContent = t.c4h;   document.getElementById('t-c4-p').textContent = t.c4p;   document.getElementById('t-sim-h').textContent = t.simh;   document.getElementById('t-run-btn').textContent = t.run;   document.getElementById('t-repo-h').textContent = t.repoh;   document.getElementById('t-repo-p').textContent = t.repop;   document.getElementById('t-guest-h').childNodes[0].textContent = t.guesth + " ";   document.getElementById('t-guest-btn').textContent = t.guestb; }  function pickSeed(v) {   document.getElementById('seedInput').value = v;   runSim(); }  function runSim() {   const raw = document.getElementById('seedInput').value.trim();   if (!/^\d+$/.test(raw) || BigInt(raw) < 1n) {     document.getElementById('simOut').textContent = "L├╝tfen pozitif bir tam say─▒ girin.";     return;   }   let n = BigInt(raw);   while (n % 2n === 0n) n /= 2n;   const start = n; let curr = n; let step = 0; let peak = n; let peakStep = 0; let totalV2 = 0n;   const out = [`Tek ├çekirdek (Odd Seed): ${start} | Binary: 0b${start.toString(2)}\n`];   while (curr !== 1n && step < 400) {     step++;     let val = 3n * curr + 1n;     let v2 = 0n;     while (val % 2n === 0n) { val /= 2n; v2++; }     totalV2 += v2;     curr = val;     if (curr > peak) { peak = curr; peakStep = step; }     if (step <= 18 || curr < start || curr === 1n) {       const regime = v2 === 1n ? "Mersenne Climb (v2=1)" : (v2 >= 4n ? "Reservoir Burst (v2>=4)" : "Cantor Corridor (v2 in {2,3})");       out.push(`Ad─▒m ${String(step).padStart(2,'0')}: v2=${v2} [${regime}] -> ${curr}`);     }   }   const avgV2 = step > 0 ? (Number(totalV2) / step).toFixed(4) : "0";   out.push(`\nZirve: ${peak} (Ad─▒m ${peakStep}) | Toplam Ad─▒m: ${step} | Ortalama v2: ${avgV2} (Teorik E┼şik: > 1.5850)`);   document.getElementById('simOut').textContent = out.join('\n'); }  const defaultNotes = [   { name: "Ergin Tekin (ExPerL)", msg: "v6.8 ├ğekirde─şi Lean 4 (0 sorry) ve Z3 128-bit sembolik do─şrulama ile m├╝h├╝rlendi.", date: "2026-12-02" } ]; function escHtml(s) {   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); } async function renderGuests() {   const el = document.getElementById('guestList');   const badge = document.getElementById('dbBadge');   let list = null;   try {     const res = await fetch('api.php?action=list', { cache: 'no-store' });     if (res.ok) {       const data = await res.json();       if (data && Array.isArray(data.notes)) {         list = data.notes;         badge.textContent = data.source === 'mysql' ? '[MySQL Live]' : '[Server Sync]';       }     }   } catch (e) {}   if (!list || list.length === 0) {     list = JSON.parse(localStorage.getItem('ce_guests_v68') || 'null') || defaultNotes;   }   el.innerHTML = list.map(x => {     const seedTag = x.seed_val ? ` &bull; Seed: ${escHtml(x.seed_val)}` : '';     return `<div class="guest-item"><small>${escHtml(x.name || 'Misafir')} &bull; ${escHtml(x.date || '')}${seedTag}</small>${escHtml(x.msg || '')}</div>`;   }).join(''); } async function addGuestNote() {   const name = document.getElementById('gName').value.trim() || "Misafir Ara┼şt─▒rmac─▒";   const msg = document.getElementById('gMsg').value.trim();   const seed = document.getElementById('seedInput').value.trim();   if (!msg) return;   let sent = false;   try {     const res = await fetch('api.php', {       method: 'POST',       headers: { 'Content-Type': 'application/json' },       body: JSON.stringify({ name, msg, seed })     });     if (res.ok) sent = true;   } catch (e) {}   if (!sent) {     const saved = JSON.parse(localStorage.getItem('ce_guests_v68') || 'null') || defaultNotes;     saved.unshift({ name, msg, seed_val: seed, date: new Date().toISOString().slice(0, 10) });     localStorage.setItem('ce_guests_v68', JSON.stringify(saved));   }   document.getElementById('gMsg').value = "";   renderGuests(); } renderGuests(); runSim(); </script> </body> </html> 
+
+<script>
+const dict = {
+  tr: {
+    sub: "Collatz Varsayımı (3n+1): 2-Adik Dinamikler, Lean 4 Formel Kanıt Zinciri & Z3 Doğrulama",
+    c1h: "Mersenne Kuyruk & Carry Kilidi",
+    c1p: "m >= 2 uzunluğundaki her ardışık 1 kuyruğu, üst bloktan alt bitlere taşma sızdırmadan tam m-1 adımda 1 (mod 4) frenine çöker.",
+    c2h: "Mod-16 Bölümlenme & L6-B Koşullu Geçiş",
+    c2p: "Eski (3/8)^L kaçış ölçüsü iddiası yerine L6-E2 koşullu oranları (5/8, 3/5, 7/12, 5/7) ve v₂(3x+1)=1 alt-koridorundaki (1/2)^L silindir ölçeği esas alınır.",
+    c3h: "Noktasal Kesin Azalma Kilidi",
+    c3p: "Cantor koridorundaki (x == 1 mod 4, x > 1) her pozitif tam sayı için bir sonraki adım kesinlikle daha küçüktür.",
+    c4h: "Tırmanış–Boşalma Enerji Dengesi",
+    c4p: "m adımlık Mersenne tırmanışının ardından gelen v_2 boşalması, 3^(m+1) < 2^(m+v_2) eşiğinde net enerji kaybı sağlar.",
+    simh: "Canlı 2-Adik Yörünge, Mersenne & v2 Rezervuar Simülatörü",
+    run: "Analiz Et",
+    repoh: "Açık Kaynak Doğrulama Dosyaları (7/7 Certified)",
+    repop: "Tüm Lean 4 teorem dosyaları, Z3 128-bit sembolik tarayıcıları ve RPF spektral denetim betikleri GitHub üzerinde açık erişimlidir:",
+    openh: "Açık Araştırma Sınırları (L6-B Genel Kapanışı, L6-E1 & RPF)",
+    openp: "Sabit (3/8)^L ifadesi kanıtlanmış kaçış ölçüsü olarak kullanılmamaktadır. L6-E2 koşullu adımlarında oranlar değişkendir (5/8, 3/5, 7/12, 5/7 vb.) ve v₂(3x+1)=1 alt-koridorunda silindir ölçeği (1/2)^L şeklindedir. Genel L6-B kapanışı, genel sayılar için L6-E1 koridor dışı analizi ve RPF spektral sınırı analitik ispat tamamlanana kadar açık araştırma başlıkları olarak durmaktadır.",
+    guesth: "Araştırma Notları & Ziyaretçi Defteri",
+    guestb: "Not Ekle"
+  },
+  en: {
+    sub: "Collatz Conjecture (3n+1): 2-Adic Dynamics, Lean 4 Formal Proof Chain & Z3 Verification",
+    c1h: "Mersenne Tail & Carry Isolation Lock",
+    c1p: "Every m >= 2 Mersenne tail collapses in exactly m-1 steps to 1 (mod 4) with zero carry leakage from upper blocks.",
+    c2h: "Mod-16 Partition & L6-B Conditional Transitions",
+    c2p: "Instead of a fixed (3/8)^L escape claim, the model uses L6-E2 conditional ratios (5/8, 3/5, 7/12, 5/7) and (1/2)^L cylinder scaling on v₂(3x+1)=1.",
+    c3h: "Pointwise Strict Descent Barrier",
+    c3p: "For every positive integer x > 1 inside the Cantor corridor (x == 1 mod 4), the next step strictly decreases.",
+    c4h: "Climb–Discharge Block Energy Balance",
+    c4p: "A v_2 discharge following an m-step Mersenne climb yields net contraction whenever 3^(m+1) < 2^(m+v_2).",
+    simh: "Live 2-Adic Orbit, Mersenne & v2 Reservoir Simulator",
+    run: "Run Analysis",
+    repoh: "Open-Source Verification Suite (7/7 Certified)",
+    repop: "All Lean 4 theorem files, Z3 128-bit symbolic verifiers, and RPF spectral audit scripts are open on GitHub:",
+    openh: "Open Research Boundaries (Global L6-B Closure, L6-E1 & RPF)",
+    openp: "A fixed (3/8)^L formula is retired as a claimed escape measure. Under L6-E2, conditional ratios vary (5/8, 3/5, 7/12, 5/7) and the v₂(3x+1)=1 sub-corridor scales as (1/2)^L. Global L6-B closure, general L6-E1 off-corridor analysis, and the RPF spectral bound remain open problems.",
+    guesth: "Research Notes & Visitor Log",
+    guestb: "Post Note"
+  },
+  de: {
+    sub: "Collatz-Vermutung (3n+1): 2-adische Dynamik, Lean-4-Beweiskette & Z3-Verifikation",
+    c1h: "Mersenne-Block & Übertragssperre",
+    c1p: "Jeder Mersenne-Block mit m >= 2 kollabiert in exakt m-1 Schritten auf 1 (mod 4) ohne Übertragsleck.",
+    c2h: "Mod-16-Partition & L6-B Bedingte Übergänge",
+    c2p: "Statt einer festen (3/8)^L-Fluchtbehauptung gelten L6-E2-bedingte Raten (5/8, 3/5, 7/12, 5/7) und (1/2)^L im v₂(3x+1)=1-Unterkorridor.",
+    c3h: "Punktweiser strikter Abstieg",
+    c3p: "Für jede ganze Zahl x > 1 im Cantor-Korridor (x == 1 mod 4) ist der nächste Schritt strikt kleiner.",
+    c4h: "Block-Energiebilanz (Anstieg & Entladung)",
+    c4p: "Eine v_2-Entladung nach m Mersenne-Schritten erzwingt Kontraktion bei 3^(m+1) < 2^(m+v_2).",
+    simh: "Live 2-adischer Orbit- & v2-Reservoir-Simulator",
+    run: "Analysieren",
+    repoh: "Open-Source-Verifikationspaket (7/7 Certified)",
+    repop: "Alle Lean-4-Beweise, Z3-Verifikatoren und RPF-Skripte sind auf GitHub verfügbar:",
+    openh: "Offene Forschungsgrenzen (L6-B-Abschluss, L6-E1 & RPF)",
+    openp: "Ein fester Ausdruck (3/8)^L wird nicht mehr als bewiesenes Fluchtmaß geführt. Unter L6-E2 variieren die Raten (5/8, 3/5, 7/12, 5/7) und im v₂(3x+1)=1-Unterkorridor gilt (1/2)^L. Der allgemeine L6-B-Abschluss, L6-E1 und die RPF-Spektralschranke bleiben offen.",
+    guesth: "Forschungsnotizen & Gästebuch",
+    guestb: "Eintrag speichern"
+  },
+  ru: {
+    sub: "Гипотеза Коллатца (3n+1): 2-адическая динамика, формальная цепь Lean 4 и проверка Z3",
+    c1h: "Хвост Мерсенна и изоляция переноса",
+    c1p: "Каждый хвост из m >= 2 единиц сворачивается ровно за m-1 шагов к 1 (mod 4) без утечки переноса.",
+    c2h: "Разбиение по mod 16 и условные переходы L6-B",
+    c2p: "Вместо прежнего (3/8)^L используются условные доли L6-E2 (5/8, 3/5, 7/12, 5/7) и масштаб (1/2)^L на подкоридоре v₂(3x+1)=1.",
+    c3h: "Точечный строгий спуск",
+    c3p: "Для любого целого x > 1 в коридоре Кантора (x == 1 mod 4) следующий шаг строго меньше.",
+    c4h: "Энергетический баланс подъёма и разряда",
+    c4p: "Разряд v_2 после m шагов подъёма Мерсенна даёт сжатие при условии 3^(m+1) < 2^(m+v_2).",
+    simh: "Симулятор 2-адической орбиты, Мерсенна и резервуара v2",
+    run: "Анализ",
+    repoh: "Открытый набор верификации (7/7 Certified)",
+    repop: "Все файлы теорем Lean 4, верификаторы Z3 128-бит и скрипты аудита RPF доступны на GitHub:",
+    openh: "Открытые границы исследования (замыкание L6-B, L6-E1 и RPF)",
+    openp: "Фиксированная формула (3/8)^L более не подаётся как доказанная мера выхода. В режиме L6-E2 доли переменны (5/8, 3/5, 7/12, 5/7), а для v₂(3x+1)=1 масштаб равен (1/2)^L. Общее замыкание L6-B, анализ вне коридора L6-E1 и спектральная граница RPF остаются открытыми задачами.",
+    guesth: "Заметки исследования и гостевая книга",
+    guestb: "Добавить заметку"
+  }
+};
+
+function setLang(l, btn) {
+  document.querySelectorAll('.langs button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const t = dict[l];
+  document.getElementById('t-sub').textContent = t.sub;
+  document.getElementById('t-c1-h').textContent = t.c1h;
+  document.getElementById('t-c1-p').textContent = t.c1p;
+  document.getElementById('t-c2-h').textContent = t.c2h;
+  document.getElementById('t-c2-p').textContent = t.c2p;
+  document.getElementById('t-c3-h').textContent = t.c3h;
+  document.getElementById('t-c3-p').textContent = t.c3p;
+  document.getElementById('t-c4-h').textContent = t.c4h;
+  document.getElementById('t-c4-p').textContent = t.c4p;
+  document.getElementById('t-sim-h').textContent = t.simh;
+  document.getElementById('t-run-btn').textContent = t.run;
+  document.getElementById('t-repo-h').textContent = t.repoh;
+  document.getElementById('t-repo-p').textContent = t.repop;
+  document.getElementById('t-open-h').textContent = t.openh;
+  document.getElementById('t-open-p').textContent = t.openp;
+  document.getElementById('t-guest-h').childNodes[0].textContent = t.guesth + " ";
+  document.getElementById('t-guest-btn').textContent = t.guestb;
+}
+
+function pickSeed(v) {
+  document.getElementById('seedInput').value = v;
+  runSim();
+}
+
+function runSim() {
+  const raw = document.getElementById('seedInput').value.trim();
+  if (!/^\d+$/.test(raw) || BigInt(raw) < 1n) {
+    document.getElementById('simOut').textContent = "Lütfen pozitif bir tam sayı girin.";
+    return;
+  }
+  let n = BigInt(raw);
+  while (n % 2n === 0n) n /= 2n;
+  const start = n; let curr = n; let step = 0; let peak = n; let peakStep = 0; let totalV2 = 0n;
+  const out = [`Tek çekirdek (Odd Seed): ${start} | Binary: 0b${start.toString(2)}\n`];
+  while (curr !== 1n && step < 400) {
+    step++;
+    let val = 3n * curr + 1n;
+    let v2 = 0n;
+    while (val % 2n === 0n) { val /= 2n; v2++; }
+    totalV2 += v2;
+    curr = val;
+    if (curr > peak) { peak = curr; peakStep = step; }
+    if (step <= 18 || curr < start || curr === 1n) {
+      const regime = v2 === 1n ? "Mersenne Climb (v2=1)" : (v2 >= 4n ? "Reservoir Burst (v2>=4)" : "Cantor Corridor (v2 in {2,3})");
+      out.push(`Adım ${String(step).padStart(2,'0')}: v2=${v2} [${regime}] -> ${curr}`);
+    }
+  }
+  const avgV2 = step > 0 ? (Number(totalV2) / step).toFixed(4) : "0";
+  out.push(`\nZirve: ${peak} (Adım ${peakStep}) | Toplam Adım: ${step} | Ortalama v2: ${avgV2} (Teorik Eşik: > 1.5850)`);
+  document.getElementById('simOut').textContent = out.join('\n');
+}
+
+const defaultNotes = [
+  { name: "Ergin Tekin (ExPerL)", msg: "v6.8 çekirdeği Lean 4 (0 sorry) ve L6-B koşullu çerçevesi ile mühürlendi.", date: "2026-12-07" }
+];
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+async function renderGuests() {
+  const el = document.getElementById('guestList');
+  const badge = document.getElementById('dbBadge');
+  let list = null;
+  try {
+    const res = await fetch('api.php?action=list', { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && Array.isArray(data.notes)) {
+        list = data.notes;
+        badge.textContent = data.source === 'mysql' ? '[MySQL Live]' : '[Server Sync]';
+      }
+    }
+  } catch (e) {}
+  if (!list || list.length === 0) {
+    list = JSON.parse(localStorage.getItem('ce_guests_v68') || 'null') || defaultNotes;
+  }
+  el.innerHTML = list.map(x => {
+    const seedTag = x.seed_val ? ` &bull; Seed: ${escHtml(x.seed_val)}` : '';
+    return `<div class="guest-item"><small>${escHtml(x.name || 'Misafir')} &bull; ${escHtml(x.date || '')}${seedTag}</small>${escHtml(x.msg || '')}</div>`;
+  }).join('');
+}
+async function addGuestNote() {
+  const name = document.getElementById('gName').value.trim() || "Misafir Araştırmacı";
+  const msg = document.getElementById('gMsg').value.trim();
+  const seed = document.getElementById('seedInput').value.trim();
+  if (!msg) return;
+  let sent = false;
+  try {
+    const res = await fetch('api.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, msg, seed })
+    });
+    if (res.ok) sent = true;
+  } catch (e) {}
+  if (!sent) {
+    const saved = JSON.parse(localStorage.getItem('ce_guests_v68') || 'null') || defaultNotes;
+    saved.unshift({ name, msg, seed_val: seed, date: new Date().toISOString().slice(0, 10) });
+    localStorage.setItem('ce_guests_v68', JSON.stringify(saved));
+  }
+  document.getElementById('gMsg').value = "";
+  renderGuests();
+}
+renderGuests();
+runSim();
+</script>
+</body>
+</html>
