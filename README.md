@@ -10,14 +10,14 @@
 - **EN:** Collatz–Emriye is an active research and audit framework; L1–L5 findings and test records are tracked in LEDGER.md. **L6 closure** and the full analytical derivation of the **RPF (.8665)** spectral bound remain open problems; no completed proof of the general Collatz conjecture is claimed. Details: L6_OPEN_PROBLEM.md | DOI: 10.5281/zenodo.24748812.
 - **DE:** Collatz–Emriye ist ein aktiver Forschungs- und Auditrahmen; Ergebnisse aus L1–L5 und Prüfeinträge werden in LEDGER.md erfasst. Der **L6-Abschluss** und die vollständige analytische Herleitung der **RPF-Schranke (.8665)** bleiben offene Forschungsfragen; ein abgeschlossener Beweis der allgemeinen Collatz-Vermutung wird nicht beansprucht. Details: L6_OPEN_PROBLEM.md | DOI: 10.5281/zenodo.24748812.
 - **RU:** Collatz–Emriye — открытая исследовательская и аудиторская структура; результаты L1–L5 и записи проверок фиксируются в LEDGER.md. **Замыкание L6** и строгий аналитический вывод **спектральной границы RPF (.8665)** остаются открытыми задачами; завершённое доказательство общей гипотезы Коллатца не заявляется. Подробности: L6_OPEN_PROBLEM.md | DOI: 10.5281/zenodo.24748812.
-# Collatz-Emriye (v6.6) - 2-Adic Dynamics & Machine-Verified Proof Chain
+# Collatz-Emriye (v6.8) - 2-Adic Dynamics & Machine-Verified Proof Chain
 
 **Author:** Ergin Tekin ([https://ergintekin.com.tr](https://ergintekin.com.tr) | ergin@outlook.com)
 
 ## Overview
 **Collatz-Emriye** investigates the Collatz Conjecture (3n+1) through 2-adic dynamics, Mersenne tail contraction, Ruelle-Perron-Frobenius (RPF) transfer operators, and a modular **L1-L6** verification pipeline.
 
-### What is New in v6.6 (Adversarial Hardening)
+### What is New in v6.8 (Adversarial Hardening)
 1. **Lemma L5.5 (CollatzEmriye_L5_5.lean):** Machine-verified in Lean 4 with zero sorry. Proves deterministic carry isolation: T(K * 2^(m+1) + (2^m - 1)) = (3K + 1) * 2^m + (2^(m-1) - 1).
 2. **Z3 128-Bit Symbolic Verification (verify_l5_5.py):** Proves UNSAT (zero counterexamples) for single Mersenne tail collapse and double-island buffer isolation (gap >= 1).
 3. **L6 RPF Spectral Audit (verify_l6_spectral.py):** Verifies spectral gap approx 0.538 at depth k=12 under FC-SPEC-12 (r_ess <= 0.8665).
@@ -51,3 +51,4 @@ python verify_l6_spectral.py
   - Colussi, L. (2011). *The convergence classes of Collatz function*. Theoretical Computer Science, 412(39), 5409-5419.
   - Tao, T. (2019). *Almost all orbits of the Collatz map attain almost bounded values*. Forum of Mathematics, Pi, 10, e12.
   - Yolcu, E., Aaronson, S., & Heule, M. J. H. (2021). *An Automated Approach to the Collatz Conjecture*. CADE-28 / Journal of Automated Reasoning.
+

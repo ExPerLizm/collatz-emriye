@@ -64,7 +64,7 @@ def conditional_corridor_measures(max_L: int = 6) -> None:
         )
 
 def energy_condition_frequency(max_m: int = 6, sample_limit: int = 2000) -> None:
-    print("\n=== 3. L6-D Contraction Condition (3^(m+1) < 2^(m+v2)) Hit Rate on Odd Seeds ===")
+    print("\n=== 3. L6-D Contraction Condition (3^m < 2^v2_sum) Hit Rate on Odd Seeds ===")
     for m in range(1, max_m + 1):
         hits = 0
         tested = 0
@@ -75,7 +75,7 @@ def energy_condition_frequency(max_m: int = 6, sample_limit: int = 2000) -> None
             for _ in range(m):
                 cur, k = step_odd(cur)
                 v_sum += k
-            if (3 ** (m + 1)) < (1 << (m + v_sum)):
+            if (3 ** m) < (1 << v_sum):
                 hits += 1
         print(f"m={m} | hits={hits:4d}/{tested:4d} ({hits/tested:.4f}) | min v2_sum req > {m * 1.58496:.2f}")
 
@@ -83,3 +83,4 @@ if __name__ == "__main__":
     mod16_corridor_breakdown()
     conditional_corridor_measures(max_L=6)
     energy_condition_frequency(max_m=6, sample_limit=2000)
+
