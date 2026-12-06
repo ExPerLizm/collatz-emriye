@@ -44,3 +44,8 @@
 - **L6-E3 (`test_l6_e3_rpf_and_nullset.py`):**
   1. Zero-measure structured families (`2^a - 1`, `2^a + 1`, `2^a - 3` up to `a = 21`) converge in finite tests (peak `3994.84x` at `2097151`) but require dedicated infinite-family exclusion beyond measure arguments.
   2. Truncated odd-residue RPF/Markov second-eigenvalue estimates oscillate across depths (`k=6: 0.504147`, `k=8: 0.244191`, `k=10: 0.452347`, `k=12: 0.366346`), confirming that finite-depth margins below `0.8665` (`1733/2000`) do not substitute for an analytical finite-to-infinite operator bridge.
+
+## L6-B Remodel & Corridor Measure Findings (`l6_b_remodel.py`)
+- Mod-16 split confirmed: `x == 1 (mod 4)` classes `{1, 5, 9, 13}` yield `v_2 in {2, 3}` at rate `3/4` inside the corridor (`3/8` across all odd residues) and `v_2 >= 4` at rate `1/4`.
+- Conditional corridor measure `mu(C_L)` (`1/2, 3/8, 5/16, 7/32, 5/32, 7/64` for `L=1..6`) diverges from naive `(3/4)^L`; repeated `v_2 >= 4` measure `mu(D_L)` is `1/4` at `L=1` and `0` for `L=2..6` in the `2^(L+2)` cylinder check.
+- `L6-D` contraction condition `3^(m+1) < 2^(m+v2_sum)` holds on `500/2000` (`m=1`), `1500/2000` (`m=2`), `1750/2000` (`m=3`), and `2000/2000` (`m=4..6`) odd seeds in the sample window; general `n >= 1` / asymptotic closure remains open.
