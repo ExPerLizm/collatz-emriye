@@ -265,3 +265,8 @@
 - [CERTIFIED - UNSAT] Tirmanis m= 3 -> Esik v2>= 4 bosalmasi ile 128-bit kesin daralma (out < n).
 - [CERTIFIED - UNSAT] Tirmanis m= 5 -> Esik v2>= 5 bosalmasi ile 128-bit kesin daralma (out < n).
 - [CERTIFIED - UNSAT] Tirmanis m=12 -> Esik v2>= 9 bosalmasi ile 128-bit kesin daralma (out < n).
+
+## Reproducibility & Single-Core Benchmark Baseline (`benchmark_summary.py`)
+- Environment: Python `3.13.7` (CPython), Windows 11 (AMD64), `12` CPU cores, `lean.EXE` (`~/.elan/bin`) & `git.EXE` present, `z3` not in PATH on this host.
+- Module timings (traced Python allocations): `l6_b_remodel.py` (`0.1623s`, `5.1 KB`), `test_l6_d_nullset_energy.py` (`0.0101s`, `6.8 KB`).
+- Single-thread scan (`20000` odd seeds `3..40001`, `695098` odd steps): `2.2970s` (`8707.0 seeds/s`, `302609.7 odd_steps/s`), arbitrary-precision `int`, max observed value `40337621` (`26` bits).
