@@ -52,3 +52,17 @@ python verify_l6_spectral.py
   - Tao, T. (2019). *Almost all orbits of the Collatz map attain almost bounded values*. Forum of Mathematics, Pi, 10, e12.
   - Yolcu, E., Aaronson, S., & Heule, M. J. H. (2021). *An Automated Approach to the Collatz Conjecture*. CADE-28 / Journal of Automated Reasoning.
 
+
+## Claim Classification, Tooling & Reproducibility (`v6.8` Audit Baseline)
+
+### Claim vs. Proof Scope
+- **Experimental scan ($1 \le n \le N$):** Finite seed/step exploration (`benchmark_summary.py`: `20000` odd seeds `3..40001`, `695098` odd steps, `8707.0 seeds/s`, `302609.7 odd_steps/s`, arbitrary-precision Python `int`, max observed intermediate value `40337621` / `26` bits).
+- **Formal helper lemmas (Lean 4.36.0):** Machine-checked without `sorry` on local helper statements (`CollatzEmriye_L5_5.lean`, `CollatzEmriye_L6_Cantor.lean`, `CollatzEmriye_L6_Energy.lean`, `CollatzEmriye_L6_SyracuseStep.lean`); these establish specific algebraic/modular/contraction statements rather than a full proof of the Collatz conjecture.
+- **Corridor, measure & spectral boundaries:** `L6-B` (`l6_b_remodel.py`) separates the `3/4` conditional valuation rate inside `x == 1 (mod 4)` from the `3/8` rate across all odd residues and tracks conditional corridor measures `mu(C_L)` (`1/2, 3/8, 5/16, 7/32, 5/32, 7/64`), rejecting `(3/8)^L` as an escape measure. `L6-D` (`test_l6_d_nullset_energy.py`) uses `3^m < 2^v2_sum`. Spectral/RPF bounds (`r_ess <= 0.8665` fixed specification parameter) remain supporting dynamic analysis rather than an infinite-dimensional operator proof. General closure of the Collatz conjecture remains open.
+
+### Tooling & Reproducibility
+- **Host environment:** Windows 11 (`AMD64`), `12` CPU cores, Python `3.13.7` (`CPython`), `lean` `4.36.0` (`~/.elan/bin/lean.EXE`), `git.EXE` present; `z3` is not in `PATH` on this machine.
+- **Verification & benchmark commands:**
+  - `.\RUN_ALL.ps1` (7/7 checks)
+  - `lean .\CollatzEmriye_L5_5.lean .\CollatzEmriye_L6_Cantor.lean .\CollatzEmriye_L6_Energy.lean .\CollatzEmriye_L6_SyracuseStep.lean`
+  - `python .\benchmark_summary.py`
