@@ -1,19 +1,16 @@
-# Collatz-Emriye Framework (v6.6) - Machine-Verified Proof Architecture
+﻿## Revision & Audit Status (v6.8 / v6.9 - TR / EN / DE / RU)
 
-**Author:** Ergin Tekin (ExPerL)
-**Verification Date:** 2026-12-02 21:40:12
-**Core Kernel:** Lean 4 (Zero sorry), Z3 SMT Solver (128-bit Symbolic), RPF Spectral Engine
+- **TR:** Collatz-Emriye aktif bir arastirma ve denetim cercevesidir; L5.5 ve L6-A..L6-D katmanlari ile 7/7 dogrulama kayitlari `LEDGER.md` uzerinde izlenmektedir. **L6-E** (L6-E1..E3: koridor disi gecisler, `(3/8)^L` kosullu olcu/bagimlilik siniri ve olcusu sifir/istisnai kumelerin tum `n >= 1` icin kapatilmasi) ile **RPF (0.8665)** spektral sinirinin kesilmis matrislerden sonsuz boyutlu operatore analitik koprusu acik problemdir; genel Collatz sanisinin tamamlanmis ispati iddia edilmemektedir. AYRINTI: `L6_OPEN_PROBLEM.md` | DOI: `10.5281/zenodo.24748812`.
+- **EN:** Collatz-Emriye is an active research and audit framework; L5.5 and L6-A..L6-D layers plus 7/7 verification records are tracked in `LEDGER.md`. **L6-E** (L6-E1..E3: non-corridor transitions, `(3/8)^L` conditional measure/dependence bounds, and closing zero-measure/exceptional sets for all `n >= 1`) and the analytical bridge from truncated matrices to the infinite-dimensional operator for the **RPF (0.8665)** spectral bound remain open problems; no completed proof of the general Collatz conjecture is claimed. DETAILS: `L6_OPEN_PROBLEM.md` | DOI: `10.5281/zenodo.24748812`.
+- **DE:** Collatz-Emriye ist ein aktiver Forschungs- und Auditrahmen; L5.5- und L6-A..L6-D-Schichten sowie 7/7-Pruefeintraege werden in `LEDGER.md` erfasst. **L6-E** (L6-E1..E3: korridorferne Uebergaenge, `(3/8)^L`-bedingte Mass-/Abhaengigkeitsschranken sowie Abschluss von Nullmengen/Ausnahmemengen fuer alle `n >= 1`) und die analytische Bruecke von endlichen Matrizen zum unendlichdimensionalen Operator fuer die **RPF-Schranke (0.8665)** bleiben offene Forschungsfragen; ein abgeschlossener Beweis der allgemeinen Collatz-Vermutung wird nicht beansprucht. DETAILS: `L6_OPEN_PROBLEM.md` | DOI: `10.5281/zenodo.24748812`.
+- **RU:** Collatz-Emriye - otkrytaya issledovatelskaya i auditorskaya struktura; sloi L5.5 i L6-A..L6-D i zapisi 7/7 proverok fiksiruyutsya v `LEDGER.md`. **L6-E** (L6-E1..E3: vnekorridornye perekhody, uslovnye otsenki mery/zavisimosti `(3/8)^L` i zamknutie mnozhestv mery nol / isklyuchitelnykh traektorii dlya vsekh `n >= 1`) i analiticheskii perekhod ot usechennykh matrits k beskonechnomernomu operatoru dlya **granitsy RPF (0.8665)** ostayutsya otkrytymi zadachami; zavershennoe dokazatelstvo obshchei gipotezy Kollattsa ne zayavlyaetsya. PODROBNOSTI: `L6_OPEN_PROBLEM.md` | DOI: `10.5281/zenodo.24748812`.
+# Collatz-Emriye (v6.8 / Audit v6.9) - 2-Adic Dynamics & Machine-Verified Proof Chain
 
----
+**Author:** Ergin Tekin ([https://ergintekin.com.tr](https://ergintekin.com.tr) | ergin@outlook.com)
 
-## 1. Theorem Hierarchy (L1 - L6)
+## Scope Summary
+- **Verified / Checked Layers:** Lean 4 modules (`CollatzEmriye_L5_5.lean`, `CollatzEmriye_L6_Cantor.lean`, `CollatzEmriye_L6_Energy.lean`), 128-bit Z3 symbolic checks (`L5.5-K1..K3`, `L6-C`, `L6-D`), mod-16 / `(3/8)^L` cylinder measure calculations, and truncated RPF matrix diagnostics (`FC-SPEC-12`, depths k = 8, 10, 12) logged in `LEDGER.md`.
+- **Open Research Targets:** Full closure of **L6-E** (`L6-E1`, `L6-E2`, `L6-E3` across all `n >= 1`) and the analytical bridge from finite-depth RPF matrices to the infinite-dimensional operator essential spectral radius bound (`r_ess <= 0.8665`).
 
-- **L1-L4 (2-Adic Conjugacy & Terras Modular Sieves):** Verified structural drift around Delta(3) = ln(3/4) approx -0.28768 < 0, distinguishing 3n+1 from Turing-complete an+b systems (log2(3) < 2).
-- **L5 (Mersenne Tail & Double-Island Decomposition):** Decomposition of odd trajectories into single Mersenne tails (2^m - 1) and isolated double-island regimes separated by zero-bit buffers (gap >= 1).
-- **L5.5 (Mersenne Tail Contraction & Carry Isolation Barrier - CERTIFIED):**
-  - **Formal Identity (CollatzEmriye_L5_5.lean):** T(K * 2^(m+1) + (2^m - 1)) = (3K + 1) * 2^m + (2^(m-1) - 1) for all K >= 0 and m >= 2.
-  - **Mod-4 Brake (lemma_L5_5_mod4_brake):** Every m-length tail collapses deterministically in m-1 steps to 1 (mod 4), triggering a guaranteed v_2(3n+1) >= 2 reservoir discharge.
-  - **Z3 Symbolic Verification (verify_l5_5.py):** 128-bit UNSAT proof confirming zero carry leakage across double islands (gap >= 1).
-- **L6 (Cantor Tail Closure Threshold - OPEN FRONTIER):**
-  - **Spectral Bound (FC-SPEC-12):** Truncated RPF transfer matrices at depths k in {8, 10, 12} exhibit dominant eigenvalue |lambda_1| approx 0.5469, spectral gap approx 0.538 > 0.50, and essential spectral radius r_ess <= 0.8665.
-  - **Remaining Target:** Zero-density 2-adic Cantor set (dim_H approx 0.94996) where v_2 stays bounded in {2, 3}.
+## Quick Run
+Run `.\RUN_ALL.ps1` from the repository root to execute the full verification suite.
