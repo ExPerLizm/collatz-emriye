@@ -1,4 +1,4 @@
-import datetime
+﻿import datetime
 from fractions import Fraction
 from z3 import BitVec, BitVecVal, Solver, unsat, ZeroExt, Extract, LShR, Or
 
@@ -26,7 +26,7 @@ def verify_mod16_safe_corridor(bit_width=128):
 
 def compute_exact_cantor_decay(max_steps=12):
     rows = []
-    # Her frenleme adiminda v_2 >= 4 rezervuar patlamasindan kacis olasiligi <= 3/8
+    # Her frenleme adiminda v_2 >= 4 rezervuar patlamasindan frenleme {1,9,13} mod 16 giris orani = 3/8 (v2=1 kacis olcusu (1/2)^L)
     ratio = Fraction(3, 8)
     for L in range(1, max_steps + 1):
         measure = ratio ** L
@@ -39,7 +39,7 @@ def main():
 
     res = verify_mod16_safe_corridor(128)
     if res == unsat:
-        print('[CERTIFIED - UNSAT] Mod-16 Frenleme Koridoru: v_2 in {2,3} <=> x in {1, 9, 13} (mod 16) [3/8 oran].\n')
+        print('[CERTIFIED - UNSAT] Mod-16 Frenleme Koridoru: v_2 in {2,3} <=> x in {1, 9, 13} (mod 16) [3/8 braking entry rate; v2=1 escape measure is (1/2)^L].\n')
     else:
         print('[FAILED] Beklenmeyen durum!')
         return

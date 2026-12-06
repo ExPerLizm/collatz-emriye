@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 Write-Host "=== COLLATZ-EMRIYE v6.8 FULL VERIFICATION SUITE (7/7) ===" -ForegroundColor Cyan
 Write-Host "`n[1/7] Lean 4: Lemma L5.5 (Mersenne Carry Isolation)..." -ForegroundColor Yellow
@@ -14,7 +14,7 @@ Write-Host "`n[4/7] Z3 SMT: 128-bit Symbolic Mersenne & Island Fuzzer..." -Foreg
 python verify_l5_5.py
 Write-Host "`n[5/7] RPF Spectral Engine: FC-SPEC-12 Truncated Matrix Audit..." -ForegroundColor Yellow
 python verify_l6_spectral.py
-Write-Host "`n[6/7] Z3 + Exact Rational: L6-B Cantor Measure Decay (3/8)^L..." -ForegroundColor Yellow
+Write-Host "`n[6/7] Z3 + Exact Rational: L6-B Braking Rate (3/8) vs Escape Measure (1/2)^L..." -ForegroundColor Yellow
 python verify_l6_multistep_decay.py
 Write-Host "`n[7/7] Z3 SMT: L6-C & L6-D Pointwise & Block Energy Audit..." -ForegroundColor Yellow
 python verify_l6_pointwise.py

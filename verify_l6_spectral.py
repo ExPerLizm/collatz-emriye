@@ -1,4 +1,4 @@
-import datetime
+﻿import datetime
 import numpy as np
 from fractions import Fraction
 
@@ -56,7 +56,7 @@ def main():
         f.write(f"\n## [{timestamp}] L6 RPF Spectral Contraction & FC-SPEC-12 Audit (v6.6)\n")
         for r in results:
             f.write(f"- {r}\n")
-        f.write(f"- Status: L5.5 Carry Isolation verified; r_ess <= {r_ess_bound} sustained.\n")
+        f.write(f"- Status: L5.5 Carry Isolation verified; r_ess <= {r_ess_bound} [fixed spec parameter; not derived analytically].\n")
 
     print(f"Sonuclar {LEDGER_PATH} dosyasina islendi.")
 
