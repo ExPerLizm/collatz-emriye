@@ -66,3 +66,12 @@ python verify_l6_spectral.py
   - `.\RUN_ALL.ps1` (7/7 checks)
   - `lean .\CollatzEmriye_L5_5.lean .\CollatzEmriye_L6_Cantor.lean .\CollatzEmriye_L6_Energy.lean .\CollatzEmriye_L6_SyracuseStep.lean`
   - `python .\benchmark_summary.py`
+
+## Related Work & Scope (v6.8)
+- **Unconditional Collatz status:** No single script, Lean 4 file, or finite range scan proves universal convergence and absence of non-trivial cycles for all `n >= 1`. `"0 sorry"` establishes local theorem validity under stated hypotheses, not `"0 axioms"` or a full Collatz proof.
+- **Comparative landscape & positioning:**
+  - *Tao (2019 / 2022) & Bařina (2025):* Almost-all / density results and large finite verification bounds (`2^71`) constrain scope without resolving every individual trajectory.
+  - *rwst (`Collatz-Map-Basics`) & Heule et al.:* Frame equivalence / reduction targets (no-cycle + bounded-orbit structure, or string-rewriting termination).
+  - *Merle (`no-cycle`) & `msharpe248/collatz`:* Model conditional hypotheses explicitly as parameters or establish Lean-checked density / *no-go* bounds.
+  - *`Mathlib/DeepMind formal-conjectures`:* Provides standard formal statements useful for aligning definitions rather than claiming a proof.
+- **Where `Collatz-Emriye` (`v6.8`) stands:** Keeps an explicit non-proof scope and seals local `Lean 4.36.0` (`zero sorry`) and Z3/RPF checks in `LEDGER.md`, while arbitrary-`L` measure closure in `L6-B`, trajectory block guarantees in `L6-D`, and analytical derivation of the RPF spectral bound (`r_ess <= 0.8665`) remain open research items.
