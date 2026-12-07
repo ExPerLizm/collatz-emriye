@@ -25,6 +25,9 @@ def conditionalProduct {L : Nat} (trace : ConditionalTrace L) : Rat :=
 def v2EqOneMeasure (L : Nat) : Rat :=
   (1 / 2 : Rat) ^ L
 
+def rpfBoundRat : Rat :=
+  1733 / 2000
+
 def BoundedBelowTrace {L : Nat} (trace : ConditionalTrace L) (q : Rat) : Prop :=
   ∀ i : Fin L, q ≤ (trace i).ratio
 
@@ -72,9 +75,17 @@ theorem v2EqOneMeasure_one_def :
     v2EqOneMeasure 1 = (1 / 2 : Rat) ^ 1 := by
   rfl
 
-theorem rpf_essential_bound_fraction_def :
-    (1733 / 2000 : Rat) = (1733 / 2000 : Rat) := by
+theorem rpfBoundRat_def :
+    rpfBoundRat = 1733 / 2000 := by
   rfl
+
+theorem syracuse_contraction_witness_m1_v2 :
+    (3 : Nat) ^ 1 < (2 : Nat) ^ 2 := by
+  decide
+
+theorem syracuse_contraction_witness_m2_v4 :
+    (3 : Nat) ^ 2 < (2 : Nat) ^ 4 := by
+  decide
 
 theorem syracuse_contraction_witness_m3_v5 :
     (3 : Nat) ^ 3 < (2 : Nat) ^ 5 := by
@@ -84,13 +95,20 @@ theorem block_energy_threshold_gap_m2_v2 :
     (2 : Nat) ^ (2 + 2) < (3 : Nat) ^ (2 + 1) := by
   decide
 
+theorem block_energy_growth_witness_m4_v2 :
+    (2 : Nat) ^ (4 + 2) < (3 : Nat) ^ (4 + 1) := by
+  decide
+
 end ProvableCore
 
 #print axioms conditionalProduct_zero
 #print axioms foldRatMul_nil
 #print axioms v2EqOneMeasure_one_def
-#print axioms rpf_essential_bound_fraction_def
+#print axioms rpfBoundRat_def
+#print axioms syracuse_contraction_witness_m1_v2
+#print axioms syracuse_contraction_witness_m2_v4
 #print axioms syracuse_contraction_witness_m3_v5
 #print axioms block_energy_threshold_gap_m2_v2
+#print axioms block_energy_growth_witness_m4_v2
 
 end CollatzEmriye.L6B
