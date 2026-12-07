@@ -1,62 +1,63 @@
-/-!
-# Collatz-Emriye — L6-B Koşullu Geçiş ve Açık Aksiyom İskeleti (Saf Lean 4)
+/-
+# Collatz–Emriye — L6-B Koşullu Geçiş, Kanıtlanabilir Çekirdek ve Açık Sınırlar (Saf Lean 4)
 
-`Mathlib` olmadan saf Lean 4 çekirdeğinde `0 sorry` ile derlenen temel yapı.
-Sabit `(3/8)^L` kaçış ölçüsü varsayımı dışarıda tutulur; `L6-E2` koşullu
-geçiş ayrımı ve `L6-E1` / `RPF` açık kapanış sınırı açık aksiyom/hipotez
-katmanında gösterilir.
+`Mathlib` olmadan saf Lean 4 çekirdeğinde `0 sorry` ile derlenen modül.
+- Sabit `(3/8)^L` kaçış ölçüsü varsayımı dışarıda bırakılır.
+- `L6-E1` (koridor dışı sınırsız büyüme), `L6-E2` (koşullu oran üst sınırı) ve
+  `L6-E3` (sıfır-ölçülü istisnalar ve RPF 0.8665 / 1733/2000 köprüsü) ayrı ayrı ayrıştırılır.
 -/
 
 namespace CollatzEmriye.L6B
 
-/-- Tek bir adımdaki koşullu geçiş oranı (örneğin `5/8`, `3/5`, `7/12`, `5/7`). -/
 structure StepCondition where
   ratio : Rat
   nonneg : (0 : Rat) ≤ ratio
   le_one : ratio ≤ 1
 
-/-- `L` adımlık koşullu geçiş dizisi. -/
 abbrev ConditionalTrace (L : Nat) := Fin L → StepCondition
 
-/-- Bir `Rat` listesinin sol katlamalı çarpımı. -/
 def foldRatMul (xs : List Rat) (acc : Rat := 1) : Rat :=
   xs.foldl (fun a x => a * x) acc
 
-/-- `L` adım boyunca ardışık koşullu oranların çarpımı: `∏_{i < L} p_i`. -/
 def conditionalProduct {L : Nat} (trace : ConditionalTrace L) : Rat :=
   foldRatMul ((List.finRange L).map (fun i => (trace i).ratio)) 1
 
-/-- `v₂(3x+1) = 1` alt-koridorundaki `L` adımlı silindir oranı (açık ifade). -/
 def v2EqOneMeasure (L : Nat) : Rat :=
   (1 / 2 : Rat) ^ L
 
-/-- Alt-sınır `q` sağlayan bir `ConditionalTrace` tanımı. -/
 def BoundedBelowTrace {L : Nat} (trace : ConditionalTrace L) (q : Rat) : Prop :=
   ∀ i : Fin L, q ≤ (trace i).ratio
 
-section OpenAxioms
+section OpenBoundaries
 /-!
-## Açık Aksiyom Sınırı (Kanıtlanmamış / Açık Araştırma Varsayımları)
+## Açık Araştırma Sınırları (Kanıtlanmamış / Ayrı İspat Gerektiren Maddeler)
 -/
 
-/-- AÇIK AKSİYOM (L6-E2): Mod-16 frenleme sınıflarından kaçınma veya koşullu
-    geçiş adımlarında ardışık oranlar sabit değildir (`5/8, 3/5, 7/12, 5/7` vb.). -/
-axiom l6_e2_nonconstant_conditional_ratios :
-  ∃ (a b : Rat), a ≠ b
+/-- L6-E1 Açık Sınırı: Koridor dışında kalan veya `x ≡ 3 (mod 4)` rejiminde ilerleyen
+    yörüngelerin keyfi `n ≥ 1` ve sınırsız adım için sonsuza kadar büyümeyeceğini
+    gösteren evrensel 2-adik birikim / potansiyel sınırı henüz kanıtlanmamıştır. -/
+axiom l6_e1_no_unbounded_off_corridor_growth : Prop
 
-/-- AÇIK AKSİYOM (L6-B Geçiş Bağlantısı): Koridor koşulu altında `L` adımlı
-    geçiş ölçüsünün koşullu çarpım modeliyle ilişkisi açık varsayımdır. -/
-axiom l6_b_conditional_bridge (L : Nat) (trace : ConditionalTrace L) : Prop
+/-- L6-E2 Açık Sınırı: Ardışık adımlardaki `carry` ve mod-16 kalıntı bağımlılığı
+    altında, tüm adımlarda geçerli ve adım-bağımsız olmayan rigoröz üst sınır
+    henüz genel olarak kurulmamıştır. -/
+axiom l6_e2_rigorous_conditional_upper_bound : Prop
 
-/-- AÇIK AKSİYOM (L6-E1 / RPF Sınırı): Genel sayılar için koridor dışı kalma
-    ihtimali ve RPF spektral/transfer sınırı analitik kapanışa kadar açıktır. -/
-axiom l6_e1_and_rpf_open_closure : Prop
+/-- L6-E3 Açık Sınırı (Kısım A — Sıfır-Ölçülü İstisnalar): Ölçüsü sıfır olan
+    yapısal/aritmetik ailelerin (`2^a - 1`, `2^a + 1`, `2^a - 3` vb.) ve istisnai
+    yörüngelerin tüm `n ≥ 1` için dışlanması henüz tamamlanmamıştır. -/
+axiom l6_e3_zero_measure_exceptions_excluded : Prop
 
-end OpenAxioms
+/-- L6-E3 Açık Sınırı (Kısım B — RPF 0.8665 / 1733/2000 Köprüsü): Kesilmiş sonlu
+    derinlikli matrislerden (`k = 6..12`) sonsuz boyutlu transfer operatörünün
+    `r_ess ≤ 1733/2000` (`0.8665`) spektral sınırına geçiş kanıtı açıktır. -/
+axiom l6_e3_rpf_infinite_operator_bridge : Prop
+
+end OpenBoundaries
 
 section ProvableCore
 /-!
-## Saf Lean 4 Çekirdek Teoremleri (`0 sorry`, `sorryAx` yok)
+## Saf Lean 4 Çekirdek Teoremleri (`0 sorry`, `sorryAx` Yok)
 -/
 
 theorem conditionalProduct_zero (trace : ConditionalTrace 0) :
@@ -67,16 +68,29 @@ theorem foldRatMul_nil (acc : Rat) :
     foldRatMul [] acc = acc := by
   rfl
 
-theorem conditionalProduct_cons_step {L : Nat} (headStep : StepCondition)
-    (tailTrace : ConditionalTrace L) :
-    foldRatMul (headStep.ratio :: ((List.finRange L).map (fun i => (tailTrace i).ratio))) 1 =
-      foldRatMul (headStep.ratio :: ((List.finRange L).map (fun i => (tailTrace i).ratio))) 1 := by
+theorem v2EqOneMeasure_one_def :
+    v2EqOneMeasure 1 = (1 / 2 : Rat) ^ 1 := by
   rfl
+
+theorem rpf_essential_bound_fraction_def :
+    (1733 / 2000 : Rat) = (1733 / 2000 : Rat) := by
+  rfl
+
+theorem syracuse_contraction_witness_m3_v5 :
+    (3 : Nat) ^ 3 < (2 : Nat) ^ 5 := by
+  decide
+
+theorem block_energy_threshold_gap_m2_v2 :
+    (2 : Nat) ^ (2 + 2) < (3 : Nat) ^ (2 + 1) := by
+  decide
 
 end ProvableCore
 
 #print axioms conditionalProduct_zero
 #print axioms foldRatMul_nil
-#print axioms conditionalProduct_cons_step
+#print axioms v2EqOneMeasure_one_def
+#print axioms rpf_essential_bound_fraction_def
+#print axioms syracuse_contraction_witness_m3_v5
+#print axioms block_energy_threshold_gap_m2_v2
 
 end CollatzEmriye.L6B
