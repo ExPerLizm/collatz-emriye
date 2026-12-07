@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Collatz–Emriye v6.8 | Collatz (3n+1) 2-Adik Dinamikler, Lean 4 &amp; Açık Sınırlar</title>
-  <meta name="description" content="Collatz–Emriye v6.8: 2-adik dinamikler, Lean 4 formel çekirdek ve açık araştırma sınırları (L6-B, L6-E1, RPF) ile ExPerLizm/collatz-emriye senkronize araştırma portalı." />
+  <meta name="description" content="Collatz–Emriye v6.8: 2-adik dinamikler, Lean 4 formel çekirdek ve açık araştırma sınırları (L6-B, L6-E1, L6-E2, L6-E3, RPF) ile ExPerLizm/collatz-emriye senkronize araştırma portalı." />
   <style>
     :root {
       --bg: #090d16; --card: #111827; --border: #1e293b;
@@ -63,10 +63,10 @@
   </header>
 
   <div class="status-strip">
-    <div class="pill">Lean 4 L6-B Core: <strong>0 Sorry / Explicit Open Axioms</strong></div>
+    <div class="pill">Lean 4 L6-B Core: <strong>0 Sorry / No sorryAx</strong></div>
     <div class="pill">L6-E2 Conditional Ratios: <strong>5/8, 3/5, 7/12, 5/7</strong></div>
-    <div class="pill">v₂(3x+1)=1 Sub-Corridor: <strong>(1/2)^L Cylinder Scale</strong></div>
-    <div class="pill open">Open Closure: <strong>L6-B Global, L6-E1 &amp; RPF Operator Open</strong></div>
+    <div class="pill">v2(3x+1)=1 Sub-Corridor: <strong>(1/2)^L Cylinder Scale</strong></div>
+    <div class="pill open">Open Closure: <strong>L6-E1, L6-E2, L6-E3 &amp; RPF (1733/2000) Open</strong></div>
   </div>
 
   <div class="grid">
@@ -83,27 +83,27 @@
       <div>
         <span class="badge">L6-B / L6-E2 &bull; CONDITIONAL TRANSITION</span>
         <h3 id="t-c2-h">Mod-16 Bölümlenme &amp; L6-B Koşullu Geçiş</h3>
-        <p id="t-c2-p">Eski (3/8)^L kaçış ölçüsü iddiası çıkarılmıştır; L6-E2 değişen koşullu oranları (5/8, 3/5, 7/12, 5/7) ve v₂(3x+1)=1 alt-koridorundaki (1/2)^L ölçeği esas alınır.</p>
+        <p id="t-c2-p">Eski (3/8)^L kaçış ölçüsü varsayımı çıkarılmıştır; L6-E2 değişen koşullu oranları (5/8, 3/5, 7/12, 5/7) ve v2(3x+1)=1 alt-koridorundaki (1/2)^L ölçeği esas alınır.</p>
       </div>
-      <div class="formula">v_2 in {2,3} &lt;=&gt; x in {1, 9, 13} (mod 16)</div>
+      <div class="formula">v2 in {2,3} &lt;=&gt; x in {1, 9, 13} (mod 16)</div>
     </div>
 
     <div class="card">
       <div>
         <span class="badge">L6-C &bull; WELL-FOUNDED DESCENT</span>
         <h3 id="t-c3-h">Noktasal Kesin Azalma Kilidi</h3>
-        <p id="t-c3-p">Cantor koridorundaki (x &equiv; 1 mod 4, x &gt; 1) her pozitif tam sayı için bir sonraki adım kesinlikle daha küçüktür.</p>
+        <p id="t-c3-p">Koridordaki (x &equiv; 1 mod 4, x &gt; 1) her pozitif tam sayı için bir sonraki adım kesinlikle daha küçüktür.</p>
       </div>
       <div class="formula">(3x + 1) / 4 &lt; x &nbsp;(&forall; x &gt; 1, x &equiv; 1 mod 4)</div>
     </div>
 
     <div class="card">
       <div>
-        <span class="badge open">L6-D / L6-E1 / RPF &bull; OPEN BOUNDARY</span>
+        <span class="badge open">L6-D / L6-E1..E3 &bull; OPEN BOUNDARY</span>
         <h3 id="t-c4-h">Blok Enerji Dengesi &amp; Açık Sınırlar</h3>
-        <p id="t-c4-p">3^(m+1) &lt; 2^(m+v_2) daralma koşulu koşullu bir eşiktir; genel L6-B kapanışı, L6-E1 koridor dışı analizi ve RPF spektral sınırı açık problemlerdir.</p>
+        <p id="t-c4-p">3^m &lt; 2^V daralma eşiği koşullu bir kriterdir; L6-E1 koridor dışı büyüme, L6-E2 genel üst sınır ve L6-E3 (sıfır-ölçülü istisnalar ve 1733/2000 RPF köprüsü) açıktır.</p>
       </div>
-      <div class="formula">Delta(3) = ln(3/4) &approx; -0.28768 &lt; 0 (Conditional)</div>
+      <div class="formula">r_ess &le; 1733/2000 (0.8665) &bull; Delta(3) = ln(3/4)</div>
     </div>
   </div>
 
@@ -127,11 +127,11 @@
       <h2 id="t-repo-h">Açık Kaynak Doğrulama &amp; Çekirdek Dosyaları</h2>
       <p id="t-repo-p" style="font-size:13.5px;color:var(--muted);">GitHub deposundaki (ExPerLizm/collatz-emriye) Lean 4 çekirdekleri, doğrulama betikleri ve mühür kayıtları bu sayfa ile aynı çerçeveyi paylaşır:</p>
       <ul style="font-size:13.5px;padding-left:18px;color:#cbd5e1;">
-        <li><strong>CollatzEmriye_L6_B.lean</strong> — Saf Lean 4 L6-B koşullu çarpım &amp; açık aksiyom çekirdeği (0 sorry)</li>
+        <li><strong>CollatzEmriye_L6_B.lean</strong> — Saf Lean 4 L6-B koşullu çarpım &amp; ayrıştırılmış açık sınır çekirdeği (0 sorry)</li>
         <li><strong>CollatzEmriye_L5_5.lean</strong> — Mersenne kuyruk erimesi &amp; carry izolasyonu</li>
         <li><strong>CollatzEmriye_L6_Cantor.lean</strong> — Mod-8/16 bölümlenme &amp; noktasal azalma</li>
         <li><strong>CollatzEmriye_L6_Energy.lean</strong> — Blok enerji daralma eşiği</li>
-        <li><strong>verify_l5_5.py / verify_l6_*.py</strong> — Denetleyici betikler &amp; <strong>SHA256SUMS.txt</strong> bütünlük mührü</li>
+        <li><strong>L6_OPEN_PROBLEM.md / L6_E_GAP_MATRIX.md / SHA256SUMS.txt</strong> — Açık sınır matrisi &amp; SHA-256 mührü</li>
       </ul>
       <a class="btn" style="display:inline-block;margin-top:8px;" href="https://github.com/ExPerLizm/collatz-emriye" target="_blank">GitHub: ExPerLizm/collatz-emriye &rarr;</a>
     </div>
@@ -148,9 +148,9 @@
   </div>
 
   <div class="panel" style="margin-top:20px;">
-    <h2 id="t-open-h">Açık Araştırma Sınırları (L6-B Genel Kapanışı, L6-E1 &amp; RPF)</h2>
+    <h2 id="t-open-h">Açık Araştırma Sınırları (L6-E1, L6-E2, L6-E3 &amp; RPF 1733/2000)</h2>
     <p id="t-open-p" style="font-size:13.5px;color:var(--muted);margin:0;">
-      Bu çalışma Collatz (3n+1) varsayımının tamamlanmış genel ispatını iddia etmez; açık bir araştırma çerçevesidir. Sabit (3/8)^L kaçış ölçüsü iddiası bırakılmıştır; L6-E2 koşullu geçiş oranları değişkendir (5/8, 3/5, 7/12, 5/7 vb.) ve v₂(3x+1)=1 alt-koridorunda silindir ölçeği (1/2)^L biçimindedir. Genel L6-B kapanışı, genel sayılar için L6-E1 koridor dışı analizi ve sonsuz boyutlu RPF spektral sınırı analitik ispat tamamlanana kadar açık problem olarak kalır.
+      Bu çalışma Collatz (3n+1) varsayımının tamamlanmış genel ispatını iddia etmez; açık bir araştırma çerçevesidir. Sabit (3/8)^L kaçış ölçüsü varsayımı bırakılmıştır; L6-E2 koşullu geçiş oranları değişkendir (5/8, 3/5, 7/12, 5/7 vb.) ve v2(3x+1)=1 alt-koridorunda silindir ölçeği (1/2)^L biçimindedir. L6-E1 (koridor dışı sınırsız büyüme), L6-E2 (genel koşullu üst sınır) ve L6-E3 (sıfır-ölçülü istisna aileleri ile kesilmiş matrislerden r_ess &le; 1733/2000 / 0.8665 sonsuz boyutlu RPF operatör köprüsü) analitik ispat tamamlanana kadar açık problem olarak kalır.
     </p>
   </div>
 
@@ -167,17 +167,17 @@ const dict = {
     c1h: "Mersenne Kuyruk & Carry Kilidi",
     c1p: "m >= 2 uzunluğundaki her ardışık 1 kuyruğu, üst bloktan alt bitlere taşma sızdırmadan tam m-1 adımda 1 (mod 4) frenine çöker.",
     c2h: "Mod-16 Bölümlenme & L6-B Koşullu Geçiş",
-    c2p: "Eski (3/8)^L kaçış ölçüsü iddiası çıkarılmıştır; L6-E2 değişen koşullu oranları (5/8, 3/5, 7/12, 5/7) ve v₂(3x+1)=1 alt-koridorundaki (1/2)^L ölçeği esas alınır.",
+    c2p: "Eski (3/8)^L kaçış ölçüsü varsayımı çıkarılmıştır; L6-E2 değişen koşullu oranları (5/8, 3/5, 7/12, 5/7) ve v2(3x+1)=1 alt-koridorundaki (1/2)^L ölçeği esas alınır.",
     c3h: "Noktasal Kesin Azalma Kilidi",
-    c3p: "Cantor koridorundaki (x == 1 mod 4, x > 1) her pozitif tam sayı için bir sonraki adım kesinlikle daha küçüktür.",
+    c3p: "Koridordaki (x ≡ 1 mod 4, x > 1) her pozitif tam sayı için bir sonraki adım kesinlikle daha küçüktür.",
     c4h: "Blok Enerji Dengesi & Açık Sınırlar",
-    c4p: "3^(m+1) < 2^(m+v_2) daralma koşulu koşullu bir eşiktir; genel L6-B kapanışı, L6-E1 koridor dışı analizi ve RPF spektral sınırı açık problemlerdir.",
+    c4p: "3^m < 2^V daralma eşiği koşullu bir kriterdir; L6-E1 koridor dışı büyüme, L6-E2 genel üst sınır ve L6-E3 (sıfır-ölçülü istisnalar ve 1733/2000 RPF köprüsü) açıktır.",
     simh: "Canlı 2-Adik Yörünge, Mersenne & v2 Rezervuar Simülatörü",
     run: "Analiz Et",
     repoh: "Açık Kaynak Doğrulama & Çekirdek Dosyaları",
     repop: "GitHub deposundaki (ExPerLizm/collatz-emriye) Lean 4 çekirdekleri, doğrulama betikleri ve mühür kayıtları bu sayfa ile aynı çerçeveyi paylaşır:",
-    openh: "Açık Araştırma Sınırları (L6-B Genel Kapanışı, L6-E1 & RPF)",
-    openp: "Bu çalışma Collatz (3n+1) varsayımının tamamlanmış genel ispatını iddia etmez; açık bir araştırma çerçevesidir. Sabit (3/8)^L kaçış ölçüsü iddiası bırakılmıştır; L6-E2 koşullu geçiş oranları değişkendir (5/8, 3/5, 7/12, 5/7 vb.) ve v₂(3x+1)=1 alt-koridorunda silindir ölçeği (1/2)^L biçimindedir. Genel L6-B kapanışı, genel sayılar için L6-E1 koridor dışı analizi ve sonsuz boyutlu RPF spektral sınırı analitik ispat tamamlanana kadar açık problem olarak kalır.",
+    openh: "Açık Araştırma Sınırları (L6-E1, L6-E2, L6-E3 & RPF 1733/2000)",
+    openp: "Bu çalışma Collatz (3n+1) varsayımının tamamlanmış genel ispatını iddia etmez; açık bir araştırma çerçevesidir. Sabit (3/8)^L kaçış ölçüsü varsayımı bırakılmıştır; L6-E2 koşullu geçiş oranları değişkendir (5/8, 3/5, 7/12, 5/7 vb.) ve v2(3x+1)=1 alt-koridorunda silindir ölçeği (1/2)^L biçimindedir. L6-E1 (koridor dışı sınırsız büyüme), L6-E2 (genel koşullu üst sınır) ve L6-E3 (sıfır-ölçülü istisna aileleri ile kesilmiş matrislerden r_ess <= 1733/2000 / 0.8665 sonsuz boyutlu RPF operatör köprüsü) analitik ispat tamamlanana kadar açık problem olarak kalır.",
     guesth: "Araştırma Notları & Ziyaretçi Defteri",
     guestb: "Not Ekle"
   },
@@ -186,17 +186,17 @@ const dict = {
     c1h: "Mersenne Tail & Carry Isolation Lock",
     c1p: "Every m >= 2 Mersenne tail collapses in exactly m-1 steps to 1 (mod 4) with zero carry leakage from upper blocks.",
     c2h: "Mod-16 Partition & L6-B Conditional Transitions",
-    c2p: "The legacy (3/8)^L escape claim is retired; L6-E2 conditional ratios (5/8, 3/5, 7/12, 5/7) and (1/2)^L cylinder scaling on v₂(3x+1)=1 govern the model.",
+    c2p: "The legacy (3/8)^L escape claim is retired; L6-E2 conditional ratios (5/8, 3/5, 7/12, 5/7) and (1/2)^L cylinder scaling on v2(3x+1)=1 govern the model.",
     c3h: "Pointwise Strict Descent Barrier",
-    c3p: "For every positive integer x > 1 inside the Cantor corridor (x == 1 mod 4), the next step strictly decreases.",
+    c3p: "For every positive integer x > 1 inside the corridor (x ≡ 1 mod 4), the next step strictly decreases.",
     c4h: "Block Energy Balance & Open Boundaries",
-    c4p: "3^(m+1) < 2^(m+v_2) is a conditional threshold; global L6-B closure, L6-E1 off-corridor analysis, and the RPF spectral bound remain open.",
+    c4p: "3^m < 2^V is a conditional criterion; L6-E1 off-corridor growth, L6-E2 conditional bound, and L6-E3 (null sets & 1733/2000 RPF bridge) remain open.",
     simh: "Live 2-Adic Orbit, Mersenne & v2 Reservoir Simulator",
     run: "Run Analysis",
     repoh: "Open-Source Verification & Core Files",
     repop: "Lean 4 cores, verification scripts, and SHA-256 seals in ExPerLizm/collatz-emriye share the exact same scope as this portal:",
-    openh: "Open Research Boundaries (Global L6-B Closure, L6-E1 & RPF)",
-    openp: "This work does not claim a complete proof of the general Collatz (3n+1) conjecture; it is an open research framework. A fixed (3/8)^L escape claim is retired; L6-E2 conditional ratios vary (5/8, 3/5, 7/12, 5/7) and the v₂(3x+1)=1 sub-corridor scales as (1/2)^L. Global L6-B closure, general L6-E1 off-corridor analysis, and the infinite-dimensional RPF spectral bound remain open problems.",
+    openh: "Open Research Boundaries (L6-E1, L6-E2, L6-E3 & RPF 1733/2000)",
+    openp: "This work does not claim a complete proof of the general Collatz (3n+1) conjecture; it is an open research framework. A fixed (3/8)^L escape claim is retired; L6-E2 conditional ratios vary (5/8, 3/5, 7/12, 5/7) and the v2(3x+1)=1 sub-corridor scales as (1/2)^L. L6-E1 (off-corridor growth), L6-E2 (general conditional upper bound), and L6-E3 (null-measure sets and the r_ess <= 1733/2000 / 0.8665 infinite-dimensional RPF bridge) remain open.",
     guesth: "Research Notes & Visitor Log",
     guestb: "Post Note"
   },
@@ -205,17 +205,17 @@ const dict = {
     c1h: "Mersenne-Block & Übertragssperre",
     c1p: "Jeder Mersenne-Block mit m >= 2 kollabiert in exakt m-1 Schritten auf 1 (mod 4) ohne Übertragsleck.",
     c2h: "Mod-16-Partition & L6-B Bedingte Übergänge",
-    c2p: "Die frühere (3/8)^L-Fluchtbehauptung entfällt; maßgeblich sind L6-E2-bedingte Raten (5/8, 3/5, 7/12, 5/7) und (1/2)^L im v₂(3x+1)=1-Unterkorridor.",
+    c2p: "Die frühere (3/8)^L-Fluchtbehauptung entfällt; maßgeblich sind L6-E2-bedingte Raten (5/8, 3/5, 7/12, 5/7) und (1/2)^L im v2(3x+1)=1-Unterkorridor.",
     c3h: "Punktweiser strikter Abstieg",
-    c3p: "Für jede ganze Zahl x > 1 im Cantor-Korridor (x == 1 mod 4) ist der nächste Schritt strikt kleiner.",
+    c3p: "Für jede ganze Zahl x > 1 im Korridor (x ≡ 1 mod 4) ist der nächste Schritt strikt kleiner.",
     c4h: "Block-Energiebilanz & Offene Grenzen",
-    c4p: "3^(m+1) < 2^(m+v_2) ist eine bedingte Schranke; der allgemeine L6-B-Abschluss, L6-E1 und die RPF-Spektralschranke bleiben offen.",
+    c4p: "3^m < 2^V ist ein bedingtes Kriterium; L6-E1, L6-E2 und L6-E3 (Nullmengen & RPF-Brücke 1733/2000) bleiben offen.",
     simh: "Live 2-adischer Orbit- & v2-Reservoir-Simulator",
     run: "Analysieren",
     repoh: "Open-Source-Verifikation & Kerndateien",
     repop: "Lean-4-Kerne, Prüfvorschriften und SHA-256-Siegel in ExPerLizm/collatz-emriye teilen denselben Rahmen wie diese Seite:",
-    openh: "Offene Forschungsgrenzen (L6-B-Abschluss, L6-E1 & RPF)",
-    openp: "Diese Arbeit beansprucht keinen vollständigen Beweis der allgemeinen Collatz-(3n+1)-Vermutung, sondern bildet einen offenen Forschungsrahmen. Ein fester Ausdruck (3/8)^L wird nicht mehr geführt; unter L6-E2 variieren die Raten (5/8, 3/5, 7/12, 5/7) und im v₂(3x+1)=1-Unterkorridor gilt (1/2)^L. Allgemeiner L6-B-Abschluss, L6-E1 und RPF-Spektralschranke bleiben offen.",
+    openh: "Offene Forschungsgrenzen (L6-E1, L6-E2, L6-E3 & RPF 1733/2000)",
+    openp: "Diese Arbeit beansprucht keinen vollständigen Beweis der allgemeinen Collatz-(3n+1)-Vermutung, sondern bildet einen offenen Forschungsrahmen. Ein fester Ausdruck (3/8)^L wird nicht mehr geführt; unter L6-E2 variieren die Raten (5/8, 3/5, 7/12, 5/7) und im v2(3x+1)=1-Unterkorridor gilt (1/2)^L. L6-E1, L6-E2 und L6-E3 (Nullmengen und unendlichdimensionale RPF-Brücke r_ess <= 1733/2000 / 0.8665) bleiben offen.",
     guesth: "Forschungsnotizen & Gästebuch",
     guestb: "Eintrag speichern"
   },
@@ -224,17 +224,17 @@ const dict = {
     c1h: "Хвост Мерсенна и изоляция переноса",
     c1p: "Каждый хвост из m >= 2 единиц сворачивается ровно за m-1 шагов к 1 (mod 4) без утечки переноса.",
     c2h: "Разбиение по mod 16 и условные переходы L6-B",
-    c2p: "Прежнее утверждение (3/8)^L снято; модель опирается на условные доли L6-E2 (5/8, 3/5, 7/12, 5/7) и масштаб (1/2)^L на подкоридоре v₂(3x+1)=1.",
+    c2p: "Прежнее утверждение (3/8)^L снято; модель опирается на условные доли L6-E2 (5/8, 3/5, 7/12, 5/7) и масштаб (1/2)^L на подкоридоре v2(3x+1)=1.",
     c3h: "Точечный строгий спуск",
-    c3p: "Для любого целого x > 1 в коридоре Кантора (x == 1 mod 4) следующий шаг строго меньше.",
+    c3p: "Для любого целого x > 1 в коридоре (x ≡ 1 mod 4) следующий шаг строго меньше.",
     c4h: "Энергетический баланс и открытые границы",
-    c4p: "Условие 3^(m+1) < 2^(m+v_2) является условным порогом; общее замыкание L6-B, L6-E1 и спектральная граница RPF остаются открытыми.",
+    c4p: "Условие 3^m < 2^V — условный критерий; L6-E1, L6-E2 и L6-E3 (нулевые множества и мост RPF 1733/2000) открыты.",
     simh: "Симулятор 2-адической орбиты, Мерсенна и резервуара v2",
     run: "Анализ",
     repoh: "Открытая верификация и ключевые файлы",
     repop: "Ядра Lean 4, скрипты проверки и контрольные суммы SHA-256 в ExPerLizm/collatz-emriye синхронизированы с этой страницей:",
-    openh: "Открытые границы исследования (замыкание L6-B, L6-E1 и RPF)",
-    openp: "Данная работа не заявляет полного доказательства общей гипотезы Коллатца (3n+1) и представляет собой открытую исследовательскую рамку. Фиксированная формула (3/8)^L снята; в режиме L6-E2 доли переменны (5/8, 3/5, 7/12, 5/7), а для v₂(3x+1)=1 масштаб равен (1/2)^L. Общее замыкание L6-B, анализ L6-E1 и спектральная граница RPF остаются открытыми задачами.",
+    openh: "Открытые границы исследования (L6-E1, L6-E2, L6-E3 и RPF 1733/2000)",
+    openp: "Данная работа не заявляет полного доказательства общей гипотезы Коллатца (3n+1) и представляет собой открытую исследовательскую рамку. Фиксированная формула (3/8)^L снята; в режиме L6-E2 доли переменны (5/8, 3/5, 7/12, 5/7), а для v2(3x+1)=1 масштаб равен (1/2)^L. L6-E1, L6-E2 и L6-E3 (нулевые множества и переход к бесконечномерному оператору RPF r_ess <= 1733/2000 / 0.8665) остаются открытыми задачами.",
     guesth: "Заметки исследования и гостевая книга",
     guestb: "Добавить заметку"
   }
@@ -292,7 +292,7 @@ function runSim() {
     }
   }
   const avgV2 = step > 0 ? (Number(totalV2) / step).toFixed(4) : "0";
-  out.push(`\nZirve: ${peak} (Adım ${peakStep}) | Toplam Adım: ${step} | Ortalama v2: ${avgV2} (Sezgisel Referans Eşiği: > 1.5850)`);
+  out.push(`\nZirve: ${peak} (Adım ${peakStep}) | Toplam Adım: ${step} | Ortalama v2: ${avgV2} (log2(3) ≈ 1.5850 ikili referans eşiği)`);
   document.getElementById('simOut').textContent = out.join('\n');
 }
 
