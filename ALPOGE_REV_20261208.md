@@ -1,15 +1,11 @@
-# COLLATZ-EMRİYE — 08-12-2026 ALPÖGE & ARİTMETİK GEOMETRİ KÖPRÜSÜ
+# COLLATZ-EMRİYE v6.9 — 08-12-2026 ALPÖGE & ARİTMETİK GEOMETRİ KOŞULLU KÖPRÜSÜ
 - **Tarih:** 2026-12-08 / 2026-12-09
-- **Durum:** AKTİF BİRİNCİL ÖNCELİK (İç Dinamik Çekirdeği)
-- **Kaynak Koleksiyon:** 42 Dosyalık Lean 4 Aritmetik Geometri & Etkili Yükseklik Paketi (Alpöge çerçevesi)
+- **Durum:** AKTİF BİRİNCİL ÖNCELİK (İleri Seviye Formalizasyon Tamamlandı)
+- **Kaynak Koleksiyon:** 42 Dosyalık Lean 4 Aritmetik Geometri & Etkili Yükseklik Paketi
 
-## 1. Çekirdek Modül Eşleşmeleri (L6 Kapanış Eşiği İçin)
-1. **EffectiveRidout & SzpiroConjecture → 2-Adik Kapanış Kapısı (L6-E1):**
-   - $3^k - 2^m$ lineer logaritma ve $S$-birim denklemlerindeki etkili yükseklik sınırları (`SizeAtMost`, `iteratedTower`, `ack`), yüksek 2-adik değerlemeli ($v_2$) yörüngelerde katsayı patlamasını dışlar.
-2. **SkolemPositivity & FourTermEquation → RPF Transfer & Enerji Monotonluğu (L6-E2 / Navier-Stokes Eşleşmesi):**
-   - Doğrusal rekürans dizilerinin pozitifliği ve dört terimli Diophantine denklemlerin sonluluğu, Lyapunov / Navier-Stokes enerji fonksiyonunun sapma rejimlerini sonlu bir istisna kümesine hapseder.
-3. **ZilberPinkHeights & OptimalHeights (`krullDimension = 0`) → AnglePath Spiral İzolasyonu (L6-E3):**
-   - Sıfır boyutlu optimal kesişimlerin koordinat oranlarının sınırlı dereceli tam sayı polinomlarının kökü olması (`CutOutOverIntegers`), AnglePath spiral yörüngelerindeki periyodik/ray adaylarını sonlu cebirsel noktalara indirger.
-
-## 2. Üretilen Lean 4 Köprü Dosyası
-- `lean/CollatzConditionalBridges.lean` (Sıfır-float, `Computable₂` / `Statement : Prop` paketleme mimarisiyle uyumlu)
+## Mimari Katmanlar (L6 Kapanış Eşikleri)
+1. **L6-E1 (`TwoAdicClosureGate`):** `EffectiveRidout` ve `SzpiroConjecture` sınırları üzerinden $v_2(3^k - 2^m) \le k + C_{\text{Ridout}} + E_{\text{Szpiro}}$ 2-adik kapanış kapısı.
+2. **L6-E2 (`NavierStokesRPFEnergyGate`):** `SkolemPositivity` ve `FourTermEquation` üzerinden sonlu Skolem istisna ufku ötesinde kesin enerji sönümlemesi ($\Delta E_n + \nu \le 0$).
+3. **L6-E3 (`AnglePathSpiralIsolationGate`):** `ZilberPinkHeights` (`krullDimension = 0`, `CutOutOverIntegers`) üzerinden AnglePath spiral yörüngelerinin sonlu dereceli tam sayı polinomlarına izolasyonu.
+4. **Ana Teoremler:** `l6_closure_conditional_reduction` ve `energy_strict_contraction_beyond_skolem` (`lean/CollatzConditionalBridges.lean`).
+5. **Doğrulayıcı:** `verifier/verify_alpoge_bridges.py` (Sıfır-float AST denetimli).
