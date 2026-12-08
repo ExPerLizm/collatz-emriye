@@ -488,3 +488,11 @@
 - [CERTIFIED - UNSAT] Tirmanis m= 3 -> Esik v2>= 4 bosalmasi ile 128-bit kesin daralma (out < n).
 - [CERTIFIED - UNSAT] Tirmanis m= 5 -> Esik v2>= 5 bosalmasi ile 128-bit kesin daralma (out < n).
 - [CERTIFIED - UNSAT] Tirmanis m=12 -> Esik v2>= 9 bosalmasi ile 128-bit kesin daralma (out < n).
+
+---
+## [2026-12-08 / 2026-12-09] Alpöge & Aritmetik Geometri Koşullu Köprü Revizyonu (v6.9-bridge)
+- **Kapsam:** 42 dosyalık Lean 4 etkili yükseklik ve Diophantine koleksiyonunun (`EffectiveRidout`, `SzpiroConjecture`, `SkolemPositivity`, `FourTermEquation`, `ZilberPinkHeights`) Collatz-Emriye L6 kapanış eşiğine (`L6-E1`, `L6-E2`, `L6-E3`) entegrasyonu.
+- **Eklenen Çekirdek Dosyalar:**
+  - `ALPOGE_REV_20261208.md` (Mimari spesifikasyon ve 2-adik / Navier-Stokes / AnglePath eşleşme haritası)
+  - `lean/CollatzConditionalBridges.lean` (Sıfır-float `l6_closure_conditional_reduction` koşullu teoremi)
+- **Mühür & Durum:** 29 dosya `SHA256SUMS.txt` ile mühürlendi; iç dinamik (`STATE.md` / `GEMINI.md`) 1. öncelik olarak kilitlendi.
