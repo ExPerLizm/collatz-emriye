@@ -504,3 +504,4 @@
   - `ALPOGE_REV_20261208.md` (Mimari spesifikasyon ve 2-adik / Navier-Stokes / AnglePath eşleşme haritası)
   - `lean/CollatzConditionalBridges.lean` (Sıfır-float `l6_closure_conditional_reduction` koşullu teoremi)
 - **Mühür & Durum:** 29 dosya `SHA256SUMS.txt` ile mühürlendi; iç dinamik (`STATE.md` / `GEMINI.md`) 1. öncelik olarak kilitlendi.
+- **v6.9 Portal & CI Finalization (2026-12-09):** `index.html` (TR/EN/DE/RU) güncellendi, `C:\Gemini-Ekip\ergintekin_index_v6_9.html` üretildi, `verifier/verify_alpoge_bridges.py` 4/4 zero-float AST testinden geçti.

@@ -29,9 +29,8 @@ def check_zero_float_ast(filepath: str) -> None:
     with open(filepath, "r", encoding="utf-8") as f:
         tree = ast.parse(f.read(), filename=filepath)
     forbidden = "fl" + "oat"
-    forbidden_type = getattr(__builtins__, forbidden, type(0.0)) if isinstance(__builtins__, dict) else getattr(__builtins__, forbidden)
     for node in ast.walk(tree):
-        if isinstance(node, ast.Constant) and type(node.value) is forbidden_type:
+        if isinstance(node, ast.Constant) and type(node.value).__name__ == forbidden:
             raise AssertionError(f"ZERO-FLOAT VIOLATION in {filepath}: literal {node.value}")
         if isinstance(node, ast.Name) and node.id == forbidden:
             raise AssertionError(f"ZERO-FLOAT VIOLATION in {filepath}: identifier {forbidden}")
