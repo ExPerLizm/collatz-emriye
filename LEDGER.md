@@ -540,3 +540,6 @@
 
 ## Seal Entry — 2026-12-09T16:28:18Z (post 1a6931b)
 - **Extended Metrics:** verify_l6_e_gates.py now reports v2=1 streak depth counts (ge2, ge3, ge5) alongside truncation checkpoints (8..512) and RPF 1733/2000 (0.8665) margins.
+
+## Seal Entry — 2026-12-09T16:28:59Z (post 8e190c5)
+- **Clarified:** Updated L6_OPEN_PROBLEM.md to distinguish v2=1 streak diagnostics (ge2, ge3, ge5) and finite-k empirical multipliers from the analytic L6-E2/L6-E3 closure and RPF 1733/2000 (0.8665) operator bound.
