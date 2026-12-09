@@ -552,3 +552,6 @@
 
 ## Seal Entry — 2026-12-09T16:38:51Z (post 9aecfdb)
 - **L6-E2 Break Regime Breakdown:** Replaced redundant v2=1 continuation counter in verify_l6_e_gates.py with break_all and break_ge3 regime/mod-16 exit counters (v2_23, v2_ge4, mod16_hit).
+
+## Seal Entry — 2026-12-09T16:41:55Z (post d568c6f)
+- **L6-E1 / L6-E2 Isolation:** Updated L6_OPEN_PROBLEM.md with break_all/break_ge3 empirical lessons (703, 937 vs 739125563391) and separated finite Mersenne collapse from global Δ_2(r) drift across repeated 3 (mod 4) <-> 1 (mod 4) re-entries.
