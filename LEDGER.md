@@ -558,3 +558,6 @@
 
 ## Seal Entry — 2026-12-09T16:42:30Z (post f38aea1)
 - **L6-E3 Null-Family Boundary Audit:** Added run_family_audit() in verify_l6_e_gates.py across 2^a - 1, 2^a + 1, and 2^a - 3 (a in {5, 8, 12, 16, 20, 24}) to stress-test streak depth, break_ge3 exits, and empirical multipliers against RPF 1733/2000 (0.8665).
+
+## Seal Entry — 2026-12-09T16:43:56Z (post 896f961)
+- **L6-E3 Boundary Recorded:** Documented 2^24-1 (emp_mult=0.908038, vs_rpf=+0.041538, max_streak=23) and companion null-family results in L6_OPEN_PROBLEM.md, confirming finite-orbit multipliers do not substitute for the RPF 1733/2000 (0.8665) operator bound.
