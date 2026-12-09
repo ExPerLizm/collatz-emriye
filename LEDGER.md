@@ -564,3 +564,6 @@
 
 ## Seal Entry — 2026-12-09T16:44:24Z (post 8173617)
 - **Refined Lean Implications:** Expanded lean/CollatzEmriye_L6_B_Implications.lean (0 sorry) with DriftAndCarryBounds, SpectralAndNullClosure, conditional_global_closure, and rpf_cap_lt_one (1733 < 2000).
+
+## Seal Entry — 2026-12-09T16:46:29Z (post 610592e)
+- **Lean Lint Clean:** Prefixed unused parameter in lean/CollatzConditionalBridges.lean with _ (_orbitId) and resealed SHA256SUMS.txt.

@@ -64,7 +64,7 @@ structure AnglePathSpiralIsolationGate where
   optimalHeights : EffectiveHeightBound
   maxIsoDegree : Nat
   /-- Her yörünge kimliği sınırlı dereceli ve katsayılı tam sayı polinomuyla izole edilir -/
-  cutOutOverIntegers : ∀ (orbitId : Nat),
+  cutOutOverIntegers : ∀ (_orbitId : Nat),
     ∃ (poly : SizeAtMost optimalHeights.coeffBound maxIsoDegree),
       0 < poly.coeff
 
