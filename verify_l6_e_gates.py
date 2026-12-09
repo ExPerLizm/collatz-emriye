@@ -31,6 +31,9 @@ def analyze_orbit(
     total_v2 = 0
     max_v2_1_streak = 0
     cur_v2_1_streak = 0
+    streaks_ge2 = 0
+    streaks_ge3 = 0
+    streaks_ge5 = 0
     max_entry_gap = 0
     cur_gap = 0
 
@@ -62,6 +65,12 @@ def analyze_orbit(
             cur_v2_1_streak += 1
             if cur_v2_1_streak > max_v2_1_streak:
                 max_v2_1_streak = cur_v2_1_streak
+            if cur_v2_1_streak >= 2:
+                streaks_ge2 += 1
+            if cur_v2_1_streak >= 3:
+                streaks_ge3 += 1
+            if cur_v2_1_streak >= 5:
+                streaks_ge5 += 1
             cur_gap += 1
             if cur_gap > max_entry_gap:
                 max_entry_gap = cur_gap
@@ -104,6 +113,7 @@ def analyze_orbit(
         "mean_v2_float": round(mean_v2_float, 6),
         "mod16_corridor_ratio": round(mod16_hits / mod16_total, 6) if mod16_total else 0.0,
         "max_v2_1_streak": max_v2_1_streak,
+        "streaks_v2_1": {"ge2": streaks_ge2, "ge3": streaks_ge3, "ge5": streaks_ge5},
         "max_corridor_return_gap": max_entry_gap,
         "counts_v2": counts_v2,
         "final_delta2": round(final_delta2, 6),
@@ -125,6 +135,7 @@ def run_suite(seeds: Iterable[int]) -> list[dict[str, object]]:
     for s in seeds:
         res = analyze_orbit(s)
         results.append(res)
+        st = res["streaks_v2_1"]  # type: ignore[index]
         tp_str = ", ".join(
             f"k={item['k_steps']}:m={item['mult']}(d={item['vs_rpf_1733_2000']})"
             for item in res["truncation_profile"]  # type: ignore[index]
@@ -132,8 +143,8 @@ def run_suite(seeds: Iterable[int]) -> list[dict[str, object]]:
         print(
             f"seed={res['odd_start']} steps={res['steps']} mean_v2={res['mean_v2_exact']} "
             f"({res['mean_v2_float']}) mod16_corridor={res['mod16_corridor_ratio']} "
-            f"max_v2_1_streak={res['max_v2_1_streak']} delta2_final={res['final_delta2']} "
-            f"emp_mult={res['emp_contraction']} vs_rpf={res['rpf_margin']} | {tp_str}"
+            f"max_v2_1_streak={res['max_v2_1_streak']} (ge2={st['ge2']},ge3={st['ge3']},ge5={st['ge5']}) "
+            f"delta2_final={res['final_delta2']} emp_mult={res['emp_contraction']} vs_rpf={res['rpf_margin']} | {tp_str}"
         )
     return results
 

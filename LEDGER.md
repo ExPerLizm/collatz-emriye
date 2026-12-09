@@ -537,3 +537,6 @@
 
 ## Seal Entry — 2026-12-09T16:27:39Z (post e1a021d)
 - **Deepened:** Expanded lean/CollatzEmriye_L6_Cantor_Ext.lean (0 sorry) with syracuseStepV2EqFour, extended corridor seed checks (including 703 and 937), and explicit v2=1 climb vs v2=2/4 descent witness theorems.
+
+## Seal Entry — 2026-12-09T16:28:18Z (post 1a6931b)
+- **Extended Metrics:** verify_l6_e_gates.py now reports v2=1 streak depth counts (ge2, ge3, ge5) alongside truncation checkpoints (8..512) and RPF 1733/2000 (0.8665) margins.
