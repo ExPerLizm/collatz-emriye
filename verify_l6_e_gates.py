@@ -34,8 +34,9 @@ def analyze_orbit(
     streaks_ge2 = 0
     streaks_ge3 = 0
     streaks_ge5 = 0
-    after_v2_1: dict[str, int] = {"v2_1": 0, "v2_23": 0, "v2_ge4": 0}
-    prev_was_v2_1 = False
+
+    break_all: dict[str, int] = {"v2_23": 0, "v2_ge4": 0, "mod16_hit": 0}
+    break_ge3: dict[str, int] = {"v2_23": 0, "v2_ge4": 0, "mod16_hit": 0}
     max_entry_gap = 0
     cur_gap = 0
 
@@ -48,8 +49,9 @@ def analyze_orbit(
 
     while curr != 1 and step < max_steps:
         r16 = curr % 16
+        in_corridor_r16 = r16 in (1, 9, 13)
         mod16_total += 1
-        if r16 in (1, 9, 13):
+        if in_corridor_r16:
             mod16_hits += 1
 
         step += 1
@@ -59,20 +61,8 @@ def analyze_orbit(
             nxt_raw //= 2
             v2 += 1
 
-        if prev_was_v2_1:
-            if v2 == 1:
-                after_v2_1["v2_1"] += 1
-            elif v2 >= 4:
-                after_v2_1["v2_ge4"] += 1
-            else:
-                after_v2_1["v2_23"] += 1
-
-        total_v2 += v2
-        curr = nxt_raw
-
         if v2 == 1:
             counts_v2["v2_1"] += 1
-            prev_was_v2_1 = True
             cur_v2_1_streak += 1
             if cur_v2_1_streak > max_v2_1_streak:
                 max_v2_1_streak = cur_v2_1_streak
@@ -86,13 +76,31 @@ def analyze_orbit(
             if cur_gap > max_entry_gap:
                 max_entry_gap = cur_gap
         else:
-            prev_was_v2_1 = False
+            if cur_v2_1_streak > 0:
+                if v2 >= 4:
+                    break_all["v2_ge4"] += 1
+                else:
+                    break_all["v2_23"] += 1
+                if in_corridor_r16:
+                    break_all["mod16_hit"] += 1
+
+                if cur_v2_1_streak >= 3:
+                    if v2 >= 4:
+                        break_ge3["v2_ge4"] += 1
+                    else:
+                        break_ge3["v2_23"] += 1
+                    if in_corridor_r16:
+                        break_ge3["mod16_hit"] += 1
+
             cur_v2_1_streak = 0
             cur_gap = 0
             if v2 >= 4:
                 counts_v2["v2_ge4"] += 1
             else:
                 counts_v2["v2_23"] += 1
+
+        total_v2 += v2
+        curr = nxt_raw
 
         delta2_float = float(total_v2) - step * math.log2(3.0)
         delta2_series.append((step, total_v2, delta2_float))
@@ -126,7 +134,8 @@ def analyze_orbit(
         "mod16_corridor_ratio": round(mod16_hits / mod16_total, 6) if mod16_total else 0.0,
         "max_v2_1_streak": max_v2_1_streak,
         "streaks_v2_1": {"ge2": streaks_ge2, "ge3": streaks_ge3, "ge5": streaks_ge5},
-        "after_v2_1": after_v2_1,
+        "break_all": break_all,
+        "break_ge3": break_ge3,
         "max_corridor_return_gap": max_entry_gap,
         "counts_v2": counts_v2,
         "final_delta2": round(final_delta2, 6),
@@ -149,7 +158,8 @@ def run_suite(seeds: Iterable[int]) -> list[dict[str, object]]:
         res = analyze_orbit(s)
         results.append(res)
         st = res["streaks_v2_1"]  # type: ignore[index]
-        nxt = res["after_v2_1"]  # type: ignore[index]
+        ba = res["break_all"]  # type: ignore[index]
+        b3 = res["break_ge3"]  # type: ignore[index]
         tp_str = ", ".join(
             f"k={item['k_steps']}:m={item['mult']}(d={item['vs_rpf_1733_2000']})"
             for item in res["truncation_profile"]  # type: ignore[index]
@@ -158,7 +168,8 @@ def run_suite(seeds: Iterable[int]) -> list[dict[str, object]]:
             f"seed={res['odd_start']} steps={res['steps']} mean_v2={res['mean_v2_exact']} "
             f"({res['mean_v2_float']}) mod16_corridor={res['mod16_corridor_ratio']} "
             f"max_v2_1_streak={res['max_v2_1_streak']} (ge2={st['ge2']},ge3={st['ge3']},ge5={st['ge5']}) "
-            f"next_after_v2_1=[1:{nxt['v2_1']},23:{nxt['v2_23']},ge4:{nxt['v2_ge4']}] "
+            f"break_all=[23:{ba['v2_23']},ge4:{ba['v2_ge4']},m16:{ba['mod16_hit']}] "
+            f"break_ge3=[23:{b3['v2_23']},ge4:{b3['v2_ge4']},m16:{b3['mod16_hit']}] "
             f"delta2_final={res['final_delta2']} emp_mult={res['emp_contraction']} vs_rpf={res['rpf_margin']} | {tp_str}"
         )
     return results
