@@ -45,7 +45,7 @@
     .vis-wrap { margin-top: 14px; background: #070b14; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
     canvas#angleCanvas { width: 100%; height: 280px; display: block; border-radius: 8px; background: #05080f; }
     .vis-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
-    pre { background: #070b14; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 14px; overflow-x: auto; font-size: 13px; color: #cbd5e1; max-height: 380px; }
+    pre { background: #070b14; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 14px; overflow-x: auto; font-size: 13px; color: #cbd5e1; max-height: 420px; }
     .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 24px; }
     .guest-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto; }
     .guest-item { background: #070b14; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
@@ -425,13 +425,19 @@ function runSim() {
   let n = BigInt(raw);
   while (n % 2n === 0n) n /= 2n;
   const start = n; let curr = n; let step = 0; let peak = n; let peakStep = 0; let totalV2 = 0n;
+  let cV1 = 0, cV23 = 0, cV4 = 0, mod16Hit = 0;
   const seq = [curr];
   const out = [`Tek çekirdek (Odd Seed): ${start} | Binary: 0b${start.toString(2)}\n`];
   while (curr !== 1n && step < 400) {
+    const r16 = Number(curr % 16n);
+    if (r16 === 1 || r16 === 9 || r16 === 13) mod16Hit++;
     step++;
     let val = 3n * curr + 1n;
     let v2 = 0n;
     while (val % 2n === 0n) { val /= 2n; v2++; }
+    if (v2 === 1n) cV1++;
+    else if (v2 >= 4n) cV4++;
+    else cV23++;
     totalV2 += v2;
     curr = val;
     seq.push(curr);
@@ -447,17 +453,25 @@ function runSim() {
   const v2Num = Number(totalV2);
   const avgV2 = step > 0 ? (v2Num / step).toFixed(4) : "0.0000";
   const delta2 = (v2Num - step * log2Three).toFixed(4);
+  const pV1 = step > 0 ? ((cV1 / step) * 100).toFixed(1) : "0.0";
+  const pV23 = step > 0 ? ((cV23 / step) * 100).toFixed(1) : "0.0";
+  const pV4 = step > 0 ? ((cV4 / step) * 100).toFixed(1) : "0.0";
+  const pMod16 = step > 0 ? ((mod16Hit / step) * 100).toFixed(1) : "0.0";
+  const empFactor = step > 0 ? (3 * Math.pow(2, -(v2Num / step))).toFixed(4) : "0.0000";
+  const rpfGap = (Number(empFactor) - 0.8665).toFixed(4);
   const e1e2Status = Number(delta2) >= 0 ? "Delta2 >= 0 (2-adik birikim log2(3) esigini geciyor; L6-E1/E2 kapisi acik)" : "Delta2 < 0 (2-adik birikim log2(3) altinda; L6-E1/E2 kapisi acik)";
-  out.push(`\n[2-Adik Özet] Zirve: ${peak} (Adım ${peakStep}) | Toplam Adım: ${step} | V_r: ${totalV2} | Ortalama v2: ${avgV2} (log2(3) ≈ 1.5850 ikili referans eşiği)`);
+  out.push(`\n[2-Adik Özet] Zirve: ${peak} (Adım ${peakStep}) | Toplam Adım: ${step} | V_r: ${totalV2} | Ortalama v2: ${avgV2} (log2(3) ≈ 1.5850 eşiği)`);
+  out.push(`[Rejim Bütçesi] v2=1: ${cV1} (${pV1}%, (1/2)^L alt-koridoru) | v2 in {2,3}: ${cV23} (${pV23}%) | v2>=4: ${cV4} (${pV4}%)`);
+  out.push(`[L6-E2 Koşullu Oranlar] Mod-16 {1,9,13} İsabeti: ${mod16Hit}/${step} (${pMod16}%) | Referans Zinciri: 5/8 (0.6250), 3/5 (0.6000), 7/12 (0.5833), 5/7 (0.7143)`);
   out.push(`[Alpöge Köprüsü] ExoticFourSphere + ZilberPinkHeights (42 dosya) -> L6 sıfır-float geometrik köprü aktif`);
   out.push(`[L6-E / RPF Kapısı] Delta2(r) = V_r - r*log2(3) = ${delta2} -> ${e1e2Status}`);
-  out.push(`[L6-E3 & RPF Köprüsü] r_ess <= 1733/2000 (0.8665) ve sıfır-ölçülü istisna aileleri: AÇIK (Analitik kanıt / operatör köprüsü bekleniyor)`);
+  out.push(`[L6-E3 & RPF Köprüsü] Ampirik Adım Çarpanı 3*2^(-v2_ort) = ${empFactor} vs RPF Sınırı 1733/2000 (0.8665) [Fark: ${rpfGap}] -> AÇIK`);
   document.getElementById('simOut').textContent = out.join('\n');
   drawAnglePath();
 }
 
 const defaultNotes = [
-  { name: "Ergin Tekin (ExPerL)", msg: "GitHub ve ergintekin.com.tr aynı L6-B çerçevesi, Alpöge köprüsü (ExoticFourSphere & ZilberPinkHeights) ve açık sınırlarla senkronize edildi.", date: "2026-12-09" }
+  { name: "Ergin Tekin (ExPerL)", msg: "GitHub ve ergintekin.com.tr aynı L6-B çerçevesi, Alpöge köprüsü (ExoticFourSphere & ZilberPinkHeights) ve L6-E/RPF kapısıyla senkronize edildi.", date: "2026-12-09" }
 ];
 function escHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
