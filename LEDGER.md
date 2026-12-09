@@ -509,3 +509,7 @@
 ## Seal Entry — 2026-12-09T12:53:14Z (commit d9e32a7)
 - **Target:** index.html (Collatz-Emriye v6.8) + SHA256SUMS.txt
 - **Scope:** 2-adic dynamics, AnglePath visual exploration layer, L6-E2 regime budget (v2=1, v2 in {2,3}, v2>=4) & mod-16 {1,9,13} tracking, Alpöge bridge (ExoticFourSphere & ZilberPinkHeights - 42 files), and L6-E1..E3 / RPF (r_ess <= 1733/2000 = 0.8665) open gate metrics.
+
+## Seal Entry — 2026-12-09T12:56:35Z (post a05f1bc)
+- **Added:** lean/CollatzEmriye_L6_E_Bridge.lean (0 sorry) + verify_l6_e_gates.py (L6-E1..E3 & RPF 1733/2000 metrics)
+- **Status:** L6-B core verified; L6-E1 (drift), L6-E2 (conditional ratio chain: 5/8, 3/5, 7/12, 5/7 & (1/2)^L), and L6-E3 (r_ess <= 1733/2000 RPF bridge + ExoticFourSphere & ZilberPinkHeights 42-file interface) remain explicitly tracked as open analytic obligations.
