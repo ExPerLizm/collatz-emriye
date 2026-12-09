@@ -1,4 +1,4 @@
-﻿
+
 ## [2026-12-05 21:59:14] L6-A Cantor Cylinder Partition Certified
 - [2026-12-05 21:59:14] [CERTIFIED - UNSAT] L6-A Mod-8 Valuation Partition (128-bit): v2=2 <=> 1 (mod 8), v2>=3 <=> 5 (mod 8).
 
@@ -505,3 +505,7 @@
   - `lean/CollatzConditionalBridges.lean` (Sıfır-float `l6_closure_conditional_reduction` koşullu teoremi)
 - **Mühür & Durum:** 29 dosya `SHA256SUMS.txt` ile mühürlendi; iç dinamik (`STATE.md` / `GEMINI.md`) 1. öncelik olarak kilitlendi.
 - **v6.9 Portal & CI Finalization (2026-12-09):** `index.html` (TR/EN/DE/RU) güncellendi, `C:\Gemini-Ekip\ergintekin_index_v6_9.html` üretildi, `verifier/verify_alpoge_bridges.py` 4/4 zero-float AST testinden geçti.
+
+## Seal Entry — 2026-12-09T12:53:14Z (commit d9e32a7)
+- **Target:** index.html (Collatz-Emriye v6.8) + SHA256SUMS.txt
+- **Scope:** 2-adic dynamics, AnglePath visual exploration layer, L6-E2 regime budget (v2=1, v2 in {2,3}, v2>=4) & mod-16 {1,9,13} tracking, Alpöge bridge (ExoticFourSphere & ZilberPinkHeights - 42 files), and L6-E1..E3 / RPF (r_ess <= 1733/2000 = 0.8665) open gate metrics.
