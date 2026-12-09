@@ -22,7 +22,7 @@ def odd_core(n: int) -> int:
 
 def analyze_orbit(
     seed: int,
-    max_steps: int = 2000,
+    max_steps: int = 4000,
     checkpoints: tuple[int, ...] = (8, 16, 24, 32, 48, 64, 128, 256, 512),
 ) -> dict[str, object]:
     start = odd_core(seed)
@@ -175,6 +175,30 @@ def run_suite(seeds: Iterable[int]) -> list[dict[str, object]]:
     return results
 
 
+def run_family_audit(exponents: Iterable[int] = (5, 8, 12, 16, 20, 24)) -> list[dict[str, object]]:
+    print("\n[L6-E3 Null-Family Boundary Audit: 2^a - 1, 2^a + 1, 2^a - 3]")
+    family_results: list[dict[str, object]] = []
+    for a in exponents:
+        candidates = [
+            (f"2^{a}-1", (1 << a) - 1),
+            (f"2^{a}+1", (1 << a) + 1),
+            (f"2^{a}-3", (1 << a) - 3),
+        ]
+        for label, val in candidates:
+            res = analyze_orbit(val)
+            res["family_label"] = label
+            family_results.append(res)
+            b3 = res["break_ge3"]  # type: ignore[index]
+            print(
+                f"family={label} seed={res['odd_start']} reached_1={res['reached_one']} "
+                f"steps={res['steps']} mean_v2={res['mean_v2_float']} "
+                f"max_streak={res['max_v2_1_streak']} break_ge3=[23:{b3['v2_23']},ge4:{b3['v2_ge4']}] "
+                f"emp_mult={res['emp_contraction']} vs_rpf={res['rpf_margin']}"
+            )
+    return family_results
+
+
 if __name__ == "__main__":
     default_seeds = [27, 57, 77, 37, 8159, 739125563391, 703, 937]
     run_suite(default_seeds)
+    run_family_audit()

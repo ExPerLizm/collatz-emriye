@@ -555,3 +555,6 @@
 
 ## Seal Entry — 2026-12-09T16:41:55Z (post d568c6f)
 - **L6-E1 / L6-E2 Isolation:** Updated L6_OPEN_PROBLEM.md with break_all/break_ge3 empirical lessons (703, 937 vs 739125563391) and separated finite Mersenne collapse from global Δ_2(r) drift across repeated 3 (mod 4) <-> 1 (mod 4) re-entries.
+
+## Seal Entry — 2026-12-09T16:42:30Z (post f38aea1)
+- **L6-E3 Null-Family Boundary Audit:** Added run_family_audit() in verify_l6_e_gates.py across 2^a - 1, 2^a + 1, and 2^a - 3 (a in {5, 8, 12, 16, 20, 24}) to stress-test streak depth, break_ge3 exits, and empirical multipliers against RPF 1733/2000 (0.8665).
