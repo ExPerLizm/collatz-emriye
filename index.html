@@ -170,8 +170,10 @@
       <p id="t-repo-p" style="font-size:13.5px;color:var(--muted);">GitHub deposundaki (ExPerLizm/collatz-emriye) Lean 4 çekirdekleri, Alpöge entegrasyon kayıtları, doğrulama betikleri ve mühür kayıtları bu sayfa ile aynı çerçeveyi paylaşır:</p>
       <ul style="font-size:13.5px;padding-left:18px;color:#cbd5e1;">
         <li><strong>CollatzEmriye_L6_B.lean</strong> — Saf Lean 4 L6-B koşullu çarpım &amp; ayrıştırılmış açık sınır çekirdeği (0 sorry)</li>
+        <li><strong>lean/CollatzEmriye_L6_B_Implications.lean</strong> — L6-E1..E3 bileşke kapanış koşulları ve RPF 1733/2000 yardımcıları (0 sorry)</li>
         <li><strong>lean/CollatzEmriye_L6_E_Bridge.lean</strong> — Modüler L6-E1..E3 &amp; RPF (1733/2000) / Alpöge ayrık köprü iskeleti (0 sorry)</li>
-        <li><strong>verify_l6_e_gates.py</strong> — Yüksek-k (16..512) kesim profili, L6-E2 oranları ve Alpöge köprü doğrulayıcısı</li>
+        <li><strong>lean/CollatzEmriye_L6_Cantor_Ext.lean</strong> — Mod-16 koridor kalıntıları ve Syracuse adım yardımcıları (0 sorry)</li>
+        <li><strong>verify_l6_e_gates.py &amp; audit_l6_modules.py</strong> — Yüksek-k (8..512) kesim profili, L6-E2 oranları, Alpöge köprüsü ve statik denetim</li>
         <li><strong>CollatzEmriye_L5_5.lean / L6_Cantor.lean / L6_Energy.lean</strong> — Mersenne kuyruk, mod-16 ve enerji çekirdekleri</li>
         <li><strong>Alpöge Bridge (ExoticFourSphere &amp; ZilberPinkHeights)</strong> — 42 dosyalık aritmetik geometri koleksiyonu &amp; sıfır-float köprü</li>
         <li><strong>L6_OPEN_PROBLEM.md / LEDGER.md / SHA256SUMS.txt</strong> — Açık sınır matrisi, mühür defteri &amp; SHA-256 mührü</li>
@@ -481,7 +483,7 @@ function runSim() {
 }
 
 const defaultNotes = [
-  { name: "Ergin Tekin (ExPerL)", msg: "GitHub ve ergintekin.com.tr aynı L6-B çerçevesi, Alpöge köprüsü (ExoticFourSphere & ZilberPinkHeights), yüksek-k kesim profili ve L6-E/RPF kapısıyla senkronize edildi.", date: "2026-12-09" }
+  { name: "Ergin Tekin (ExPerL)", msg: "GitHub ve ergintekin.com.tr tüm modüler Lean 4 çekirdekleri, Alpöge köprüsü (ExoticFourSphere & ZilberPinkHeights), yüksek-k kesim profili ve L6-E/RPF kapısıyla tam senkronize edildi.", date: "2026-12-09" }
 ];
 function escHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
