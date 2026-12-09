@@ -23,7 +23,7 @@ def odd_core(n: int) -> int:
 def analyze_orbit(
     seed: int,
     max_steps: int = 2000,
-    checkpoints: tuple[int, ...] = (16, 32, 64, 128, 256, 512),
+    checkpoints: tuple[int, ...] = (8, 16, 24, 32, 48, 64, 128, 256, 512),
 ) -> dict[str, object]:
     start = odd_core(seed)
     curr = start
