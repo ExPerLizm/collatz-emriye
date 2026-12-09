@@ -543,3 +543,6 @@
 
 ## Seal Entry — 2026-12-09T16:28:59Z (post 8e190c5)
 - **Clarified:** Updated L6_OPEN_PROBLEM.md to distinguish v2=1 streak diagnostics (ge2, ge3, ge5) and finite-k empirical multipliers from the analytic L6-E2/L6-E3 closure and RPF 1733/2000 (0.8665) operator bound.
+
+## Seal Entry — 2026-12-09T16:29:52Z (post 21355cc)
+- **Added:** index.html simulator output now includes [v2=1 Ardışık Bloklar] (max_streak, ge2, ge3, ge5) aligned with verify_l6_e_gates.py and L6_OPEN_PROBLEM.md.

@@ -428,6 +428,7 @@ function runSim() {
   while (n % 2n === 0n) n /= 2n;
   const start = n; let curr = n; let step = 0; let peak = n; let peakStep = 0; let totalV2 = 0n;
   let cV1 = 0, cV23 = 0, cV4 = 0, mod16Hit = 0;
+  let curV21Streak = 0, maxV21Streak = 0, sGe2 = 0, sGe3 = 0, sGe5 = 0;
   const checkpoints = new Set([16, 32, 64, 128, 256, 512]);
   const kProfile = [];
   const seq = [curr];
@@ -439,9 +440,18 @@ function runSim() {
     let val = 3n * curr + 1n;
     let v2 = 0n;
     while (val % 2n === 0n) { val /= 2n; v2++; }
-    if (v2 === 1n) cV1++;
-    else if (v2 >= 4n) cV4++;
-    else cV23++;
+    if (v2 === 1n) {
+      cV1++;
+      curV21Streak++;
+      if (curV21Streak > maxV21Streak) maxV21Streak = curV21Streak;
+      if (curV21Streak >= 2) sGe2++;
+      if (curV21Streak >= 3) sGe3++;
+      if (curV21Streak >= 5) sGe5++;
+    } else {
+      curV21Streak = 0;
+      if (v2 >= 4n) cV4++;
+      else cV23++;
+    }
     totalV2 += v2;
     curr = val;
     seq.push(curr);
@@ -471,6 +481,7 @@ function runSim() {
   const e1e2Status = Number(delta2) >= 0 ? "Delta2 >= 0 (2-adik birikim log2(3) esigini geciyor; L6-E1/E2 kapisi acik)" : "Delta2 < 0 (2-adik birikim log2(3) altinda; L6-E1/E2 kapisi acik)";
   out.push(`\n[2-Adik Özet] Zirve: ${peak} (Adım ${peakStep}) | Toplam Adım: ${step} | V_r: ${totalV2} | Ortalama v2: ${avgV2} (log2(3) ≈ 1.5850 eşiği)`);
   out.push(`[Rejim Bütçesi] v2=1: ${cV1} (${pV1}%, (1/2)^L alt-koridoru) | v2 in {2,3}: ${cV23} (${pV23}%) | v2>=4: ${cV4} (${pV4}%)`);
+  out.push(`[v2=1 Ardışık Bloklar] max_streak=${maxV21Streak} | ge2=${sGe2}, ge3=${sGe3}, ge5=${sGe5}`);
   out.push(`[L6-E2 Koşullu Oranlar] Mod-16 {1,9,13} İsabeti: ${mod16Hit}/${step} (${pMod16}%) | Referans Zinciri: 5/8 (0.6250), 3/5 (0.6000), 7/12 (0.5833), 5/7 (0.7143)`);
   out.push(`[Alpöge Köprüsü] ExoticFourSphere + ZilberPinkHeights (42 dosya) -> L6 sıfır-float geometrik köprü aktif`);
   out.push(`[L6-E / RPF Kapısı] Delta2(r) = V_r - r*log2(3) = ${delta2} -> ${e1e2Status}`);
@@ -483,7 +494,7 @@ function runSim() {
 }
 
 const defaultNotes = [
-  { name: "Ergin Tekin (ExPerL)", msg: "GitHub ve ergintekin.com.tr tüm modüler Lean 4 çekirdekleri, Alpöge köprüsü (ExoticFourSphere & ZilberPinkHeights), yüksek-k kesim profili ve L6-E/RPF kapısıyla tam senkronize edildi.", date: "2026-12-09" }
+  { name: "Ergin Tekin (ExPerL)", msg: "GitHub ve ergintekin.com.tr tüm modüler Lean 4 çekirdekleri, v2=1 ardışık blok sayacı (ge2/ge3/ge5), Alpöge köprüsü ve L6-E/RPF kapısıyla senkronize edildi.", date: "2026-12-09" }
 ];
 function escHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
