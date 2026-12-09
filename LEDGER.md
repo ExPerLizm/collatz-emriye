@@ -546,3 +546,6 @@
 
 ## Seal Entry — 2026-12-09T16:29:52Z (post 21355cc)
 - **Added:** index.html simulator output now includes [v2=1 Ardışık Bloklar] (max_streak, ge2, ge3, ge5) aligned with verify_l6_e_gates.py and L6_OPEN_PROBLEM.md.
+
+## Seal Entry — 2026-12-09T16:37:39Z (post 9a05c7e)
+- **L6-E2 Transition Probe:** Added after_v2_1 conditional next-step breakdown (v2_1, v2_23, v2_ge4) in verify_l6_e_gates.py to examine carry/regime continuation after v2=1 steps.

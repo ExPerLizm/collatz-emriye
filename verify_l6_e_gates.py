@@ -34,6 +34,8 @@ def analyze_orbit(
     streaks_ge2 = 0
     streaks_ge3 = 0
     streaks_ge5 = 0
+    after_v2_1: dict[str, int] = {"v2_1": 0, "v2_23": 0, "v2_ge4": 0}
+    prev_was_v2_1 = False
     max_entry_gap = 0
     cur_gap = 0
 
@@ -57,11 +59,20 @@ def analyze_orbit(
             nxt_raw //= 2
             v2 += 1
 
+        if prev_was_v2_1:
+            if v2 == 1:
+                after_v2_1["v2_1"] += 1
+            elif v2 >= 4:
+                after_v2_1["v2_ge4"] += 1
+            else:
+                after_v2_1["v2_23"] += 1
+
         total_v2 += v2
         curr = nxt_raw
 
         if v2 == 1:
             counts_v2["v2_1"] += 1
+            prev_was_v2_1 = True
             cur_v2_1_streak += 1
             if cur_v2_1_streak > max_v2_1_streak:
                 max_v2_1_streak = cur_v2_1_streak
@@ -75,6 +86,7 @@ def analyze_orbit(
             if cur_gap > max_entry_gap:
                 max_entry_gap = cur_gap
         else:
+            prev_was_v2_1 = False
             cur_v2_1_streak = 0
             cur_gap = 0
             if v2 >= 4:
@@ -114,6 +126,7 @@ def analyze_orbit(
         "mod16_corridor_ratio": round(mod16_hits / mod16_total, 6) if mod16_total else 0.0,
         "max_v2_1_streak": max_v2_1_streak,
         "streaks_v2_1": {"ge2": streaks_ge2, "ge3": streaks_ge3, "ge5": streaks_ge5},
+        "after_v2_1": after_v2_1,
         "max_corridor_return_gap": max_entry_gap,
         "counts_v2": counts_v2,
         "final_delta2": round(final_delta2, 6),
@@ -136,6 +149,7 @@ def run_suite(seeds: Iterable[int]) -> list[dict[str, object]]:
         res = analyze_orbit(s)
         results.append(res)
         st = res["streaks_v2_1"]  # type: ignore[index]
+        nxt = res["after_v2_1"]  # type: ignore[index]
         tp_str = ", ".join(
             f"k={item['k_steps']}:m={item['mult']}(d={item['vs_rpf_1733_2000']})"
             for item in res["truncation_profile"]  # type: ignore[index]
@@ -144,6 +158,7 @@ def run_suite(seeds: Iterable[int]) -> list[dict[str, object]]:
             f"seed={res['odd_start']} steps={res['steps']} mean_v2={res['mean_v2_exact']} "
             f"({res['mean_v2_float']}) mod16_corridor={res['mod16_corridor_ratio']} "
             f"max_v2_1_streak={res['max_v2_1_streak']} (ge2={st['ge2']},ge3={st['ge3']},ge5={st['ge5']}) "
+            f"next_after_v2_1=[1:{nxt['v2_1']},23:{nxt['v2_23']},ge4:{nxt['v2_ge4']}] "
             f"delta2_final={res['final_delta2']} emp_mult={res['emp_contraction']} vs_rpf={res['rpf_margin']} | {tp_str}"
         )
     return results
