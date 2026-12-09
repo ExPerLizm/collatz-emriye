@@ -534,3 +534,6 @@
 
 ## Seal Entry — 2026-12-09T16:24:08Z (post 903fd3a)
 - **Synced Portal:** index.html fully synchronized with all modular Lean 4 files (including L6_Cantor_Ext and L6_B_Implications), audit_l6_modules.py, verify_l6_e_gates.py, Alpöge bridge, and RPF 1733/2000 gate prior to ergintekin.com.tr deployment.
+
+## Seal Entry — 2026-12-09T16:27:39Z (post e1a021d)
+- **Deepened:** Expanded lean/CollatzEmriye_L6_Cantor_Ext.lean (0 sorry) with syracuseStepV2EqFour, extended corridor seed checks (including 703 and 937), and explicit v2=1 climb vs v2=2/4 descent witness theorems.
