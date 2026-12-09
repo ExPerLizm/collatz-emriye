@@ -573,3 +573,6 @@
 
 ## Seal Entry — 2026-12-09T17:02:45Z (post a740670)
 - **CI Seal Hash Alignment:** Regenerated SHA256SUMS.txt from exact on-disk file bytes so raw byte verification in CI matches local files without CRLF/LF drift.
+
+## Seal Entry — 2026-12-09T17:05:39Z (post 958450e)
+- **CI YAML Indentation Fix:** Fixed sequence indentation under jobs.verify-proofs.steps in .github/workflows/verify.yml and included lean/*.lean in formal compilation.
