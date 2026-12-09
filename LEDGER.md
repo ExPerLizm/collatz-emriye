@@ -519,3 +519,6 @@
 
 ## Seal Entry — 2026-12-09T12:59:11Z (post 63c423b)
 - **Enriched:** index.html simulator expanded with high-k truncation profile (k = 16, 32, 64, 128, 256, 512) against RPF 1733/2000 (0.8665) and aligned with lean/CollatzEmriye_L6_E_Bridge.lean + verify_l6_e_gates.py.
+
+## Seal Entry — 2026-12-09T16:12:40Z (post 389fb2d)
+- **Updated:** L6_OPEN_PROBLEM.md structured around L6-E1 (drift/off-corridor), L6-E2 (conditional ratio chain 5/8, 3/5, 7/12, 5/7 & (1/2)^L), and L6-E3 (RPF 1733/2000 = 0.8665 truncation-to-operator bound, zero-measure families, and Alpöge bridge).
