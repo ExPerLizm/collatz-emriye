@@ -567,3 +567,6 @@
 
 ## Seal Entry — 2026-12-09T16:46:29Z (post 610592e)
 - **Lean Lint Clean:** Prefixed unused parameter in lean/CollatzConditionalBridges.lean with _ (_orbitId) and resealed SHA256SUMS.txt.
+
+## Seal Entry — 2026-12-09T16:49:08Z (post c55b765)
+- **L6-E1 Corridor Return Metric:** Added corridor_mod4_eq1 visit count, v2 sum/average, and preceding v2=1 streak sum in verify_l6_e_gates.py to examine 1 (mod 4) return balance vs off-corridor climb.

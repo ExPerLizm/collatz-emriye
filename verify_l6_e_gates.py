@@ -37,6 +37,9 @@ def analyze_orbit(
 
     break_all: dict[str, int] = {"v2_23": 0, "v2_ge4": 0, "mod16_hit": 0}
     break_ge3: dict[str, int] = {"v2_23": 0, "v2_ge4": 0, "mod16_hit": 0}
+    corridor_visits_mod4_eq1 = 0
+    corridor_v2_sum = 0
+    pre_corridor_streak_sum = 0
     max_entry_gap = 0
     cur_gap = 0
 
@@ -48,6 +51,7 @@ def analyze_orbit(
     cp_set = set(checkpoints)
 
     while curr != 1 and step < max_steps:
+        in_mod4_corridor = (curr % 4) == 1 and curr > 1
         r16 = curr % 16
         in_corridor_r16 = r16 in (1, 9, 13)
         mod16_total += 1
@@ -60,6 +64,11 @@ def analyze_orbit(
         while nxt_raw % 2 == 0:
             nxt_raw //= 2
             v2 += 1
+
+        if in_mod4_corridor:
+            corridor_visits_mod4_eq1 += 1
+            corridor_v2_sum += v2
+            pre_corridor_streak_sum += cur_v2_1_streak
 
         if v2 == 1:
             counts_v2["v2_1"] += 1
@@ -122,6 +131,11 @@ def analyze_orbit(
     rpf_bound = float(Fraction(1733, 2000))  # 0.8665
 
     final_delta2 = delta2_series[-1][2] if delta2_series else 0.0
+    mean_corridor_v2 = (
+        round(corridor_v2_sum / corridor_visits_mod4_eq1, 4)
+        if corridor_visits_mod4_eq1 > 0
+        else 0.0
+    )
 
     return {
         "seed": seed,
@@ -132,6 +146,12 @@ def analyze_orbit(
         "mean_v2_exact": f"{mean_v2_exact.numerator}/{mean_v2_exact.denominator}",
         "mean_v2_float": round(mean_v2_float, 6),
         "mod16_corridor_ratio": round(mod16_hits / mod16_total, 6) if mod16_total else 0.0,
+        "corridor_mod4_eq1": {
+            "visits": corridor_visits_mod4_eq1,
+            "v2_sum": corridor_v2_sum,
+            "mean_v2": mean_corridor_v2,
+            "pre_streak_sum": pre_corridor_streak_sum,
+        },
         "max_v2_1_streak": max_v2_1_streak,
         "streaks_v2_1": {"ge2": streaks_ge2, "ge3": streaks_ge3, "ge5": streaks_ge5},
         "break_all": break_all,
@@ -160,13 +180,14 @@ def run_suite(seeds: Iterable[int]) -> list[dict[str, object]]:
         st = res["streaks_v2_1"]  # type: ignore[index]
         ba = res["break_all"]  # type: ignore[index]
         b3 = res["break_ge3"]  # type: ignore[index]
+        c1 = res["corridor_mod4_eq1"]  # type: ignore[index]
         tp_str = ", ".join(
             f"k={item['k_steps']}:m={item['mult']}(d={item['vs_rpf_1733_2000']})"
             for item in res["truncation_profile"]  # type: ignore[index]
         )
         print(
             f"seed={res['odd_start']} steps={res['steps']} mean_v2={res['mean_v2_exact']} "
-            f"({res['mean_v2_float']}) mod16_corridor={res['mod16_corridor_ratio']} "
+            f"({res['mean_v2_float']}) mod4_eq1=[n:{c1['visits']},v2:{c1['v2_sum']},avg:{c1['mean_v2']},pre_s:{c1['pre_streak_sum']}] "
             f"max_v2_1_streak={res['max_v2_1_streak']} (ge2={st['ge2']},ge3={st['ge3']},ge5={st['ge5']}) "
             f"break_all=[23:{ba['v2_23']},ge4:{ba['v2_ge4']},m16:{ba['mod16_hit']}] "
             f"break_ge3=[23:{b3['v2_23']},ge4:{b3['v2_ge4']},m16:{b3['mod16_hit']}] "
@@ -189,9 +210,11 @@ def run_family_audit(exponents: Iterable[int] = (5, 8, 12, 16, 20, 24)) -> list[
             res["family_label"] = label
             family_results.append(res)
             b3 = res["break_ge3"]  # type: ignore[index]
+            c1 = res["corridor_mod4_eq1"]  # type: ignore[index]
             print(
                 f"family={label} seed={res['odd_start']} reached_1={res['reached_one']} "
                 f"steps={res['steps']} mean_v2={res['mean_v2_float']} "
+                f"mod4_eq1=[n:{c1['visits']},avg:{c1['mean_v2']}] "
                 f"max_streak={res['max_v2_1_streak']} break_ge3=[23:{b3['v2_23']},ge4:{b3['v2_ge4']}] "
                 f"emp_mult={res['emp_contraction']} vs_rpf={res['rpf_margin']}"
             )
