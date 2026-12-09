@@ -516,3 +516,6 @@
 
 ## Seal Entry — 2026-12-09T12:58:19Z (post 27a05af)
 - **Linked:** verify_l6_e_gates.py extended with high truncation checkpoints (k = 16, 32, 64, 128, 256, 512) and Alpöge bridge metadata (manolesc/ExoticFourSphere + ZilberPinkHeights 42 files -> RPF 1733/2000 = 0.8665).
+
+## Seal Entry — 2026-12-09T12:59:11Z (post 63c423b)
+- **Enriched:** index.html simulator expanded with high-k truncation profile (k = 16, 32, 64, 128, 256, 512) against RPF 1733/2000 (0.8665) and aligned with lean/CollatzEmriye_L6_E_Bridge.lean + verify_l6_e_gates.py.
