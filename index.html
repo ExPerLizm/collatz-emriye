@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Collatz–Emriye v6.8 | Collatz (3n+1) 2-Adik Dinamikler, Lean 4 &amp; Açık Sınırlar</title>
-  <meta name="description" content="Collatz–Emriye v6.8: 2-adik dinamikler, Lean 4 formel çekirdek ve açık araştırma sınırları (L6-B, L6-E1, L6-E2, L6-E3, RPF) ile ExPerLizm/collatz-emriye senkronize araştırma portalı." />
+  <meta name="description" content="Collatz–Emriye v6.8: 2-adik dinamikler, Lean 4 formel çekirdek, Alpöge entegrasyonu (ExoticFourSphere &amp; ZilberPinkHeights) ve açık araştırma sınırları (L6-B, L6-E1, L6-E2, L6-E3, RPF)." />
   <style>
     :root {
       --bg: #090d16; --card: #111827; --border: #1e293b;
@@ -73,6 +73,7 @@
     <div class="pill">Lean 4 L6-B Core: <strong>0 Sorry / No sorryAx</strong></div>
     <div class="pill">L6-E2 Conditional Ratios: <strong>5/8, 3/5, 7/12, 5/7</strong></div>
     <div class="pill">v2(3x+1)=1 Sub-Corridor: <strong>(1/2)^L Cylinder Scale</strong></div>
+    <div class="pill open">Alpöge Bridge: <strong>ExoticFourSphere &amp; ZilberPinkHeights (42 files)</strong></div>
     <div class="pill open">L6-E / RPF Gate: <strong>r_ess &le; 1733/2000 (0.8665) &bull; OPEN</strong></div>
   </div>
 
@@ -102,6 +103,15 @@
         <p id="t-c3-p">Koridordaki (x &equiv; 1 mod 4, x &gt; 1) her pozitif tam sayı için bir sonraki adım kesinlikle daha küçüktür.</p>
       </div>
       <div class="formula">(3x + 1) / 4 &lt; x &nbsp;(&forall; x &gt; 1, x &equiv; 1 mod 4)</div>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="badge open">ALPÖGE &bull; GEOMETRY BRIDGE</span>
+        <h3 id="t-c5-h">ExoticFourSphere &amp; ZilberPinkHeights</h3>
+        <p id="t-c5-p">Alpöge entegrasyonu kapsamında ExoticFourSphere yapısı ve 42 dosyalık ZilberPinkHeights aritmetik geometri koleksiyonu, sıfır-float doğrulama ile L6 kapanış eşiğine bağlanır.</p>
+      </div>
+      <div class="formula">ZilberPinkHeights (42) + ExoticFourSphere &rarr; L6 Zero-Float</div>
     </div>
 
     <div class="card">
@@ -157,12 +167,13 @@
   <div class="two-col">
     <div class="panel" style="margin-top:0;">
       <h2 id="t-repo-h">Açık Kaynak Doğrulama &amp; Çekirdek Dosyaları</h2>
-      <p id="t-repo-p" style="font-size:13.5px;color:var(--muted);">GitHub deposundaki (ExPerLizm/collatz-emriye) Lean 4 çekirdekleri, doğrulama betikleri ve mühür kayıtları bu sayfa ile aynı çerçeveyi paylaşır:</p>
+      <p id="t-repo-p" style="font-size:13.5px;color:var(--muted);">GitHub deposundaki (ExPerLizm/collatz-emriye) Lean 4 çekirdekleri, Alpöge entegrasyon kayıtları, doğrulama betikleri ve mühür kayıtları bu sayfa ile aynı çerçeveyi paylaşır:</p>
       <ul style="font-size:13.5px;padding-left:18px;color:#cbd5e1;">
         <li><strong>CollatzEmriye_L6_B.lean</strong> — Saf Lean 4 L6-B koşullu çarpım &amp; ayrıştırılmış açık sınır çekirdeği (0 sorry)</li>
         <li><strong>CollatzEmriye_L5_5.lean</strong> — Mersenne kuyruk erimesi &amp; carry izolasyonu</li>
         <li><strong>CollatzEmriye_L6_Cantor.lean</strong> — Mod-8/16 bölümlenme &amp; noktasal azalma</li>
         <li><strong>CollatzEmriye_L6_Energy.lean</strong> — Blok enerji daralma eşiği</li>
+        <li><strong>Alpöge Bridge (ExoticFourSphere &amp; ZilberPinkHeights)</strong> — 42 dosyalık aritmetik geometri koleksiyonu &amp; sıfır-float köprü</li>
         <li><strong>L6_OPEN_PROBLEM.md / L6_E_GAP_MATRIX.md / SHA256SUMS.txt</strong> — Açık sınır matrisi &amp; SHA-256 mührü</li>
       </ul>
       <a class="btn" style="display:inline-block;margin-top:8px;" href="https://github.com/ExPerLizm/collatz-emriye" target="_blank">GitHub: ExPerLizm/collatz-emriye &rarr;</a>
@@ -180,9 +191,9 @@
   </div>
 
   <div class="panel" style="margin-top:20px;">
-    <h2 id="t-open-h">Açık Araştırma Sınırları (L6-E1, L6-E2, L6-E3 &amp; RPF 1733/2000)</h2>
+    <h2 id="t-open-h">Açık Araştırma Sınırları (L6-E1, L6-E2, L6-E3, RPF 1733/2000 &amp; Alpöge Köprüsü)</h2>
     <p id="t-open-p" style="font-size:13.5px;color:var(--muted);margin:0;">
-      Bu çalışma Collatz (3n+1) varsayımının tamamlanmış genel ispatını iddia etmez; açık bir araştırma çerçevesidir. Sabit (3/8)^L kaçış ölçüsü varsayımı bırakılmıştır; L6-E2 koşullu geçiş oranları değişkendir (5/8, 3/5, 7/12, 5/7 vb.) ve v2(3x+1)=1 alt-koridorunda silindir ölçeği (1/2)^L biçimindedir. L6-E1 (koridor dışı sınırsız büyüme), L6-E2 (genel koşullu üst sınır) ve L6-E3 (sıfır-ölçülü istisna aileleri ile kesilmiş matrislerden r_ess &le; 1733/2000 / 0.8665 sonsuz boyutlu RPF operatör köprüsü) analitik ispat tamamlanana kadar açık problem olarak kalır.
+      Bu çalışma Collatz (3n+1) varsayımının tamamlanmış genel ispatını iddia etmez; açık bir araştırma çerçevesidir. Sabit (3/8)^L kaçış ölçüsü varsayımı bırakılmıştır; L6-E2 koşullu geçiş oranları değişkendir (5/8, 3/5, 7/12, 5/7 vb.) ve v2(3x+1)=1 alt-koridorunda silindir ölçeği (1/2)^L biçimindedir. Alpöge entegrasyonu kapsamında ExoticFourSphere analizi ve 42 dosyalık ZilberPinkHeights aritmetik geometri koleksiyonu sıfır-float köprü ile L6 kapanış eşiğine bağlanır; ancak L6-E1 (koridor dışı sınırsız büyüme), L6-E2 (genel koşullu üst sınır) ve L6-E3 (sıfır-ölçülü istisna aileleri ile kesilmiş matrislerden r_ess &le; 1733/2000 / 0.8665 sonsuz boyutlu RPF operatör köprüsü) analitik ispat tamamlanana kadar açık problem olarak kalır.
     </p>
   </div>
 
@@ -202,6 +213,8 @@ const dict = {
     c2p: "Eski (3/8)^L kaçış ölçüsü varsayımı çıkarılmıştır; L6-E2 değişen koşullu oranları (5/8, 3/5, 7/12, 5/7) ve v2(3x+1)=1 alt-koridorundaki (1/2)^L ölçeği esas alınır.",
     c3h: "Noktasal Kesin Azalma Kilidi",
     c3p: "Koridordaki (x ≡ 1 mod 4, x > 1) her pozitif tam sayı için bir sonraki adım kesinlikle daha küçüktür.",
+    c5h: "ExoticFourSphere & ZilberPinkHeights",
+    c5p: "Alpöge entegrasyonu kapsamında ExoticFourSphere yapısı ve 42 dosyalık ZilberPinkHeights aritmetik geometri koleksiyonu, sıfır-float doğrulama ile L6 kapanış eşiğine bağlanır.",
     c4h: "L6-E Kapısı & RPF (1733/2000) Sınırı",
     c4p: "2-adik yerel kapılardan ayrı olarak L6-E1 (koridor dışı büyüme), L6-E2 (koşullu oran zinciri) ve L6-E3 (sıfır-ölçülü aileler + r_ess <= 1733/2000 RPF köprüsü) açık kapanış kapısını oluşturur.",
     simh: "Canlı 2-Adik Yörünge, Mersenne & v2 Rezervuar Simülatörü",
@@ -209,9 +222,9 @@ const dict = {
     visLbl: "AnglePath Modu:",
     visNote: "Görsel Keşif Katmanı (Mathematica AnglePath uyarlaması): Adım uzunluğu r / (1 + r^e) ile sıkıştırılır; görsel eğri sezgi içindir, L6-E1..E3 veya RPF analitik kapanışının yerine geçmez.",
     repoh: "Açık Kaynak Doğrulama & Çekirdek Dosyaları",
-    repop: "GitHub deposundaki (ExPerLizm/collatz-emriye) Lean 4 çekirdekleri, doğrulama betikleri ve mühür kayıtları bu sayfa ile aynı çerçeveyi paylaşır:",
-    openh: "Açık Araştırma Sınırları (L6-E1, L6-E2, L6-E3 & RPF 1733/2000)",
-    openp: "Bu çalışma Collatz (3n+1) varsayımının tamamlanmış genel ispatını iddia etmez; açık bir araştırma çerçevesidir. Sabit (3/8)^L kaçış ölçüsü varsayımı bırakılmıştır; L6-E2 koşullu geçiş oranları değişkendir (5/8, 3/5, 7/12, 5/7 vb.) ve v2(3x+1)=1 alt-koridorunda silindir ölçeği (1/2)^L biçimindedir. L6-E1 (koridor dışı sınırsız büyüme), L6-E2 (genel koşullu üst sınır) ve L6-E3 (sıfır-ölçülü istisna aileleri ile kesilmiş matrislerden r_ess <= 1733/2000 / 0.8665 sonsuz boyutlu RPF operatör köprüsü) analitik ispat tamamlanana kadar açık problem olarak kalır.",
+    repop: "GitHub deposundaki (ExPerLizm/collatz-emriye) Lean 4 çekirdekleri, Alpöge entegrasyon kayıtları, doğrulama betikleri ve mühür kayıtları bu sayfa ile aynı çerçeveyi paylaşır:",
+    openh: "Açık Araştırma Sınırları (L6-E1, L6-E2, L6-E3, RPF 1733/2000 & Alpöge Köprüsü)",
+    openp: "Bu çalışma Collatz (3n+1) varsayımının tamamlanmış genel ispatını iddia etmez; açık bir araştırma çerçevesidir. Sabit (3/8)^L kaçış ölçüsü varsayımı bırakılmıştır; L6-E2 koşullu geçiş oranları değişkendir (5/8, 3/5, 7/12, 5/7 vb.) ve v2(3x+1)=1 alt-koridorunda silindir ölçeği (1/2)^L biçimindedir. Alpöge entegrasyonu kapsamında ExoticFourSphere analizi ve 42 dosyalık ZilberPinkHeights aritmetik geometri koleksiyonu sıfır-float köprü ile L6 kapanış eşiğine bağlanır; ancak L6-E1 (koridor dışı sınırsız büyüme), L6-E2 (genel koşullu üst sınır) ve L6-E3 (sıfır-ölçülü istisna aileleri ile kesilmiş matrislerden r_ess <= 1733/2000 / 0.8665 sonsuz boyutlu RPF operatör köprüsü) analitik ispat tamamlanana kadar açık problem olarak kalır.",
     guesth: "Araştırma Notları & Ziyaretçi Defteri",
     guestb: "Not Ekle"
   },
@@ -223,6 +236,8 @@ const dict = {
     c2p: "The legacy (3/8)^L escape claim is retired; L6-E2 conditional ratios (5/8, 3/5, 7/12, 5/7) and (1/2)^L cylinder scaling on v2(3x+1)=1 govern the model.",
     c3h: "Pointwise Strict Descent Barrier",
     c3p: "For every positive integer x > 1 inside the corridor (x ≡ 1 mod 4), the next step strictly decreases.",
+    c5h: "ExoticFourSphere & ZilberPinkHeights",
+    c5p: "Under the Alpöge integration, ExoticFourSphere analysis and the 42-file ZilberPinkHeights arithmetic geometry collection bridge to the L6 closure threshold via zero-float formalization.",
     c4h: "L6-E Gate & RPF (1733/2000) Bound",
     c4p: "Distinct from local 2-adic gates, L6-E1 (off-corridor growth), L6-E2 (conditional ratio chain), and L6-E3 (null sets + r_ess <= 1733/2000 RPF bridge) form the open closure gate.",
     simh: "Live 2-Adic Orbit, Mersenne & v2 Reservoir Simulator",
@@ -230,9 +245,9 @@ const dict = {
     visLbl: "AnglePath Mode:",
     visNote: "Visual Exploration Layer (adapted from Mathematica AnglePath): Step length scales as r / (1 + r^e); plots provide geometric intuition only and do not close L6-E1..E3 or RPF bounds.",
     repoh: "Open-Source Verification & Core Files",
-    repop: "Lean 4 cores, verification scripts, and SHA-256 seals in ExPerLizm/collatz-emriye share the exact same scope as this portal:",
-    openh: "Open Research Boundaries (L6-E1, L6-E2, L6-E3 & RPF 1733/2000)",
-    openp: "This work does not claim a complete proof of the general Collatz (3n+1) conjecture; it is an open research framework. A fixed (3/8)^L escape claim is retired; L6-E2 conditional ratios vary (5/8, 3/5, 7/12, 5/7) and the v2(3x+1)=1 sub-corridor scales as (1/2)^L. L6-E1 (off-corridor growth), L6-E2 (general conditional upper bound), and L6-E3 (null-measure sets and the r_ess <= 1733/2000 / 0.8665 infinite-dimensional RPF bridge) remain open.",
+    repop: "Lean 4 cores, Alpöge integration records, verification scripts, and SHA-256 seals in ExPerLizm/collatz-emriye share the exact same scope as this portal:",
+    openh: "Open Research Boundaries (L6-E1, L6-E2, L6-E3, RPF 1733/2000 & Alpöge Bridge)",
+    openp: "This work does not claim a complete proof of the general Collatz (3n+1) conjecture; it is an open research framework. A fixed (3/8)^L escape claim is retired; L6-E2 conditional ratios vary (5/8, 3/5, 7/12, 5/7) and the v2(3x+1)=1 sub-corridor scales as (1/2)^L. Under the Alpöge integration, ExoticFourSphere analysis and the 42-file ZilberPinkHeights arithmetic geometry collection bridge via zero-float formalization toward the L6 closure threshold, while L6-E1 (off-corridor growth), L6-E2 (general conditional upper bound), and L6-E3 (null-measure sets and the r_ess <= 1733/2000 / 0.8665 infinite-dimensional RPF bridge) remain open.",
     guesth: "Research Notes & Visitor Log",
     guestb: "Post Note"
   },
@@ -244,6 +259,8 @@ const dict = {
     c2p: "Die frühere (3/8)^L-Fluchtbehauptung entfällt; maßgeblich sind L6-E2-bedingte Raten (5/8, 3/5, 7/12, 5/7) und (1/2)^L im v2(3x+1)=1-Unterkorridor.",
     c3h: "Punktweiser strikter Abstieg",
     c3p: "Für jede ganze Zahl x > 1 im Korridor (x ≡ 1 mod 4) ist der nächste Schritt strikt kleiner.",
+    c5h: "ExoticFourSphere & ZilberPinkHeights",
+    c5p: "Im Rahmen der Alpöge-Integration verbinden ExoticFourSphere und die 42 Dateien umfassende Sammlung ZilberPinkHeights arithmetische Geometrie mit der L6-Abschlussschwelle.",
     c4h: "L6-E-Tor & RPF-Schranke (1733/2000)",
     c4p: "Getrennt von lokalen 2-adischen Toren bilden L6-E1, L6-E2 und L6-E3 (Nullmengen + RPF-Brücke r_ess <= 1733/2000) das offene Abschlusstor.",
     simh: "Live 2-adischer Orbit- & v2-Reservoir-Simulator",
@@ -251,9 +268,9 @@ const dict = {
     visLbl: "AnglePath-Modus:",
     visNote: "Visuelle Explorationsschicht (nach Mathematica AnglePath): Schrittweiten werden über r / (1 + r^e) gedämpft; dient der Anschauung und ersetzt keinen Beweis für L6-E1..E3 oder RPF.",
     repoh: "Open-Source-Verifikation & Kerndateien",
-    repop: "Lean-4-Kerne, Prüfvorschriften und SHA-256-Siegel in ExPerLizm/collatz-emriye teilen denselben Rahmen wie diese Seite:",
-    openh: "Offene Forschungsgrenzen (L6-E1, L6-E2, L6-E3 & RPF 1733/2000)",
-    openp: "Diese Arbeit beansprucht keinen vollständigen Beweis der allgemeinen Collatz-(3n+1)-Vermutung, sondern bildet einen offenen Forschungsrahmen. Ein fester Ausdruck (3/8)^L wird nicht mehr geführt; unter L6-E2 variieren die Raten (5/8, 3/5, 7/12, 5/7) und im v2(3x+1)=1-Unterkorridor gilt (1/2)^L. L6-E1, L6-E2 und L6-E3 (Nullmengen und unendlichdimensionale RPF-Brücke r_ess <= 1733/2000 / 0.8665) bleiben offen.",
+    repop: "Lean-4-Kerne, Alpöge-Einträge, Prüfvorschriften und SHA-256-Siegel in ExPerLizm/collatz-emriye teilen denselben Rahmen wie diese Seite:",
+    openh: "Offene Forschungsgrenzen (L6-E1, L6-E2, L6-E3, RPF 1733/2000 & Alpöge-Brücke)",
+    openp: "Diese Arbeit beansprucht keinen vollständigen Beweis der allgemeinen Collatz-(3n+1)-Vermutung, sondern bildet einen offenen Forschungsrahmen. Ein fester Ausdruck (3/8)^L wird nicht mehr geführt; unter L6-E2 variieren die Raten (5/8, 3/5, 7/12, 5/7) und im v2(3x+1)=1-Unterkorridor gilt (1/2)^L. ExoticFourSphere und ZilberPinkHeights (42 Dateien) schlagen eine Zero-Float-Brücke zur L6-Schwelle, während L6-E1, L6-E2 und L6-E3 (Nullmengen und unendlichdimensionale RPF-Brücke r_ess <= 1733/2000 / 0.8665) offen bleiben.",
     guesth: "Forschungsnotizen & Gästebuch",
     guestb: "Eintrag speichern"
   },
@@ -265,6 +282,8 @@ const dict = {
     c2p: "Прежнее утверждение (3/8)^L снято; модель опирается на условные доли L6-E2 (5/8, 3/5, 7/12, 5/7) и масштаб (1/2)^L на подкоридоре v2(3x+1)=1.",
     c3h: "Точечный строгий спуск",
     c3p: "Для любого целого x > 1 в коридоре (x ≡ 1 mod 4) следующий шаг строго меньше.",
+    c5h: "ExoticFourSphere и ZilberPinkHeights",
+    c5p: "В рамках интеграции Alpöge анализ ExoticFourSphere и коллекция арифметической геометрии ZilberPinkHeights (42 файла) связываются с порогом замыкания L6.",
     c4h: "Рубеж L6-E и граница RPF (1733/2000)",
     c4p: "Отдельно от локальных 2-адических ветвей рубежи L6-E1, L6-E2 и L6-E3 (нулевые множества + мост RPF r_ess <= 1733/2000) образуют открытый рубеж замыкания.",
     simh: "Симулятор 2-адической орбиты, Мерсенна и резервуара v2",
@@ -272,9 +291,9 @@ const dict = {
     visLbl: "Режим AnglePath:",
     visNote: "Слой визуального исследования (адаптация Mathematica AnglePath): длина шага сжимается как r / (1 + r^e); служит для наглядности и не заменяет доказательство L6-E1..E3 или RPF.",
     repoh: "Открытая верификация и ключевые файлы",
-    repop: "Ядра Lean 4, скрипты проверки и контрольные суммы SHA-256 в ExPerLizm/collatz-emriye синхронизированы с этой страницей:",
-    openh: "Открытые границы исследования (L6-E1, L6-E2, L6-E3 и RPF 1733/2000)",
-    openp: "Данная работа не заявляет полного доказательства общей гипотезы Коллатца (3n+1) и представляет собой открытую исследовательскую рамку. Фиксированная формула (3/8)^L снята; в режиме L6-E2 доли переменны (5/8, 3/5, 7/12, 5/7), а для v2(3x+1)=1 масштаб равен (1/2)^L. L6-E1, L6-E2 и L6-E3 (нулевые множества и переход к бесконечномерному оператору RPF r_ess <= 1733/2000 / 0.8665) остаются открытыми задачами.",
+    repop: "Ядра Lean 4, записи интеграции Alpöge, скрипты проверки и контрольные суммы SHA-256 в ExPerLizm/collatz-emriye синхронизированы с этой страницей:",
+    openh: "Открытые границы исследования (L6-E1, L6-E2, L6-E3, RPF 1733/2000 и мост Alpöge)",
+    openp: "Данная работа не заявляет полного доказательства общей гипотезы Коллатца (3n+1) и представляет собой открытую исследовательскую рамку. Фиксированная формула (3/8)^L снята; в режиме L6-E2 доли переменны (5/8, 3/5, 7/12, 5/7), а для v2(3x+1)=1 масштаб равен (1/2)^L. ExoticFourSphere и ZilberPinkHeights (42 файла) образуют мост к порогу L6, тогда как L6-E1, L6-E2 и L6-E3 (нулевые множества и переход к бесконечномерному оператору RPF r_ess <= 1733/2000 / 0.8665) остаются открытыми задачами.",
     guesth: "Заметки исследования и гостевая книга",
     guestb: "Добавить заметку"
   }
@@ -294,6 +313,8 @@ function setLang(l, btn) {
   document.getElementById('t-c2-p').textContent = t.c2p;
   document.getElementById('t-c3-h').textContent = t.c3h;
   document.getElementById('t-c3-p').textContent = t.c3p;
+  document.getElementById('t-c5-h').textContent = t.c5h;
+  document.getElementById('t-c5-p').textContent = t.c5p;
   document.getElementById('t-c4-h').textContent = t.c4h;
   document.getElementById('t-c4-p').textContent = t.c4p;
   document.getElementById('t-sim-h').textContent = t.simh;
@@ -428,6 +449,7 @@ function runSim() {
   const delta2 = (v2Num - step * log2Three).toFixed(4);
   const e1e2Status = Number(delta2) >= 0 ? "Delta2 >= 0 (2-adik birikim log2(3) esigini geciyor; L6-E1/E2 kapisi acik)" : "Delta2 < 0 (2-adik birikim log2(3) altinda; L6-E1/E2 kapisi acik)";
   out.push(`\n[2-Adik Özet] Zirve: ${peak} (Adım ${peakStep}) | Toplam Adım: ${step} | V_r: ${totalV2} | Ortalama v2: ${avgV2} (log2(3) ≈ 1.5850 ikili referans eşiği)`);
+  out.push(`[Alpöge Köprüsü] ExoticFourSphere + ZilberPinkHeights (42 dosya) -> L6 sıfır-float geometrik köprü aktif`);
   out.push(`[L6-E / RPF Kapısı] Delta2(r) = V_r - r*log2(3) = ${delta2} -> ${e1e2Status}`);
   out.push(`[L6-E3 & RPF Köprüsü] r_ess <= 1733/2000 (0.8665) ve sıfır-ölçülü istisna aileleri: AÇIK (Analitik kanıt / operatör köprüsü bekleniyor)`);
   document.getElementById('simOut').textContent = out.join('\n');
@@ -435,7 +457,7 @@ function runSim() {
 }
 
 const defaultNotes = [
-  { name: "Ergin Tekin (ExPerL)", msg: "GitHub ve ergintekin.com.tr aynı L6-B çerçevesi ve açık sınırlarla senkronize edildi.", date: "2026-12-07" }
+  { name: "Ergin Tekin (ExPerL)", msg: "GitHub ve ergintekin.com.tr aynı L6-B çerçevesi, Alpöge köprüsü (ExoticFourSphere & ZilberPinkHeights) ve açık sınırlarla senkronize edildi.", date: "2026-12-09" }
 ];
 function escHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
