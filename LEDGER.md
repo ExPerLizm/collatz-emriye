@@ -528,3 +528,6 @@
 
 ## Seal Entry — 2026-12-09T16:18:57Z (post 1dc1415)
 - **Refined:** audit_l6_modules.py now separates code-level sorry usages from comment/prose mentions, and verify_l6_e_gates.py tracks fine truncation checkpoints (8..512) including high-multiplier seeds (27, 703, 937) relative to RPF 1733/2000 (0.8665).
+
+## Seal Entry — 2026-12-09T16:19:49Z (post 3955a53)
+- **Added:** lean/CollatzEmriye_L6_B_Implications.lean (0 sorry) making joint L6-E1..E3 / RPF (1733/2000) closure implications explicit as conditional conjunction/elimination lemmas.
