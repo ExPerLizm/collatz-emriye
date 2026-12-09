@@ -561,3 +561,6 @@
 
 ## Seal Entry — 2026-12-09T16:43:56Z (post 896f961)
 - **L6-E3 Boundary Recorded:** Documented 2^24-1 (emp_mult=0.908038, vs_rpf=+0.041538, max_streak=23) and companion null-family results in L6_OPEN_PROBLEM.md, confirming finite-orbit multipliers do not substitute for the RPF 1733/2000 (0.8665) operator bound.
+
+## Seal Entry — 2026-12-09T16:44:24Z (post 8173617)
+- **Refined Lean Implications:** Expanded lean/CollatzEmriye_L6_B_Implications.lean (0 sorry) with DriftAndCarryBounds, SpectralAndNullClosure, conditional_global_closure, and rpf_cap_lt_one (1733 < 2000).
