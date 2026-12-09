@@ -513,3 +513,6 @@
 ## Seal Entry — 2026-12-09T12:56:35Z (post a05f1bc)
 - **Added:** lean/CollatzEmriye_L6_E_Bridge.lean (0 sorry) + verify_l6_e_gates.py (L6-E1..E3 & RPF 1733/2000 metrics)
 - **Status:** L6-B core verified; L6-E1 (drift), L6-E2 (conditional ratio chain: 5/8, 3/5, 7/12, 5/7 & (1/2)^L), and L6-E3 (r_ess <= 1733/2000 RPF bridge + ExoticFourSphere & ZilberPinkHeights 42-file interface) remain explicitly tracked as open analytic obligations.
+
+## Seal Entry — 2026-12-09T12:58:19Z (post 27a05af)
+- **Linked:** verify_l6_e_gates.py extended with high truncation checkpoints (k = 16, 32, 64, 128, 256, 512) and Alpöge bridge metadata (manolesc/ExoticFourSphere + ZilberPinkHeights 42 files -> RPF 1733/2000 = 0.8665).

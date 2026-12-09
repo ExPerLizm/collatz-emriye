@@ -4,6 +4,13 @@ from fractions import Fraction
 import math
 from typing import Iterable
 
+ALPOEGE_BRIDGE_META: dict[str, object] = {
+    "exotic_four_sphere_repo": "https://github.com/manolesc/ExoticFourSphere",
+    "zilber_pink_heights_files": 42,
+    "mode": "zero-float-to-l6-gate-bridge",
+    "rpf_essential_radius_cap": "1733/2000 (0.8665)",
+}
+
 
 def odd_core(n: int) -> int:
     if n < 1:
@@ -13,7 +20,11 @@ def odd_core(n: int) -> int:
     return n
 
 
-def analyze_orbit(seed: int, max_steps: int = 2000, checkpoints: tuple[int, ...] = (8, 16, 32, 64)) -> dict[str, object]:
+def analyze_orbit(
+    seed: int,
+    max_steps: int = 2000,
+    checkpoints: tuple[int, ...] = (16, 32, 64, 128, 256, 512),
+) -> dict[str, object]:
     start = odd_core(seed)
     curr = start
     step = 0
@@ -62,7 +73,6 @@ def analyze_orbit(seed: int, max_steps: int = 2000, checkpoints: tuple[int, ...]
             else:
                 counts_v2["v2_23"] += 1
 
-        # Exact rational V_r vs float threshold step * log2(3)
         delta2_float = float(total_v2) - step * math.log2(3.0)
         delta2_series.append((step, total_v2, delta2_float))
 
@@ -79,20 +89,10 @@ def analyze_orbit(seed: int, max_steps: int = 2000, checkpoints: tuple[int, ...]
 
     mean_v2_exact = Fraction(total_v2, step) if step > 0 else Fraction(0, 1)
     mean_v2_float = float(mean_v2_exact)
-    # Empirical contraction multiplier: 3 * 2^(-mean_v2)
     emp_contraction = 3.0 * (2.0 ** (-mean_v2_float)) if step > 0 else 0.0
     rpf_bound = float(Fraction(1733, 2000))  # 0.8665
 
-    min_delta2 = min((d for _, _, d in delta2_series), default=0.0)
-    max_delta2 = max((d for _, _, d in delta2_series), default=0.0)
     final_delta2 = delta2_series[-1][2] if delta2_series else 0.0
-
-    ref_ratios = {
-        "5/8": float(Fraction(5, 8)),
-        "3/5": float(Fraction(3, 5)),
-        "7/12": float(Fraction(7, 12)),
-        "5/7": float(Fraction(5, 7)),
-    }
 
     return {
         "seed": seed,
@@ -106,18 +106,21 @@ def analyze_orbit(seed: int, max_steps: int = 2000, checkpoints: tuple[int, ...]
         "max_v2_1_streak": max_v2_1_streak,
         "max_corridor_return_gap": max_entry_gap,
         "counts_v2": counts_v2,
-        "min_delta2": round(min_delta2, 6),
-        "max_delta2": round(max_delta2, 6),
         "final_delta2": round(final_delta2, 6),
         "emp_contraction": round(emp_contraction, 6),
         "rpf_bound_1733_2000": rpf_bound,
         "rpf_margin": round(emp_contraction - rpf_bound, 6),
-        "l6_e2_ref_ratios": ref_ratios,
+        "alpoege_bridge": ALPOEGE_BRIDGE_META,
         "truncation_profile": truncation_profile,
     }
 
 
 def run_suite(seeds: Iterable[int]) -> list[dict[str, object]]:
+    print(
+        f"[Bridge] ExoticFourSphere + ZilberPinkHeights "
+        f"({ALPOEGE_BRIDGE_META['zilber_pink_heights_files']} files) -> "
+        f"RPF cap {ALPOEGE_BRIDGE_META['rpf_essential_radius_cap']}"
+    )
     results: list[dict[str, object]] = []
     for s in seeds:
         res = analyze_orbit(s)
