@@ -65,3 +65,16 @@ This document records the exact analytic and formal gaps separating the verified
 - Recommendation: drop `1733/2000`; adopt pressure `p(s) = 1/(2^{s+1}-1)` and the `3/4` a.e. multiplier, or restate E3 as the provable stochastic-surrogate theorem with `O(2^{-αk})` Hölder truncation bounds (Slipantschuk/Bandtlow–Just rigorous-numerics methodology).
 - E3a cycle exclusion is **importable from literature**: Steiner 1977 (no 1-cycles), Simons–de Weger 2005 (no m-cycles, m ≤ 75), Hercher 2023 (+2026 corrigendum, m ≤ 91), Eliahou/Barina `2^71` ⇒ nontrivial cycle length > 3.55·10^11 (`work/LITERATURE_MAP.md`).
 - Naming flag: `ExoticFourSphere` / `ZilberPinkHeights` / "Emriye bridge" are **project-internal** (renamed from "Alpöge" to Emriye bridge, 2026-12-14); no published external work connects to Collatz — the conjectural link must be stated explicitly.
+
+---
+
+## 2026-12-15 — Exact-Valuation Chain & mod-128 Sieve (work/ artifacts)
+
+### Proven (Lean 4 core, 0 sorry)
+- **`work/chain_structure.lean`** — the (*) system as a Lean object: `orbit_chain_exact` gives `2^{C_j}·u_j = 3^{A_j}·u_0 + B_j` UNCONDITIONALLY for every odd positive seed (re-encoding of the orbit, no divergence hypothesis). `exact_valuation`: `v2(3^{A_{j+1}}u_0+B_{j+1}) = C_{j+1}` exactly. `density_bound`: `3^{A_j} ≤ u_j·2^{C_j}`. `repay_dichotomy`: `v ≤ L+2` OR single exceptional class `3^{L+1}u ≡ 1 (mod 2^{L+2})`. `cylinder_unique`: `u_0` pinned to a unique class mod `2^{C_j}`. LTE odd case `v2(3^n−1)=1` for n odd.
+- **`work/minimal_counterexample.lean`** — sieve now reaches **mod 128**: `minimal_mod128` forces any minimal counterexample into 13 classes {27,31,39,47,63,71,79,91,95,103,111,123,127}.
+- **`work/everett_bijection.lean`** — length-k parity vector determines `x mod 2^k` (Everett injectivity direction).
+
+### Open core (unchanged, now sharper)
+- Divergence ⟺ infinite consistent (*) system on one `u_0 ∈ ℕ` ⟺ `ρ_par ∈ ℤ₂ \ ℕ` (Bernstein–Lagarias parity 2-adic irrational). All 2-adic obstructions are vacuous — every finite block word is realized; the wall is purely archimedean.
+- Next gates in flight: LTE even case `v2(3^n−1)=2+v2 n`, mod-256 sieve, `BakerV2Bound` as section hypothesis (p-adic Bugeaud–Laurent, never axiom), Everett surjectivity.
