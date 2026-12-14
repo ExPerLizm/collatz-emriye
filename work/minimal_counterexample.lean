@@ -135,6 +135,60 @@ theorem minimal_mod32 {n : Nat} (h : IsMinimal n) :
     exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 5))
   · omega
 
+-- mod-128 sieve: lifts of the mod-32 survivors {7,15,27,31} that die are
+-- {7,15,59}; survivors mod 128: {27,31,39,47,63,71,79,91,95,103,111,123,127}.
+theorem mod128_7_descent (n : Nat) (hr : n % 128 = 7) :
+    0 < shortIter 7 n ∧ shortIter 7 n < n := by
+  have h0 : n % 2 ≠ 0 := by omega
+  have h1 : ((3*n+1)/2) % 2 ≠ 0 := by omega
+  have h2 : ((3*((3*n+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h3 : ((3*((3*((3*n+1)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h4 : (((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2) % 2 ≠ 0 := by omega
+  have h5 : ((3*(((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2)+1)/2) % 2 = 0 := by omega
+  have h6 : (((3*(((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2)+1)/2)/2) % 2 = 0 := by omega
+  simp only [shortIter, shortcut, h0, h1, h2, h3, h4, h5, h6, ite_false, ite_true]
+  omega
+
+theorem mod128_15_descent (n : Nat) (hr : n % 128 = 15) :
+    0 < shortIter 7 n ∧ shortIter 7 n < n := by
+  have h0 : n % 2 ≠ 0 := by omega
+  have h1 : ((3*n+1)/2) % 2 ≠ 0 := by omega
+  have h2 : ((3*((3*n+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h3 : ((3*((3*((3*n+1)/2)+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h4 : ((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h5 : (((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)/2) % 2 = 0 := by omega
+  have h6 : ((((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)/2)/2) % 2 = 0 := by omega
+  simp only [shortIter, shortcut, h0, h1, h2, h3, h4, h5, h6, ite_false, ite_true]
+  omega
+
+theorem mod128_59_descent (n : Nat) (hr : n % 128 = 59) :
+    0 < shortIter 7 n ∧ shortIter 7 n < n := by
+  have h0 : n % 2 ≠ 0 := by omega
+  have h1 : ((3*n+1)/2) % 2 ≠ 0 := by omega
+  have h2 : ((3*((3*n+1)/2)+1)/2) % 2 = 0 := by omega
+  have h3 : (((3*((3*n+1)/2)+1)/2)/2) % 2 ≠ 0 := by omega
+  have h4 : ((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h5 : ((3*((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h6 : (((3*((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2)+1)/2)/2) % 2 = 0 := by omega
+  simp only [shortIter, shortcut, h0, h1, h2, h3, h4, h5, h6, ite_false, ite_true]
+  omega
+
+theorem minimal_mod128 {n : Nat} (h : IsMinimal n) :
+    n % 128 = 27 ∨ n % 128 = 31 ∨ n % 128 = 39 ∨ n % 128 = 47 ∨
+    n % 128 = 63 ∨ n % 128 = 71 ∨ n % 128 = 79 ∨ n % 128 = 91 ∨
+    n % 128 = 95 ∨ n % 128 = 103 ∨ n % 128 = 111 ∨ n % 128 = 123 ∨
+    n % 128 = 127 := by
+  have h32 := minimal_mod32 h
+  by_cases hr : n % 128 = 7 ∨ n % 128 = 15 ∨ n % 128 = 59
+  · rcases hr with hr | hr | hr
+    · obtain ⟨hp, hl⟩ := mod128_7_descent n hr
+      exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 7))
+    · obtain ⟨hp, hl⟩ := mod128_15_descent n hr
+      exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 7))
+    · obtain ⟨hp, hl⟩ := mod128_59_descent n hr
+      exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 7))
+  · omega
+
 private theorem eight_le_pow (v : Nat) (hv : 3 ≤ v) : 8 ≤ 2 ^ v := by
   obtain ⟨t, rfl⟩ : ∃ t, v = t + 3 := ⟨v - 3, by omega⟩
   have ht : 1 ≤ 2 ^ t := Nat.one_le_pow t 2 (by decide)
