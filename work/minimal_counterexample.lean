@@ -189,6 +189,127 @@ theorem minimal_mod128 {n : Nat} (h : IsMinimal n) :
       exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 7))
   · omega
 
+-- mod-256 sieve: lifts of the mod-128 survivors
+-- {27,31,39,47,63,71,79,91,95,103,111,123,127} that die are
+-- {39,79,95,123,175,199,219}; survivors mod 256:
+-- {27,31,47,63,71,91,103,111,127,155,159,167,191,207,223,231,239,251,255}.
+theorem mod256_39_descent (n : Nat) (hr : n % 256 = 39) :
+    0 < shortIter 8 n ∧ shortIter 8 n < n := by
+  have h0 : n % 2 ≠ 0 := by omega
+  have h1 : ((3*n+1)/2) % 2 ≠ 0 := by omega
+  have h2 : ((3*((3*n+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h3 : ((3*((3*((3*n+1)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h4 : (((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2) % 2 ≠ 0 := by omega
+  have h5 : ((3*(((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h6 : ((3*((3*(((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h7 : (((3*((3*(((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2)+1)/2)+1)/2)/2) % 2 = 0 := by omega
+  simp only [shortIter, shortcut, h0, h1, h2, h3, h4, h5, h6, h7, ite_false, ite_true]
+  omega
+
+theorem mod256_79_descent (n : Nat) (hr : n % 256 = 79) :
+    0 < shortIter 8 n ∧ shortIter 8 n < n := by
+  have h0 : n % 2 ≠ 0 := by omega
+  have h1 : ((3*n+1)/2) % 2 ≠ 0 := by omega
+  have h2 : ((3*((3*n+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h3 : ((3*((3*((3*n+1)/2)+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h4 : ((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h5 : (((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)/2) % 2 = 0 := by omega
+  have h6 : ((((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)/2)/2) % 2 ≠ 0 := by omega
+  have h7 : ((3*((((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)/2)/2)+1)/2) % 2 = 0 := by omega
+  simp only [shortIter, shortcut, h0, h1, h2, h3, h4, h5, h6, h7, ite_false, ite_true]
+  omega
+
+theorem mod256_95_descent (n : Nat) (hr : n % 256 = 95) :
+    0 < shortIter 8 n ∧ shortIter 8 n < n := by
+  have h0 : n % 2 ≠ 0 := by omega
+  have h1 : ((3*n+1)/2) % 2 ≠ 0 := by omega
+  have h2 : ((3*((3*n+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h3 : ((3*((3*((3*n+1)/2)+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h4 : ((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h5 : ((3*((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h6 : (((3*((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)+1)/2)/2) % 2 = 0 := by omega
+  have h7 : ((((3*((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)+1)/2)/2)/2) % 2 = 0 := by omega
+  simp only [shortIter, shortcut, h0, h1, h2, h3, h4, h5, h6, h7, ite_false, ite_true]
+  omega
+
+theorem mod256_123_descent (n : Nat) (hr : n % 256 = 123) :
+    0 < shortIter 8 n ∧ shortIter 8 n < n := by
+  have h0 : n % 2 ≠ 0 := by omega
+  have h1 : ((3*n+1)/2) % 2 ≠ 0 := by omega
+  have h2 : ((3*((3*n+1)/2)+1)/2) % 2 = 0 := by omega
+  have h3 : (((3*((3*n+1)/2)+1)/2)/2) % 2 ≠ 0 := by omega
+  have h4 : ((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h5 : ((3*((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h6 : (((3*((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2)+1)/2)/2) % 2 ≠ 0 := by omega
+  have h7 : ((3*(((3*((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2)+1)/2)/2)+1)/2) % 2 = 0 := by omega
+  simp only [shortIter, shortcut, h0, h1, h2, h3, h4, h5, h6, h7, ite_false, ite_true]
+  omega
+
+theorem mod256_175_descent (n : Nat) (hr : n % 256 = 175) :
+    0 < shortIter 8 n ∧ shortIter 8 n < n := by
+  have h0 : n % 2 ≠ 0 := by omega
+  have h1 : ((3*n+1)/2) % 2 ≠ 0 := by omega
+  have h2 : ((3*((3*n+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h3 : ((3*((3*((3*n+1)/2)+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h4 : ((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h5 : (((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)/2) % 2 ≠ 0 := by omega
+  have h6 : ((3*(((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)/2)+1)/2) % 2 = 0 := by omega
+  have h7 : (((3*(((3*((3*((3*((3*n+1)/2)+1)/2)+1)/2)+1)/2)/2)+1)/2)/2) % 2 = 0 := by omega
+  simp only [shortIter, shortcut, h0, h1, h2, h3, h4, h5, h6, h7, ite_false, ite_true]
+  omega
+
+theorem mod256_199_descent (n : Nat) (hr : n % 256 = 199) :
+    0 < shortIter 8 n ∧ shortIter 8 n < n := by
+  have h0 : n % 2 ≠ 0 := by omega
+  have h1 : ((3*n+1)/2) % 2 ≠ 0 := by omega
+  have h2 : ((3*((3*n+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h3 : ((3*((3*((3*n+1)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h4 : (((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2) % 2 ≠ 0 := by omega
+  have h5 : ((3*(((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2)+1)/2) % 2 = 0 := by omega
+  have h6 : (((3*(((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2)+1)/2)/2) % 2 ≠ 0 := by omega
+  have h7 : ((3*(((3*(((3*((3*((3*n+1)/2)+1)/2)+1)/2)/2)+1)/2)/2)+1)/2) % 2 = 0 := by omega
+  simp only [shortIter, shortcut, h0, h1, h2, h3, h4, h5, h6, h7, ite_false, ite_true]
+  omega
+
+theorem mod256_219_descent (n : Nat) (hr : n % 256 = 219) :
+    0 < shortIter 8 n ∧ shortIter 8 n < n := by
+  have h0 : n % 2 ≠ 0 := by omega
+  have h1 : ((3*n+1)/2) % 2 ≠ 0 := by omega
+  have h2 : ((3*((3*n+1)/2)+1)/2) % 2 = 0 := by omega
+  have h3 : (((3*((3*n+1)/2)+1)/2)/2) % 2 ≠ 0 := by omega
+  have h4 : ((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h5 : ((3*((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2)+1)/2) % 2 ≠ 0 := by omega
+  have h6 : ((3*((3*((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2)+1)/2)+1)/2) % 2 = 0 := by omega
+  have h7 : (((3*((3*((3*(((3*((3*n+1)/2)+1)/2)/2)+1)/2)+1)/2)+1)/2)/2) % 2 = 0 := by omega
+  simp only [shortIter, shortcut, h0, h1, h2, h3, h4, h5, h6, h7, ite_false, ite_true]
+  omega
+
+theorem minimal_mod256 {n : Nat} (h : IsMinimal n) :
+    n % 256 = 27 ∨ n % 256 = 31 ∨ n % 256 = 47 ∨ n % 256 = 63 ∨
+    n % 256 = 71 ∨ n % 256 = 91 ∨ n % 256 = 103 ∨ n % 256 = 111 ∨
+    n % 256 = 127 ∨ n % 256 = 155 ∨ n % 256 = 159 ∨ n % 256 = 167 ∨
+    n % 256 = 191 ∨ n % 256 = 207 ∨ n % 256 = 223 ∨ n % 256 = 231 ∨
+    n % 256 = 239 ∨ n % 256 = 251 ∨ n % 256 = 255 := by
+  have h128 := minimal_mod128 h
+  by_cases hr : n % 256 = 39 ∨ n % 256 = 79 ∨ n % 256 = 95 ∨
+      n % 256 = 123 ∨ n % 256 = 175 ∨ n % 256 = 199 ∨ n % 256 = 219
+  · rcases hr with hr | hr | hr | hr | hr | hr | hr
+    · obtain ⟨hp, hl⟩ := mod256_39_descent n hr
+      exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 8))
+    · obtain ⟨hp, hl⟩ := mod256_79_descent n hr
+      exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 8))
+    · obtain ⟨hp, hl⟩ := mod256_95_descent n hr
+      exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 8))
+    · obtain ⟨hp, hl⟩ := mod256_123_descent n hr
+      exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 8))
+    · obtain ⟨hp, hl⟩ := mod256_175_descent n hr
+      exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 8))
+    · obtain ⟨hp, hl⟩ := mod256_199_descent n hr
+      exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 8))
+    · obtain ⟨hp, hl⟩ := mod256_219_descent n hr
+      exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 8))
+  · omega
+
 private theorem eight_le_pow (v : Nat) (hv : 3 ≤ v) : 8 ≤ 2 ^ v := by
   obtain ⟨t, rfl⟩ : ∃ t, v = t + 3 := ⟨v - 3, by omega⟩
   have ht : 1 ≤ 2 ^ t := Nat.one_le_pow t 2 (by decide)
