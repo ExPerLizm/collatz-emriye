@@ -139,3 +139,7 @@ dead letters — no theorem references them.
    as explicitly speculative notation.
 5. Remove or annotate "42-file ZilberPinkHeights collection" references —
    the collection is not present in the repository.
+
+## Follow-up (2026-12-15) — bridge rebuilt, audit items resolved
+
+§4 repair items executed: `lean/CollatzConditionalBridges.lean` rewritten — every gate now discharged by PROVED theorems (`pow2_dvd_three_mul_iff`, `minimal_odd`/`minimal_mod4`, `everett_bijection` from work/*.lean); removed fields recorded as uninstantiated `Prop`s in `OpenObligations` with `-- REQUIRES:` markers; "ZilberPinkHeights" references deleted. `verifier/verify_emriye_bridges.py` relabelled ([STRUCTURE]/[ARITHMETIC]/[PROOF]) — no misleading PASS. Bridge now carries real (modest) Collatz content; still does not touch L6-B axioms or claim closure. Stale name references in EMRIYE_BRIDGE_REV_20261208.md/LEDGER.md are historical records.

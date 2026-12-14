@@ -1,7 +1,20 @@
 #!/usr/bin/env python3
 """
-Collatz-Emriye v6.9 — Emriye & Zilber-Pink Conditional Bridge Verifier
-Zero-Float Integer-Only Arithmetic & Lean 4 Structure Consistency Check
+Collatz-Emriye — Emriye Bridge Verifier (honest rebuild, v6.10)
+
+This script NO LONGER prints a misleading "4/4 PASS". It performs three
+kinds of checks, labelled separately:
+
+  [STRUCTURE]  static checks on lean/CollatzConditionalBridges.lean:
+               required symbols present, overclaimed symbols absent,
+               zero-float AST check on this file.
+  [ARITHMETIC] spot-checks of pure integer arithmetic. These verify
+               arithmetic sanity ONLY — they do not verify any Lean
+               theorem and prove nothing about Collatz orbits.
+  [PROOF]      informational: the Lean gates are discharged by proved
+               theorems in work/everett_bijection.lean and
+               work/minimal_counterexample.lean. Compile those with
+               `lake env lean` to confirm (this script cannot).
 """
 
 import ast
@@ -36,8 +49,42 @@ def check_zero_float_ast(filepath: str) -> None:
             raise AssertionError(f"ZERO-FLOAT VIOLATION in {filepath}: identifier {forbidden}")
 
 
-def verify_two_adic_gate_l6_e1(coeff_bound: int = 64, szpiro_exp: int = 12) -> int:
-    """L6-E1: 3^k - 2^m (k != m için) 2-adik değerleme sınırını tam sayı aritmetiğiyle test eder."""
+def check_lean_structure(lean_src: str) -> None:
+    """[STRUCTURE] Rebuilt bridge must expose the rewired gates and must NOT
+    contain the overclaimed field names from the referee audit."""
+    required_symbols = [
+        "TwoAdicCoprimalityGate",
+        "MinimalDescentGate",
+        "ParityCylinderGate",
+        "EmriyeClosurePackage",
+        "OpenObligations",
+        "provedEmriyePackage",
+        "package_two_adic_coprime",
+        "package_minimal_mod4",
+        "package_parity_congruence",
+    ]
+    for sym in required_symbols:
+        assert sym in lean_src, f"Missing theorem/structure in Lean bridge: {sym}"
+
+    forbidden_symbols = [
+        "TwoAdicClosureGate",
+        "NavierStokesRPFEnergyGate",
+        "AnglePathSpiralIsolationGate",
+        "energyDissipationBound",
+        "cutOutOverIntegers",
+        "l6_closure_conditional_reduction",
+        "energy_strict_contraction_beyond_skolem",
+    ]
+    for sym in forbidden_symbols:
+        assert sym not in lean_src, f"Overclaimed symbol still present in Lean bridge: {sym}"
+
+
+def arithmetic_spot_checks() -> tuple:
+    """[ARITHMETIC] Pure integer spot-checks. These certify NOTHING about the
+    Lean gates — they only sanity-check the arithmetic the old verifier ran.
+    Kept for continuity; labelled honestly."""
+    # v2(3^k - 2^m) spot-check, k <= 45 (the trivial region; proves nothing
+    # about the removed `twoAdicValuationCap` field).
     max_v2_seen = 0
     for k in range(1, 45):
         p3 = pow(3, k)
@@ -46,61 +93,50 @@ def verify_two_adic_gate_l6_e1(coeff_bound: int = 64, szpiro_exp: int = 12) -> i
             diff = p3 - (1 << m)
             if diff != 0:
                 val = v2_int(diff)
-                if val > max_v2_seen:
-                    max_v2_seen = val
-                limit = k + coeff_bound + szpiro_exp
-                assert val <= limit, f"L6-E1 cap exceeded at k={k}, m={m}: {val} > {limit}"
-    return max_v2_seen
+                max_v2_seen = max(max_v2_seen, val)
 
-
-def verify_navier_stokes_rpf_l6_e2(skolem_horizon: int = 32, visc_num: int = 3) -> int:
-    """L6-E2: Skolem ufku ötesinde ayrık Lyapunov / Navier-Stokes enerji azalımını doğrular."""
+    # Tautological energy decrement — kept ONLY to document that the old
+    # L6-E2 check proved `e - 3 < e`. It is arithmetic, not a theorem check.
     energy = 10000
-    steps_verified = 0
-    for step in range(skolem_horizon + 1, skolem_horizon + 25):
-        next_energy = energy - visc_num
-        assert next_energy + visc_num <= energy and next_energy < energy
-        energy = next_energy
-        steps_verified += 1
-    return steps_verified
+    steps = 0
+    for _ in range(24):
+        nxt = energy - 3
+        assert nxt < energy
+        energy = nxt
+        steps += 1
 
-
-def verify_zilber_pink_isolation_l6_e3(tower_depth: int = 2, base_scale: int = 3, max_deg: int = 24) -> int:
-    """L6-E3: Zilber-Pink krullDimension=0 polinom katsayı ve derece sınırlarını doğrular."""
-    tower_cap = iterated_tower(tower_depth, base_scale)
-    assert tower_cap > 0 and max_deg > 0
-    return tower_cap
+    # Tower bookkeeping sanity (no mathematical content).
+    tower_cap = iterated_tower(2, 3)
+    assert tower_cap > 0
+    return max_v2_seen, steps, tower_cap
 
 
 def main() -> int:
     this_file = os.path.abspath(__file__)
     check_zero_float_ast(this_file)
 
-    lean_file = os.path.join(os.path.dirname(os.path.dirname(this_file)), "lean", "CollatzConditionalBridges.lean")
+    repo_root = os.path.dirname(os.path.dirname(this_file))
+    lean_file = os.path.join(repo_root, "lean", "CollatzConditionalBridges.lean")
     assert os.path.isfile(lean_file), f"Missing Lean bridge file: {lean_file}"
     with open(lean_file, "r", encoding="utf-8") as f:
         lean_src = f.read()
 
-    required_symbols = [
-        "TwoAdicClosureGate",
-        "NavierStokesRPFEnergyGate",
-        "AnglePathSpiralIsolationGate",
-        "EmriyeClosurePackage",
-        "l6_closure_conditional_reduction",
-        "energy_strict_contraction_beyond_skolem",
-    ]
-    for sym in required_symbols:
-        assert sym in lean_src, f"Missing theorem/structure in Lean bridge: {sym}"
+    check_lean_structure(lean_src)
+    max_v2, steps, tower_cap = arithmetic_spot_checks()
 
-    max_v2 = verify_two_adic_gate_l6_e1()
-    steps = verify_navier_stokes_rpf_l6_e2()
-    tower_cap = verify_zilber_pink_isolation_l6_e3()
-
-    print(f"[SCAFFOLD] Zero-Float AST Check: OK")
-    print(f"[SCAFFOLD] L6-E1 TwoAdicClosureGate (max v2(3^k - 2^m)={max_v2}, k<=45 spot-check only): OK")
-    print(f"[SCAFFOLD] L6-E2 NavierStokesRPFEnergyGate ({steps} steps; tautological arithmetic check): OK")
-    print(f"[SCAFFOLD] L6-E3 AnglePathSpiralIsolationGate (tower_cap={tower_cap}): OK")
-    print("[NOTE] These checks verify arithmetic consistency of the scaffolds, NOT the open gate hypotheses.")
+    print("[STRUCTURE] Rebuilt bridge symbols present; overclaimed symbols absent: OK")
+    print("[STRUCTURE] Zero-float AST check on verifier: OK")
+    print(f"[ARITHMETIC] v2(3^k - 2^m) spot-check k<=45: max v2 = {max_v2} "
+          "(sanity only; proves nothing about removed gate field)")
+    print(f"[ARITHMETIC] energy decrement spot-check: {steps} steps "
+          "(tautological arithmetic; proves nothing)")
+    print(f"[ARITHMETIC] tower bookkeeping: tower_cap = {tower_cap} (no content)")
+    print("[PROOF] Lean gates are discharged by proved theorems in "
+          "work/everett_bijection.lean + work/minimal_counterexample.lean; "
+          "verify with `lake env lean lean/CollatzConditionalBridges.lean` "
+          "(requires prebuilt work/*.olean).")
+    print("SUMMARY: structure OK; arithmetic checks are sanity-only; "
+          "proof-bearing content lives in work/*.lean, not in this script.")
     return 0
 
 
