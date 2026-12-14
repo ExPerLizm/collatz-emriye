@@ -1,0 +1,13 @@
+{
+  "title": "Collatz-Emriye v7.0: 2-Adic Cylinder Theorem, Carry/Re-Entry Chain, Minimal-Counterexample Sieve and Simulation Portal",
+  "description": "Research and audit framework for the Collatz (3n+1) conjecture via 2-adic dynamics. v7.0 adds Lean 4 (0 sorry) proofs: the exact cylinder theorem streak(L,x) iff 2^(L+1)|x+1 for all L; the divergence carry chain 2^(v-1)y = 3^(L+1)u - 1 with single-class re-entry forcing 2^(L'+v) | 3^(L+1)u + 2^(v-1) - 1; and a minimal-counterexample sieve with no nontrivial 1-/2-cycles. Uniform E1 drift is falsified (net factor 3^(L+1)/2^(L+2) diverges); E1 survives only in a.e./density form. No completed proof of the general conjecture is claimed.",
+  "upload_type": "software",
+  "creators": [{"name": "Tekin, Ergin"}],
+  "keywords": ["Collatz conjecture", "3n+1", "2-adic dynamics", "Lean 4", "formal verification", "v2 valuation", "Syracuse"],
+  "license": {"id": "MIT"},
+  "access_right": "open",
+  "related_identifiers": [
+    {"identifier": "https://github.com/ExPerLizm/collatz-emriye", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "https://ergintekin.com.tr", "relation": "isSupplementedBy", "scheme": "url"}
+  ]
+}
