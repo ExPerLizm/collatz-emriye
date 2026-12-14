@@ -263,6 +263,64 @@ theorem cylinders_nested (a v u : Nat → Nat)
       ∣ 3 ^ cumSum a (j + 1) * u 0 + carryB a v (j + 1) :=
   chain_dvd a v u hstep (j + 1)
 
+/-- T7 uniqueness: any w satisfying the stage-j congruence lies in the same
+    class as u_0 mod 2^{C_j} — the cylinder pins down a single residue. -/
+theorem cylinder_unique (a v u : Nat → Nat)
+    (hstep : ∀ i, 2 ^ comp a v i * u (i + 1)
+        = 3 ^ (a i) * u i + (2 ^ (v i - 1) - 1)) (j : Nat)
+    (w : Nat)
+    (hw : 2 ^ cumSum (comp a v) j
+        ∣ 3 ^ cumSum a j * w + carryB a v j) :
+    w % 2 ^ cumSum (comp a v) j = u 0 % 2 ^ cumSum (comp a v) j := by
+  have hMu := chain_dvd a v u hstep j
+  rcases Nat.le_total (u 0) w with hle | hle
+  · -- u 0 ≤ w : show w - u 0 is a multiple of 2^{C_j}
+    have hD : 2 ^ cumSum (comp a v) j
+        ∣ (3 ^ cumSum a j * w + carryB a v j)
+          - (3 ^ cumSum a j * u 0 + carryB a v j) :=
+      Nat.dvd_sub hw hMu
+    have hsub : (3 ^ cumSum a j * w + carryB a v j)
+        - (3 ^ cumSum a j * u 0 + carryB a v j)
+        = 3 ^ cumSum a j * w - 3 ^ cumSum a j * u 0 := by omega
+    rw [hsub] at hD
+    have hfac : 3 ^ cumSum a j * w - 3 ^ cumSum a j * u 0
+        = 3 ^ cumSum a j * (w - u 0) := (Nat.mul_sub _ _ _).symm
+    rw [hfac] at hD
+    have hcop : Nat.Coprime (2 ^ cumSum (comp a v) j)
+        (3 ^ cumSum a j) :=
+      Nat.Coprime.pow_right _
+        (Nat.Coprime.pow_left _ (by decide : Nat.Coprime 2 3))
+    have hdif : 2 ^ cumSum (comp a v) j ∣ w - u 0 :=
+      hcop.dvd_of_dvd_mul_left hD
+    obtain ⟨t, ht⟩ := hdif
+    have hw_eq : w = u 0 + 2 ^ cumSum (comp a v) j * t := by
+      rw [← ht]
+      omega
+    rw [hw_eq, Nat.add_mul_mod_self_left]
+  · -- w ≤ u 0 : symmetric, show u 0 - w is a multiple
+    have hD : 2 ^ cumSum (comp a v) j
+        ∣ (3 ^ cumSum a j * u 0 + carryB a v j)
+          - (3 ^ cumSum a j * w + carryB a v j) :=
+      Nat.dvd_sub hMu hw
+    have hsub : (3 ^ cumSum a j * u 0 + carryB a v j)
+        - (3 ^ cumSum a j * w + carryB a v j)
+        = 3 ^ cumSum a j * u 0 - 3 ^ cumSum a j * w := by omega
+    rw [hsub] at hD
+    have hfac : 3 ^ cumSum a j * u 0 - 3 ^ cumSum a j * w
+        = 3 ^ cumSum a j * (u 0 - w) := (Nat.mul_sub _ _ _).symm
+    rw [hfac] at hD
+    have hcop : Nat.Coprime (2 ^ cumSum (comp a v) j)
+        (3 ^ cumSum a j) :=
+      Nat.Coprime.pow_right _
+        (Nat.Coprime.pow_left _ (by decide : Nat.Coprime 2 3))
+    have hdif : 2 ^ cumSum (comp a v) j ∣ u 0 - w :=
+      hcop.dvd_of_dvd_mul_left hD
+    obtain ⟨t, ht⟩ := hdif
+    have hu_eq : u 0 = w + 2 ^ cumSum (comp a v) j * t := by
+      rw [← ht]
+      omega
+    rw [hu_eq, Nat.add_mul_mod_self_left]
+
 end CollatzEmriye.ChainStructure
 
 /-! ## T3: orbit-derived block chains — the (*) system is unconditional
