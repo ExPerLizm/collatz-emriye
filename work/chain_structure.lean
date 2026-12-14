@@ -185,4 +185,445 @@ theorem exact_valuation (a v u : Nat → Nat)
   rw [hEq] at hodd
   simp at hodd
 
+/-- T5 density bound: 3^{A_j} ≤ u_j · 2^{C_j} — the carry B_j ≥ 0 makes the
+    inequality unconditional; divergence content requires an upper cap on u_j. -/
+theorem density_bound (a v u : Nat → Nat)
+    (hstep : ∀ i, 2 ^ comp a v i * u (i + 1)
+        = 3 ^ (a i) * u i + (2 ^ (v i - 1) - 1)) (j : Nat)
+    (hu0 : 0 < u 0) :
+    3 ^ cumSum a j ≤ u j * 2 ^ cumSum (comp a v) j := by
+  have hid := chain_exact a v u hstep j
+  have hle : 3 ^ cumSum a j * u 0 ≤ 2 ^ cumSum (comp a v) j * u j := by
+    rw [hid]
+    omega
+  have h3 : 3 ^ cumSum a j ≤ 3 ^ cumSum a j * u 0 := by
+    calc 3 ^ cumSum a j = 3 ^ cumSum a j * 1 := (Nat.mul_one _).symm
+      _ ≤ 3 ^ cumSum a j * u 0 := Nat.mul_le_mul (Nat.le_refl _) hu0
+  calc 3 ^ cumSum a j ≤ 3 ^ cumSum a j * u 0 := h3
+    _ ≤ 2 ^ cumSum (comp a v) j * u j := hle
+    _ = u j * 2 ^ cumSum (comp a v) j := Nat.mul_comm _ _
+
+/-- Bounded-entry corollary: if u_i ≤ U for all i, then 3^{A_j} ≤ U·2^{C_j}. -/
+theorem density_bound_of_le (a v u : Nat → Nat)
+    (hstep : ∀ i, 2 ^ comp a v i * u (i + 1)
+        = 3 ^ (a i) * u i + (2 ^ (v i - 1) - 1))
+    (U : Nat) (hU : ∀ i, u i ≤ U) (j : Nat) (hu0 : 0 < u 0) :
+    3 ^ cumSum a j ≤ U * 2 ^ cumSum (comp a v) j := by
+  have h := density_bound a v u hstep j hu0
+  have h2 : u j * 2 ^ cumSum (comp a v) j ≤ U * 2 ^ cumSum (comp a v) j :=
+    Nat.mul_le_mul (hU j) (Nat.le_refl _)
+  exact Nat.le_trans h h2
+
+/-- T6 repayment dichotomy: either the exit valuation is at most L+2, or
+    3^{L+1} u sits in the single exceptional class 1 mod 2^{L+2}. -/
+theorem repay_dichotomy (L v y u : Nat)
+    (hcarry : 2 ^ (v - 1) * y = 3 ^ (L + 1) * u - 1)
+    (_hy : y % 2 = 1) (hu : 0 < u) :
+    v ≤ L + 2 ∨ (3 ^ (L + 1) * u) % 2 ^ (L + 2) = 1 := by
+  by_cases hv : v ≤ L + 2
+  · exact Or.inl hv
+  · right
+    have hv1 : L + 2 ≤ v - 1 := by omega
+    obtain ⟨c, hc⟩ := Nat.pow_dvd_pow 2 hv1
+    have hdvd : 2 ^ (L + 2) ∣ 3 ^ (L + 1) * u - 1 := by
+      refine ⟨c * y, ?_⟩
+      rw [← Nat.mul_assoc, ← hc]
+      exact hcarry.symm
+    obtain ⟨k, hk⟩ := hdvd
+    have hpos : 1 ≤ 3 ^ (L + 1) * u := by
+      have hP : 0 < 3 ^ (L + 1) * u :=
+        Nat.mul_pos (Nat.pow_pos (by decide)) hu
+      omega
+    have hP : 3 ^ (L + 1) * u = 2 ^ (L + 2) * k + 1 := by omega
+    rw [hP]
+    have hM : 1 < 2 ^ (L + 2) := by
+      have h2 : 2 ≤ 2 ^ (L + 2) := by
+        calc 2 = 2 ^ 1 := by decide
+          _ ≤ 2 ^ (L + 2) := Nat.pow_le_pow_right (by decide) (by omega)
+      omega
+    rw [Nat.add_comm (2 ^ (L + 2) * k) 1]
+    rw [Nat.add_mul_mod_self_left]
+    exact Nat.mod_eq_of_lt hM
+
 end CollatzEmriye.ChainStructure
+
+/-! ## T3: orbit-derived block chains — the (*) system is unconditional
+
+Every odd seed generates the (a, v, u) sequences below; `hstep` follows from
+the carry/re-entry lemmas (reproved here in the Orbit namespace). The
+`chain_exact` identity then holds for every seed at every depth j — the (★)
+system is a re-encoding of the orbit, not an extra assumption. -/
+
+namespace CollatzEmriye.ChainStructure.Orbit
+
+open CollatzEmriye.ChainStructure
+
+def half (x : Nat) : Nat := (3 * x + 1) / 2
+
+def iter : Nat → Nat → Nat
+  | 0, x => x
+  | L + 1, x => iter L (half x)
+
+def streak : Nat → Nat → Prop
+  | 0, _ => True
+  | L + 1, x => x % 4 = 3 ∧ streak L (half x)
+
+theorem half_odd (x : Nat) (hx : x % 4 = 3) : half x % 2 = 1 := by
+  unfold half; omega
+
+theorem iter_odd (L x : Nat) (hx : x % 2 = 1) (hs : streak L x) :
+    iter L x % 2 = 1 := by
+  induction L generalizing x with
+  | zero => simpa [iter] using hx
+  | succ L ih =>
+    obtain ⟨hhead, htail⟩ := hs
+    have hodd : half x % 2 = 1 := half_odd x hhead
+    simpa [iter] using ih (half x) hodd htail
+
+theorem half_scaled (x : Nat) (hx : x % 4 = 3) :
+    2 * (half x + 1) = 3 * (x + 1) := by
+  unfold half; omega
+
+theorem iterate_scaled (L x : Nat) (hs : streak L x) :
+    2 ^ L * (iter L x + 1) = 3 ^ L * (x + 1) := by
+  induction L generalizing x with
+  | zero => simp [iter]
+  | succ L ih =>
+    obtain ⟨hhead, htail⟩ := hs
+    change 2 ^ (L + 1) * (iter L (half x) + 1) = _
+    calc
+      _ = 2 * (2 ^ L * (iter L (half x) + 1)) := by
+        simp [Nat.pow_succ, Nat.mul_assoc, Nat.mul_left_comm]
+      _ = 2 * (3 ^ L * (half x + 1)) := by rw [ih (half x) htail]
+      _ = 3 ^ L * (2 * (half x + 1)) := by
+        simp [Nat.mul_left_comm]
+      _ = 3 ^ L * (3 * (x + 1)) := by rw [half_scaled x hhead]
+      _ = 3 ^ (L + 1) * (x + 1) := by
+        simp [Nat.pow_succ, Nat.mul_assoc]
+
+/-- 2^{L+1} divides 3 * w iff it divides w. -/
+theorem pow2_dvd_three_mul_iff (L w : Nat) :
+    2 ^ (L + 1) ∣ 3 * w ↔ 2 ^ (L + 1) ∣ w := by
+  constructor
+  · intro h
+    exact (Nat.Coprime.pow_left (L + 1) (by decide : Nat.Coprime 2 3)).dvd_of_dvd_mul_left h
+  · intro h
+    obtain ⟨c, hc⟩ := h
+    exact ⟨3 * c, by rw [hc]; exact (Nat.mul_left_comm _ _ _).symm⟩
+
+/-- General cylinder theorem (all L): streak >= L iff 2^{L+1} | x+1. -/
+theorem streak_iff_dvd (L x : Nat) (hx : x % 2 = 1) :
+    streak L x ↔ 2 ^ (L + 1) ∣ x + 1 := by
+  induction L generalizing x with
+  | zero =>
+    constructor
+    · intro _; exact ⟨(x + 1) / 2, by omega⟩
+    · intro _; trivial
+  | succ L ih =>
+    constructor
+    · rintro ⟨hhead, htail⟩
+      have hodd : half x % 2 = 1 := by unfold half; omega
+      obtain ⟨k, hk⟩ := (ih (half x) hodd).mp htail
+      have hw : half x + 1 = 3 * ((x + 1) / 2) := by unfold half; omega
+      have hdw : 2 ^ (L + 1) ∣ 3 * ((x + 1) / 2) := ⟨k, hw ▸ hk⟩
+      obtain ⟨j, hj⟩ := (pow2_dvd_three_mul_iff L ((x + 1) / 2)).mp hdw
+      have hx1 : x + 1 = 2 * ((x + 1) / 2) := by omega
+      exact ⟨j, by
+        rw [hx1, hj, Nat.pow_succ 2 (L + 1), Nat.mul_assoc, Nat.mul_left_comm]⟩
+    · rintro ⟨k, hk⟩
+      have hsucc : 2 ^ (L + 1) * k = 2 * (2 ^ L * k) := by
+        rw [Nat.pow_succ, Nat.mul_assoc, Nat.mul_left_comm]
+      have hpk : 2 ^ (L + 2) * k = 2 * (2 ^ (L + 1) * k) := by
+        rw [Nat.pow_succ 2 (L + 1), Nat.mul_assoc, Nat.mul_left_comm]
+      have hhead : x % 4 = 3 := by
+        have hx4 : x + 1 = 4 * (2 ^ L * k) := by
+          calc x + 1 = 2 ^ (L + 2) * k := hk
+            _ = 2 * (2 ^ (L + 1) * k) := hpk
+            _ = 2 * (2 * (2 ^ L * k)) := by rw [hsucc]
+            _ = 4 * (2 ^ L * k) := by omega
+        generalize 2 ^ L * k = A at hx4
+        omega
+      have hkpos : 0 < k := by
+        rcases Nat.eq_zero_or_pos k with h0 | hp
+        · rw [h0] at hk; simp at hk
+        · exact hp
+      have hodd : half x % 2 = 1 := by
+        have hh : half x = 3 * (2 ^ (L + 1) * k) - 1 := by
+          have hx2 : x + 1 = 2 * (2 ^ (L + 1) * k) := by rw [← hpk, hk]
+          unfold half; omega
+        have hD : 0 < 2 ^ L * k :=
+          Nat.mul_pos (Nat.pow_pos (by decide)) hkpos
+        rw [hh, hsucc]; omega
+      show x % 4 = 3 ∧ streak L (half x)
+      constructor
+      · exact hhead
+      · apply (ih (half x) hodd).mpr
+        have hh1 : half x + 1 = 3 * (2 ^ (L + 1) * k) := by
+          have hx2 : x + 1 = 2 * (2 ^ (L + 1) * k) := by rw [← hpk, hk]
+          unfold half; omega
+        exact ⟨3 * k, hh1.trans (Nat.mul_left_comm (2 ^ (L + 1)) 3 k).symm⟩
+
+/-- 2^{v2 n} divides n. -/
+theorem pow2_dvd_of_v2 (n : Nat) : 2 ^ v2 n ∣ n := by
+  by_cases hn : n = 0
+  · subst hn; exact ⟨0, rfl⟩
+  · obtain ⟨e, _⟩ := oddPart_spec n (Nat.pos_of_ne_zero hn)
+    exact ⟨oddPart n, e⟩
+
+/-- Exactness: 2^{v2 n + 1} does NOT divide n (n > 0). -/
+theorem pow2_not_dvd_succ (n : Nat) (hn : 0 < n) :
+    ¬ 2 ^ (v2 n + 1) ∣ n := by
+  obtain ⟨e, eo⟩ := oddPart_spec n hn
+  intro hdvd
+  obtain ⟨w, hw⟩ := hdvd
+  have h2 : n = 2 ^ v2 n * (2 * w) := by
+    calc n = 2 ^ (v2 n + 1) * w := hw
+      _ = 2 ^ v2 n * (2 * w) := by rw [Nat.pow_succ, Nat.mul_assoc]
+  obtain ⟨e, eo⟩ := oddPart_spec n hn
+  have hEq : oddPart n = 2 * w :=
+    Nat.eq_of_mul_eq_mul_left (Nat.pow_pos (by decide) : 0 < 2 ^ v2 n)
+      (e.symm.trans h2)
+  rw [hEq] at eo
+  simp at eo
+
+/-- For even n > 0, v2 n >= 1. -/
+theorem v2_ge_one_of_even (n : Nat) (h : n % 2 = 0) (hn : 0 < n) : 1 ≤ v2 n := by
+  rcases Nat.eq_zero_or_pos (v2 n) with hv | hv
+  · exfalso
+    obtain ⟨e, eo⟩ := oddPart_spec n hn
+    rw [hv] at e
+    simp at e
+    rw [e] at h
+    omega
+  · exact hv
+
+/-- v2(2m) = v2 m + 1 for m > 0. -/
+theorem v2_two_mul (m : Nat) (hm : 0 < m) : v2 (2 * m) = v2 m + 1 := by
+  obtain ⟨f, hf⟩ := Nat.exists_eq_succ_of_ne_zero (show 2 * m ≠ 0 by omega)
+  rw [hf]
+  unfold v2
+  have heven : (f + 1) % 2 = 0 := by omega
+  have hdiv : (f + 1) / 2 = m := by omega
+  rw [v2aux_even f (f + 1) heven, hdiv]
+  congr 1
+  exact v2aux_stable f m m hm (by omega) (Nat.le_refl m)
+
+/-- climbLen: maximal streak length of an odd x is v2(x+1) - 1. -/
+def climbLen (x : Nat) : Nat := v2 (x + 1) - 1
+
+theorem climbLen_streak (x : Nat) (hx : x % 2 = 1) (_hx0 : 0 < x) :
+    streak (climbLen x) x := by
+  apply (streak_iff_dvd _ x hx).mpr
+  have h1 : x + 1 ≠ 0 := by omega
+  have hpos : 0 < x + 1 := Nat.succ_pos x
+  have heven : (x + 1) % 2 = 0 := by omega
+  have hv : 1 ≤ v2 (x + 1) := v2_ge_one_of_even _ heven hpos
+  obtain ⟨q, hq⟩ := pow2_dvd_of_v2 (x + 1)
+  have hcl : climbLen x + 1 = v2 (x + 1) := by unfold climbLen; omega
+  rw [hcl]; exact ⟨q, hq⟩
+
+/-- Odd part of x+1 as the block parameter u. -/
+def uOf (x : Nat) : Nat := oddPart (x + 1)
+
+theorem uOf_spec (x : Nat) (hx : x % 2 = 1) (_hx0 : 0 < x) :
+    x + 1 = 2 ^ (climbLen x + 1) * uOf x ∧ uOf x % 2 = 1 := by
+  obtain ⟨e, eo⟩ := oddPart_spec (x + 1) (Nat.succ_pos x)
+  have heven : (x + 1) % 2 = 0 := by omega
+  have hv : 1 ≤ v2 (x + 1) := v2_ge_one_of_even _ heven (Nat.succ_pos x)
+  have hcl : climbLen x + 1 = v2 (x + 1) := by unfold climbLen; omega
+  unfold uOf
+  rw [hcl]
+  exact ⟨e, eo⟩
+
+def climbEnd (x : Nat) : Nat := iter (climbLen x) x
+
+def exitVal (x : Nat) : Nat := v2 (3 * climbEnd x + 1)
+
+def nextOdd (x : Nat) : Nat := (3 * climbEnd x + 1) / 2 ^ exitVal x
+
+/-- The orbit-derived sequences. -/
+def xSeq (x0 : Nat) : Nat → Nat
+  | 0 => x0
+  | j + 1 => nextOdd (xSeq x0 j)
+
+def aSeq (x0 : Nat) (j : Nat) : Nat := climbLen (xSeq x0 j) + 1
+
+def vSeq (x0 : Nat) (j : Nat) : Nat := exitVal (xSeq x0 j)
+
+def uSeq (x0 : Nat) (j : Nat) : Nat := uOf (xSeq x0 j)
+
+theorem xSeq_odd (x0 : Nat) (hx : x0 % 2 = 1) (_hx0 : 0 < x0) :
+    ∀ j, xSeq x0 j % 2 = 1 := by
+  intro j; induction j with
+  | zero => simpa [xSeq] using hx
+  | succ j ih =>
+    show nextOdd (xSeq x0 j) % 2 = 1
+    -- nextOdd x is the odd part of 3*climbEnd x + 1
+    have hstep : xSeq x0 j % 2 = 1 := ih
+    have hxp : 0 < xSeq x0 j := by
+      rcases Nat.eq_zero_or_pos (xSeq x0 j) with h0 | hp
+      · rw [h0] at hstep; simp at hstep
+      · exact hp
+    have hce : climbEnd (xSeq x0 j) % 2 = 1 :=
+      iter_odd _ _ hstep (climbLen_streak _ hstep hxp)
+    obtain ⟨e, eo⟩ := oddPart_spec (3 * climbEnd (xSeq x0 j) + 1)
+        (Nat.succ_pos _)
+    -- nextOdd = (N)/2^{v2 N} with N = 3*ce+1, exitVal = v2 N
+    show (3 * climbEnd (xSeq x0 j) + 1) / 2 ^ exitVal (xSeq x0 j) % 2 = 1
+    rw [show exitVal (xSeq x0 j) = v2 (3 * climbEnd (xSeq x0 j) + 1) from rfl]
+    exact eo
+
+theorem oddpart_pos (L x u : Nat) (hu : x + 1 = 2 ^ (L + 1) * u) : 0 < u := by
+  rcases Nat.eq_zero_or_pos u with h0 | hp
+  · rw [h0, Nat.mul_zero] at hu
+    exact absurd hu (Nat.succ_ne_zero x)
+  · exact hp
+
+theorem iter_eq_of_dvd (L x u : Nat) (hx : streak L x)
+    (hu : x + 1 = 2 ^ (L + 1) * u) :
+    iter L x = 2 * 3 ^ L * u - 1 := by
+  have h := iterate_scaled L x hx
+  rw [hu] at h
+  have h2 : 3 ^ L * (2 ^ (L + 1) * u) = 2 ^ L * (2 * (3 ^ L * u)) := by
+    calc 3 ^ L * (2 ^ (L + 1) * u)
+        = 2 ^ (L + 1) * (3 ^ L * u) := Nat.mul_left_comm _ _ _
+      _ = 2 ^ L * 2 * (3 ^ L * u) := by rw [Nat.pow_succ]
+      _ = 2 ^ L * (2 * (3 ^ L * u)) := Nat.mul_assoc _ _ _
+  have h3 : iter L x + 1 = 2 * (3 ^ L * u) :=
+    Nat.eq_of_mul_eq_mul_left (Nat.pow_pos (by decide) : 0 < 2 ^ L)
+      (h.trans h2)
+  have h4 : iter L x + 1 - 1 = 2 * (3 ^ L * u) - 1 := congrArg (· - 1) h3
+  rw [Nat.add_sub_cancel] at h4
+  rw [Nat.mul_assoc]
+  exact h4
+
+/-- Doubling form of the exit: 3 x_L + 1 = 2 * (3^{L+1} u - 1). -/
+theorem exit_double (L x u : Nat) (hx : streak L x)
+    (hu : x + 1 = 2 ^ (L + 1) * u) :
+    3 * iter L x + 1 = 2 * (3 ^ (L + 1) * u - 1) := by
+  have hiter := iter_eq_of_dvd L x u hx hu
+  have hu0 : 0 < u := oddpart_pos L x u hu
+  have hW : 0 < 3 ^ L * u := Nat.mul_pos (Nat.pow_pos (by decide)) hu0
+  have hpow2 : 3 ^ (L + 1) * u = 3 * (3 ^ L * u) := by
+    rw [Nat.pow_succ, Nat.mul_comm (3 ^ L) 3, Nat.mul_assoc]
+  rw [hpow2]
+  generalize hw : 3 ^ L * u = w
+  have hiter2 : iter L x = 2 * (3 ^ L * u) - 1 := by
+    rw [Nat.mul_assoc] at hiter; exact hiter
+  rw [hw] at hiter2 hW
+  omega
+
+/-- The carry identity: 2^{v-1} * y = 3^{L+1} * u - 1. -/
+theorem post_streak (L v x u y : Nat) (hx : streak L x)
+    (hu : x + 1 = 2 ^ (L + 1) * u) (hv : 0 < v)
+    (hdy : 2 ^ v ∣ 3 * iter L x + 1)
+    (hy : y = (3 * iter L x + 1) / 2 ^ v) :
+    2 ^ (v - 1) * y = 3 ^ (L + 1) * u - 1 := by
+  have h2v : 2 ^ v = 2 ^ (v - 1) * 2 := by
+    obtain ⟨w, rfl⟩ : ∃ w, v = w + 1 := ⟨v - 1, by omega⟩
+    exact Nat.pow_succ 2 w
+  have hmul : 2 ^ v * y = 3 * iter L x + 1 := by
+    rw [hy]; exact Nat.mul_div_cancel' hdy
+  rw [h2v, exit_double L x u hx hu, Nat.mul_assoc, Nat.mul_left_comm] at hmul
+  exact Nat.eq_of_mul_eq_mul_left (by decide : 0 < 2) hmul
+
+/-- Re-entry forcing: 2^{L'+v} * u' = 3^{L+1} * u + 2^{v-1} - 1. -/
+theorem reentry_combine (L v L' u u' y : Nat) (hv : 0 < v)
+    (hcarry : 2 ^ (v - 1) * y = 3 ^ (L + 1) * u - 1)
+    (hnext : y + 1 = 2 ^ (L' + 1) * u') (hu : 0 < u) :
+    2 ^ (L' + v) * u' = 3 ^ (L + 1) * u + 2 ^ (v - 1) - 1 := by
+  have h2 : 2 ^ (L' + v) = 2 ^ (v - 1) * 2 ^ (L' + 1) := by
+    rw [← Nat.pow_add]
+    congr 1
+    omega
+  have hpu : 0 < 3 ^ (L + 1) * u :=
+    Nat.mul_pos (Nat.pow_pos (by decide)) hu
+  rw [h2, Nat.mul_assoc, ← hnext, Nat.mul_succ, hcarry]
+  exact (Nat.sub_add_comm hpu).symm
+
+/-- Every exit valuation satisfies v >= 2. -/
+theorem exitVal_ge_two (x : Nat) (hx : x % 2 = 1) (hx0 : 0 < x) :
+    2 ≤ exitVal x := by
+  have hs : streak (climbLen x) x := climbLen_streak _ hx hx0
+  obtain ⟨hu_eq, hu_odd⟩ := uOf_spec x hx hx0
+  have hu0 : 0 < uOf x := oddpart_pos (climbLen x) x (uOf x) hu_eq
+  have hN : 3 * climbEnd x + 1 = 2 * (3 ^ (climbLen x + 1) * uOf x - 1) :=
+    exit_double (climbLen x) x (uOf x) hs hu_eq
+  have hpu : 0 < 3 ^ (climbLen x + 1) * uOf x :=
+    Nat.mul_pos (Nat.pow_pos (by decide)) hu0
+  have hmpos : 0 < 3 ^ (climbLen x + 1) * uOf x - 1 := by omega
+  have h3odd : (3 ^ (climbLen x + 1)) % 2 = 1 := by
+    have hpow3 : ∀ k, (3 : Nat) ^ k % 2 = 1 := by
+      intro k; induction k with
+      | zero => simp
+      | succ k ih =>
+        rw [Nat.pow_succ, Nat.mul_mod, ih]
+    exact hpow3 _
+  have hprod : (3 ^ (climbLen x + 1) * uOf x) % 2 = 1 := by
+    rw [Nat.mul_mod, h3odd, hu_odd]
+  have hmeven : (3 ^ (climbLen x + 1) * uOf x - 1) % 2 = 0 := by omega
+  have hv : v2 (3 * climbEnd x + 1)
+      = v2 (3 ^ (climbLen x + 1) * uOf x - 1) + 1 := by
+    rw [hN, v2_two_mul _ hmpos]
+  unfold exitVal
+  rw [hv]
+  have hv1 : 1 ≤ v2 (3 ^ (climbLen x + 1) * uOf x - 1) :=
+    v2_ge_one_of_even _ hmeven hmpos
+  omega
+
+/-- hstep for the orbit-derived sequences at index j. -/
+theorem orbit_hstep (x0 : Nat) (hx : x0 % 2 = 1) (hx0 : 0 < x0) (j : Nat) :
+    2 ^ comp (aSeq x0) (vSeq x0) j * uSeq x0 (j + 1)
+      = 3 ^ (aSeq x0 j) * uSeq x0 j + (2 ^ (vSeq x0 j - 1) - 1) := by
+  let xj := xSeq x0 j
+  have hxj : xj % 2 = 1 := xSeq_odd x0 hx hx0 j
+  have hxjp : 0 < xj := by
+    rcases Nat.eq_zero_or_pos xj with h0 | hp
+    · rw [h0] at hxj; simp at hxj
+    · exact hp
+  have hs : streak (climbLen xj) xj := climbLen_streak _ hxj hxjp
+  obtain ⟨hu_eq, hu_odd⟩ := uOf_spec xj hxj hxjp
+  let L := climbLen xj
+  let u := uOf xj
+  let v := exitVal xj
+  let y := nextOdd xj
+  have hxj1 : xSeq x0 (j + 1) = y := rfl
+  have hy_odd : y % 2 = 1 := by
+    have h := xSeq_odd x0 hx hx0 (j + 1)
+    rwa [hxj1] at h
+  have hy_pos : 0 < y := by
+    rcases Nat.eq_zero_or_pos y with h0 | hp
+    · rw [h0] at hy_odd; simp at hy_odd
+    · exact hp
+  have hs' : streak (climbLen y) y := climbLen_streak _ hy_odd hy_pos
+  obtain ⟨hnext, hu'_odd⟩ := uOf_spec y hy_odd hy_pos
+  have ha : aSeq x0 j = L + 1 := rfl
+  have hvv : vSeq x0 j = v := rfl
+  have huu : uSeq x0 j = u := rfl
+  have ha1 : aSeq x0 (j + 1) = climbLen y + 1 := rfl
+  have huu1 : uSeq x0 (j + 1) = uOf y := rfl
+  have hvpos : 0 < v := by
+    have := exitVal_ge_two xj hxj hxjp; omega
+  have hcarry : 2 ^ (v - 1) * y = 3 ^ (L + 1) * u - 1 := by
+    apply post_streak L v xj u y hs hu_eq hvpos
+    · exact pow2_dvd_of_v2 _
+    · rfl
+  have hcomb := reentry_combine L v (climbLen y) u (uOf y) y hvpos
+      hcarry hnext (oddpart_pos L xj u hu_eq)
+  have hcomp : comp (aSeq x0) (vSeq x0) j = climbLen y + v := by
+    unfold comp
+    rw [hvv, ha1]
+    omega
+  rw [hcomp, ha, hvv, huu, huu1, hcomb]
+  have hQ : 0 < 2 ^ (v - 1) := Nat.pow_pos (by decide)
+  omega
+
+/-- T3 unconditional form: every odd positive seed satisfies the (*) system
+    at every depth — the (★) equations are a re-encoding of the orbit. -/
+theorem orbit_chain_exact (x0 : Nat) (hx : x0 % 2 = 1) (hx0 : 0 < x0) (j : Nat) :
+    2 ^ cumSum (comp (aSeq x0) (vSeq x0)) j * uSeq x0 j
+      = 3 ^ cumSum (aSeq x0) j * uSeq x0 0 + carryB (aSeq x0) (vSeq x0) j :=
+  chain_exact (aSeq x0) (vSeq x0) (uSeq x0) (orbit_hstep x0 hx hx0) j
+
+end CollatzEmriye.ChainStructure.Orbit
+
