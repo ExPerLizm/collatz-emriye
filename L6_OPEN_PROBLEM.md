@@ -78,3 +78,16 @@ This document records the exact analytic and formal gaps separating the verified
 ### Open core (unchanged, now sharper)
 - Divergence ⟺ infinite consistent (*) system on one `u_0 ∈ ℕ` ⟺ `ρ_par ∈ ℤ₂ \ ℕ` (Bernstein–Lagarias parity 2-adic irrational). All 2-adic obstructions are vacuous — every finite block word is realized; the wall is purely archimedean.
 - Next gates in flight: LTE even case `v2(3^n−1)=2+v2 n`, mod-256 sieve, `BakerV2Bound` as section hypothesis (p-adic Bugeaud–Laurent, never axiom), Everett surjectivity.
+
+---
+
+## 2026-12-15 — Capstone + what is NOT proved (scope audit)
+
+### Proved in Lean (`work/periodicity_core.lean`, 0 sorry)
+- **`periodEqOfDivergence_proved`**: `orbitUnbounded x ↔ ¬ eventuallyPeriodic (wordBit x)` — an unbounded orbit iff the parity word is not eventually periodic. Both directions machine-checked (Everett injectivity on infinite words + core-only pigeonhole).
+- Supporting: `wordBit_injective`, `word_periodic_iff_return`, `word_periodic_iff_bounded`, `iterate_word_identity`, `return_affine_identity`.
+
+### Explicitly NOT proved (referee correction)
+- `orbitUnbounded` means **values unbounded**, NOT "converges to +∞". For ℕ orbits the dichotomy is bounded (finite range ⇒ eventually periodic orbit ⇒ bounded) vs unbounded — so `orbitUnbounded` IS the correct notion of Collatz divergence. Documented in-file.
+- **The bridge to the Bernstein–Lagarias Periodicity Conjecture is a literature correspondence, not a formal theorem.** BL's conjecture states `Q∞(Q_odd ∩ ℤ₂) ⊆ Q_odd` for the 2-adic parity conjugacy Q∞; our theorem is the ℕ-level reduction `unbounded ↔ non-periodic word`. Literature (Bernstein–Lagarias CJM 1996, §4) states the conjecture implies no divergent integer trajectories — i.e., our proved equivalence is the Nat-restriction of their conjecture's content. Formalizing `Q∞ : ℤ₂ → ℤ₂` itself requires p-adic infrastructure we deliberately avoid; the correspondence is cited, not claimed as Lean-proved.
+- Excluding `ρ ∈ ℕ₊` remains the open core; nothing here claims progress on it.
