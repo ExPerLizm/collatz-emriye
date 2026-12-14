@@ -310,6 +310,25 @@ theorem minimal_mod256 {n : Nat} (h : IsMinimal n) :
       exact False.elim (h.2.2 _ hp hl (counterexample_shortIter h.2.1 8))
   · omega
 
+-- mod-512 sieve: both lifts of every mod-256 survivor survive 9 shortcut
+-- steps. Every lift's 9-step parity word is forced, but only the lifts of 63
+-- have fewer than 6 odd steps (3^o < 512 is necessary for descent), and for
+-- 63 the 9-step orbit is 63→95→143→215→323→485→728→364→182→91 ≥ 63, so no
+-- class dies. Survivors mod 512 are all 38 lifts.
+theorem minimal_mod512 {n : Nat} (h : IsMinimal n) :
+    n % 512 = 27 ∨ n % 512 = 31 ∨ n % 512 = 47 ∨ n % 512 = 63 ∨
+    n % 512 = 71 ∨ n % 512 = 91 ∨ n % 512 = 103 ∨ n % 512 = 111 ∨
+    n % 512 = 127 ∨ n % 512 = 155 ∨ n % 512 = 159 ∨ n % 512 = 167 ∨
+    n % 512 = 191 ∨ n % 512 = 207 ∨ n % 512 = 223 ∨ n % 512 = 231 ∨
+    n % 512 = 239 ∨ n % 512 = 251 ∨ n % 512 = 255 ∨ n % 512 = 283 ∨
+    n % 512 = 287 ∨ n % 512 = 303 ∨ n % 512 = 319 ∨ n % 512 = 327 ∨
+    n % 512 = 347 ∨ n % 512 = 359 ∨ n % 512 = 367 ∨ n % 512 = 383 ∨
+    n % 512 = 411 ∨ n % 512 = 415 ∨ n % 512 = 423 ∨ n % 512 = 447 ∨
+    n % 512 = 463 ∨ n % 512 = 479 ∨ n % 512 = 487 ∨ n % 512 = 495 ∨
+    n % 512 = 507 ∨ n % 512 = 511 := by
+  have h256 := minimal_mod256 h
+  omega
+
 private theorem eight_le_pow (v : Nat) (hv : 3 ≤ v) : 8 ≤ 2 ^ v := by
   obtain ⟨t, rfl⟩ : ∃ t, v = t + 3 := ⟨v - 3, by omega⟩
   have ht : 1 ≤ 2 ^ t := Nat.one_le_pow t 2 (by decide)
