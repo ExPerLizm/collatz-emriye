@@ -36,8 +36,8 @@ structure EffectiveHeightBound where
 structure TwoAdicClosureGate where
   ridoutHeight : EffectiveHeightBound
   szpiroExponent : Nat
-  /-- 3^k ≠ 2^m için 2-adik kapanış ufku (N0): k > N0 + coeffBound ise rezonans kilitlenir -/
-  /-- UNPROVED assumption: asserts v2(3^k - 2^m) <= k + const for all k,m,
+  /-- 3^k ≠ 2^m için 2-adik kapanış ufku (N0): k > N0 + coeffBound ise rezonans kilitlenir.
+      UNPROVED assumption: asserts v2(3^k - 2^m) <= k + const for all k,m,
       strictly stronger than the trivial bound ~1.585k; spot-checked only to k=45. -/
   twoAdicValuationCap : ∀ (k m v2Val : Nat),
     0 < k →
