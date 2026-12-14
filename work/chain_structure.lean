@@ -321,6 +321,50 @@ theorem cylinder_unique (a v u : Nat → Nat)
       omega
     rw [hu_eq, Nat.add_mul_mod_self_left]
 
+/-! ## LTE seed: exact v2 of 3^n - 1 in the odd-exponent case -/
+
+/-- v2 m = 1 iff m ≡ 2 (mod 4) (for m > 0). -/
+theorem v2_eq_one_iff (m : Nat) (hm : 0 < m) : v2 m = 1 ↔ m % 4 = 2 := by
+  constructor
+  · intro hv
+    obtain ⟨e, eo⟩ := oddPart_spec m hm
+    rw [hv] at e
+    simp only [Nat.pow_one] at e
+    omega
+  · intro h4
+    have heven : m % 2 = 0 := by omega
+    have h2 : 2 ≤ m := by omega
+    have hhd : (m / 2) % 2 = 1 := by omega
+    rw [v2_even m heven h2, v2_odd (m / 2) hhd]
+
+/-- 3^n mod 4 is 1 for even n, 3 for odd n. -/
+theorem pow3_mod4 (n : Nat) : 3 ^ n % 4 = if n % 2 = 0 then 1 else 3 := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    rw [Nat.pow_succ, Nat.mul_mod, ih]
+    rcases Nat.mod_two_eq_zero_or_one k with hk | hk
+    · rw [ite_eq_left hk]
+      simp [Nat.add_mod, hk]
+    · rw [ite_eq_right (by omega : ¬ k % 2 = 0)]
+      simp [Nat.add_mod, hk]
+
+/-- Odd-exponent case of the LTE classification:
+    v2(3^n - 1) = 1 whenever n is odd. -/
+theorem v2_three_pow_sub_one_odd (n : Nat) (hn : n % 2 = 1) :
+    v2 (3 ^ n - 1) = 1 := by
+  have hn1 : 1 ≤ n := by omega
+  have hm : 0 < 3 ^ n - 1 := by
+    have h3 : 3 ≤ 3 ^ n := by
+      calc 3 = 3 ^ 1 := by decide
+        _ ≤ 3 ^ n := Nat.pow_le_pow_right (by decide) hn1
+    omega
+  apply (v2_eq_one_iff _ hm).mpr
+  have h4 := pow3_mod4 n
+  rw [ite_eq_right (by omega : ¬ n % 2 = 0)] at h4
+  have hP : 0 < 3 ^ n := Nat.pow_pos (by decide)
+  omega
+
 end CollatzEmriye.ChainStructure
 
 /-! ## T3: orbit-derived block chains — the (*) system is unconditional
