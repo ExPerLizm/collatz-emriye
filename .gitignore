@@ -1,2 +1,4 @@
 ﻿
 __pycache__/
+*.olean
+work/mod512_block.lean
