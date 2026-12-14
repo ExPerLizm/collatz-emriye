@@ -34,5 +34,6 @@ lean -o work/everett_bijection.olean work/everett_bijection.lean
 lean -o work/minimal_counterexample.olean work/minimal_counterexample.lean
 $env:LEAN_PATH = (Get-Location).Path
 lean work/periodicity_core.lean
+lean work/z2_streams.lean
 python work/verify_divergence_structure.py
 Write-Host "[OK] Zincir yapısı sertifikalı (carry, re-entry, min-cex, (*) özdeşlik)." -ForegroundColor Green
