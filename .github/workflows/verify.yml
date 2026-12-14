@@ -39,7 +39,7 @@ jobs:
           set -e
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:stable
           shopt -s globstar nullglob
-          for f in *.lean lean/*.lean; do
+          for f in *.lean lean/*.lean work/*.lean; do
             echo "=== Compiling $f ==="
             "$HOME/.elan/bin/lean" "$f"
           done

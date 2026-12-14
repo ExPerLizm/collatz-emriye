@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Collatz-Emriye v6.9 — Alpoge & Zilber-Pink Conditional Bridge Verifier
+Collatz-Emriye v6.9 — Emriye & Zilber-Pink Conditional Bridge Verifier
 Zero-Float Integer-Only Arithmetic & Lean 4 Structure Consistency Check
 """
 
@@ -85,7 +85,7 @@ def main() -> int:
         "TwoAdicClosureGate",
         "NavierStokesRPFEnergyGate",
         "AnglePathSpiralIsolationGate",
-        "AlpogeClosurePackage",
+        "EmriyeClosurePackage",
         "l6_closure_conditional_reduction",
         "energy_strict_contraction_beyond_skolem",
     ]

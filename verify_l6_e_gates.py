@@ -4,7 +4,7 @@ from fractions import Fraction
 import math
 from typing import Iterable
 
-ALPOEGE_BRIDGE_META: dict[str, object] = {
+EMRIYE_BRIDGE_META: dict[str, object] = {
     "exotic_four_sphere_repo": "https://github.com/manolesc/ExoticFourSphere",
     "zilber_pink_heights_files": 42,
     "mode": "zero-float-to-l6-gate-bridge",
@@ -162,7 +162,7 @@ def analyze_orbit(
         "emp_contraction": round(emp_contraction, 6),
         "rpf_bound_1733_2000": rpf_bound,
         "rpf_margin": round(emp_contraction - rpf_bound, 6),
-        "alpoege_bridge": ALPOEGE_BRIDGE_META,
+        "emriye_bridge": EMRIYE_BRIDGE_META,
         "truncation_profile": truncation_profile,
     }
 
@@ -170,8 +170,8 @@ def analyze_orbit(
 def run_suite(seeds: Iterable[int]) -> list[dict[str, object]]:
     print(
         f"[Bridge] ExoticFourSphere + ZilberPinkHeights "
-        f"({ALPOEGE_BRIDGE_META['zilber_pink_heights_files']} files) -> "
-        f"RPF cap {ALPOEGE_BRIDGE_META['rpf_essential_radius_cap']}"
+        f"({EMRIYE_BRIDGE_META['zilber_pink_heights_files']} files) -> "
+        f"RPF cap {EMRIYE_BRIDGE_META['rpf_essential_radius_cap']}"
     )
     results: list[dict[str, object]] = []
     for s in seeds:

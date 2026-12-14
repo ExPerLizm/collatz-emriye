@@ -493,7 +493,7 @@
 ## [2026-12-08 / 2026-12-09] Alpöge & Aritmetik Geometri Koşullu Köprü Revizyonu (v6.9-bridge)
 - **Kapsam:** 42 dosyalık Lean 4 etkili yükseklik ve Diophantine koleksiyonunun (`EffectiveRidout`, `SzpiroConjecture`, `SkolemPositivity`, `FourTermEquation`, `ZilberPinkHeights`) Collatz-Emriye L6 kapanış eşiğine (`L6-E1`, `L6-E2`, `L6-E3`) entegrasyonu.
 - **Eklenen Çekirdek Dosyalar:**
-  - `ALPOGE_REV_20261208.md` (Mimari spesifikasyon ve 2-adik / Navier-Stokes / AnglePath eşleşme haritası)
+  - `EMRIYE_BRIDGE_REV_20261208.md` (onceki adi: ALPOGE_REV_20261208.md) (Mimari spesifikasyon ve 2-adik / Navier-Stokes / AnglePath eşleşme haritası)
   - `lean/CollatzConditionalBridges.lean` (Sıfır-float `l6_closure_conditional_reduction` koşullu teoremi)
 - **Mühür & Durum:** 29 dosya `SHA256SUMS.txt` ile mühürlendi; iç dinamik (`STATE.md` / `GEMINI.md`) 1. öncelik olarak kilitlendi.
 
@@ -501,10 +501,10 @@
 ## [2026-12-08 / 2026-12-09] Alpöge & Aritmetik Geometri Koşullu Köprü Revizyonu (v6.9-bridge)
 - **Kapsam:** 42 dosyalık Lean 4 etkili yükseklik ve Diophantine koleksiyonunun (`EffectiveRidout`, `SzpiroConjecture`, `SkolemPositivity`, `FourTermEquation`, `ZilberPinkHeights`) Collatz-Emriye L6 kapanış eşiğine (`L6-E1`, `L6-E2`, `L6-E3`) entegrasyonu.
 - **Eklenen Çekirdek Dosyalar:**
-  - `ALPOGE_REV_20261208.md` (Mimari spesifikasyon ve 2-adik / Navier-Stokes / AnglePath eşleşme haritası)
+  - `EMRIYE_BRIDGE_REV_20261208.md` (onceki adi: ALPOGE_REV_20261208.md) (Mimari spesifikasyon ve 2-adik / Navier-Stokes / AnglePath eşleşme haritası)
   - `lean/CollatzConditionalBridges.lean` (Sıfır-float `l6_closure_conditional_reduction` koşullu teoremi)
 - **Mühür & Durum:** 29 dosya `SHA256SUMS.txt` ile mühürlendi; iç dinamik (`STATE.md` / `GEMINI.md`) 1. öncelik olarak kilitlendi.
-- **v6.9 Portal & CI Finalization (2026-12-09):** `index.html` (TR/EN/DE/RU) güncellendi, `C:\Gemini-Ekip\ergintekin_index_v6_9.html` üretildi, `verifier/verify_alpoge_bridges.py` 4/4 zero-float AST testinden geçti.
+- **v6.9 Portal & CI Finalization (2026-12-09):** `index.html` (TR/EN/DE/RU) güncellendi, `C:\Gemini-Ekip\ergintekin_index_v6_9.html` üretildi, `verifier/verify_emriye_bridges.py` (onceki adi: verify_alpoge_bridges.py) 4/4 zero-float AST testinden geçti.
 
 ## Seal Entry — 2026-12-09T12:53:14Z (commit d9e32a7)
 - **Target:** index.html (Collatz-Emriye v6.8) + SHA256SUMS.txt
@@ -576,3 +576,27 @@
 
 ## Seal Entry — 2026-12-09T17:05:39Z (post 958450e)
 - **CI YAML Indentation Fix:** Fixed sequence indentation under jobs.verify-proofs.steps in .github/workflows/verify.yml and included lean/*.lean in formal compilation.
+
+## Seal Entry — 2026-12-14 (2-Adic Streak Campaign)
+- **PROVEN (Lean 4.36.0, 0 sorry, 0 warnings):** work/L6_streak_2adic.lean — streak cylinders: v2(3x+1)=1 climb streak >= L iff x == -1 (mod 2^{L+1}); exactly L iff x == 2^{L+1}-1 (mod 2^{L+2}); exact streak = v2(x+1)-1; scaled identity 2^L(h^L(x)+1)=3^L(x+1) by general induction (iterate_scaled, iterate_division); symbolic cylinders L=1..6, exact cylinders L=1..5.
+- **EXHAUSTIVE PASS:** work/verify_streak_2adic.py (524288 odd seeds, 10485760 checks) and work/verify_E1_v2streak.py (valuation partition v2(3x+1)=t iff x == 3^{-1}(2^t-1) mod 2^{t+1}; prescribed exit constructions incl. L=100,v=2).
+- **REFUTED:** Uniform trajectory-wise bound Delta_2(r) > 0 (L6-E1 uniform form) — post-streak v2 = 1 + v2(3^{L+1}u - 1) is geometric O(1) independent of L; x = 2^{L+1}-1 (L even) exits with v2=2 giving net multiplier 3^{L+1}/2^{L+2} -> inf (work/verify_streak_discharge.py ALL CHECKS PASSED). E1 survives only in a.e./density form: escape set has 2-adic measure zero via Borel-Cantelli over exact 2^{-L} cylinders.
+- **E2 a.e. RESOLVED:** Under Haar measure valuations are exactly i.i.d. geometric P(v=j)=2^{-j} given any history (Bernstein-Lagarias conjugacy); Cramer LDP I(c)=c ln(2(c-1)/c)-ln(c-1), I(log2 3)=0.0549. Residual gap = pointwise equidistribution of Q(n) (normality-type open problem). work/E2_parity_conjugacy.md + work/e2_parity_conjugacy_test.py.
+- **E3 AUDIT:** Truncated matrix in verify_l6_spectral.py is not a Galerkin truncation; on natural L^2(Z_2) the Koopman operator is unitary r_ess=1 — 1733/2000 underivable as stated; recommend pressure p(s)=1/(2^{s+1}-1) + 3/4 a.e. multiplier. Cycle exclusion importable: Steiner 1977, Simons-de Weger (m<=75), Hercher 2023+corrigendum (m<=91), Barina 2^71. work/E3_rpf_bridge_assessment.md, work/LITERATURE_MAP.md.
+- **NAMING FLAG:** ExoticFourSphere / ZilberPinkHeights / "Alpoege bridge" are project-internal; no published Alpoege-Collatz link exists.
+
+## Seal Entry — 2026-12-14 (General Streak Theorem + Emriye Rename)
+- **LEAN GENERALIZATION (0 sorry, compiled clean):** work/L6_streak_2adic.lean now proves the ALL-L cylinder equivalence: for odd x, v2(3x+1)=1 streak >= L iff 2^{L+1} | x+1 (streak_iff_dvd), via coprimality lemma pow2_dvd_three_mul_iff (2^{L+1} | 3w iff 2^{L+1} | w). Previous per-L symbolic cylinders retained.
+- **RENAME:** Alpöge/Alpoege naming dropped project-wide (file ALPOGE_REV_20261208.md -> EMRIYE_BRIDGE_REV_20261208.md, verifier/verify_alpoge_bridges.py -> verify_emriye_bridges.py, AlpogeClosurePackage -> EmriyeClosurePackage, ALPOEGE_BRIDGE_META -> EMRIYE_BRIDGE_META, index.html + L6_OPEN_PROBLEM.md updated). Rationale: bridge is project-internal; no external Alpöge-Collatz link exists.
+- **CI:** verify.yml now compiles work/*.lean; RUN_ALL.ps1 appends streak package (Lean + 3 exhaustive verifiers). verifier/verify_emriye_bridges.py 4/4 PASS.
+
+## Seal Entry — 2026-12-14 (Minimal Counterexample + Cycle + Surrogate)
+- **LEAN (0 sorry, 0 warnings, compiled clean):** work/minimal_counterexample.lean — counterexample inherits along iterates; even counterexamples descend (n/2); 1 mod 4 counterexamples descend ((3n+1)/4); therefore a minimal counterexample is odd and ≡3 mod4; strengthened: ≡{7,11,15} mod16 and ≡{7,15,27,31} mod32 (mod16_3_descent T^4=(9n+5)/16<n; mod32 T^5 drops for 11,23). Cycle exclusion: no odd 1-cycle except x=1 (v=2) and NO nontrivial odd 2-cycle (odd_two_cycle, exact equations 2^a y=3x+1, 2^b x=3y+1).
+- **EXHAUSTIVE PASS:** work/verify_minimal_counterexample.py --full — exact affine interval computation; hard-class staircase k=1..16: 1,1,2,3,4,8,13,19,38,64,128,226,367,734,1295,2114 (of 2^{k-1} odd classes).
+- **SURROGATE EXECUTED:** work/surrogate_sim.py --samples 100000 --trials 20000 (raw: work/sur_out.json). a.s. contraction via SLLN (drift log3-2log2=log(3/4)); closed-form Chernoff/LDP rate; per-visit deep-cylinder hit ratio vs Haar 2^{-L}: 1.00/1.02/0.99/0.94/0.91 (L=1..5) decaying to ~0.49 at L=14 — no excess climb accumulation in real orbits (deficit = termination censoring + seed cap).
+- **KEY NEGATIVE REFINEMENT (SURROGATE_THEOREM.md):** Haar-nullity does NOT imply dimension zero; and no positive integer can have a NORMAL parity itinerary — convergent integer itineraries are eventually periodic. Divergence does not require unbounded streak lengths.
+
+## Seal Entry — 2026-12-14 (Divergence Carry Chain — Lean + Exhaustive)
+- **LEAN (0 sorry, compiled clean):** work/divergence_structure.lean — the exact consecutive-streak carry chain: iter_eq_of_dvd (x+1=2^{L+1}u => h^L(x)=2·3^L u - 1); exit_double (3x_L+1 = 2(3^{L+1}u - 1), exit v = 1+v2(3^{L+1}u-1) >= 2); post_streak carry identity 2^{v-1}·y = 3^{L+1}·u - 1; reentry_combine/reentry_dvd: next streak >= L' forces 2^{L'+v} | 3^{L+1}u + 2^{v-1} - 1, i.e. u is forced into the SINGLE class u ≡ 3^{-(L+1)}(1-2^{v-1}) mod 2^{L'+v}; block_identity (3^{L+1}(x+1) = 2^{L+v}y + 2^{L+1}) and block_succ (block+1 = y exactly).
+- **EXHAUSTIVE PASS:** work/verify_divergence_structure.py — 25,846,873 streak events, 23,751,319 entry pairs (12,895,901 immediate / 10,855,418 deferred), 1179 (L,v,L') triples, 0 violations; mod-2^m occupancy scan shows no forbidden class (candidate set is Cantor-null, not finitely obstructed).
+- **SHARPENED CRITERION (DIVERGENCE_STRUCTURE.md):** escape iff sum over blocks of D_j = (v_j + A_j) - (log2 3)(L_j+1) -> -inf; divergence requires an infinite nested-cylinder chain whose unique Z_2 point rho is the seed — sharp reformulation, integer-exclusion step remains the open core.

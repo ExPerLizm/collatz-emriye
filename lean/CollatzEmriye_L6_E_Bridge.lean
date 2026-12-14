@@ -3,7 +3,7 @@
   Separates:
     * L6-E1: Off-corridor / drift ledger interface (V_r vs r * log2(3) growth gate)
     * L6-E2: Conditional ratio chain (5/8, 3/5, 7/12, 5/7) & (1/2)^L sub-corridor scale
-    * L6-E3: RPF essential spectral radius bound (1733/2000 = 0.8665) & Alpoege bridge hooks
+    * L6-E3: RPF essential spectral radius bound (1733/2000 = 0.8665) & Emriye bridge hooks
              (ExoticFourSphere & ZilberPinkHeights zero-float interface)
 -/
 
@@ -54,11 +54,11 @@ theorem stepState_v2_mono (s : L6EState) (v2 : Nat) :
     s.totalV2 ≤ (stepState s v2).totalV2 := by
   simp [stepState, Nat.le_add_right]
 
-/-- Explicit open-gate obligation record for L6-E1, L6-E2, L6-E3, and Alpoege bridge alignment. -/
+/-- Explicit open-gate obligation record for L6-E1, L6-E2, L6-E3, and Emriye bridge alignment. -/
 structure L6EOpenObligations where
   l6e1_offCorridorDriftClosed : Prop
   l6e2_conditionalRatiosClosed : Prop
   l6e3_rpf1733Over2000Closed : Prop
-  alpoege_zeroFloatBridgeAligned : Prop
+  emriye_zeroFloatBridgeAligned : Prop
 
 end CollatzEmriye.L6EBridge

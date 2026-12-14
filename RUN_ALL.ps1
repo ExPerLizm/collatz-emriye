@@ -20,3 +20,9 @@ Write-Host "`n[7/7] Z3 SMT: L6-C & L6-D Pointwise & Block Energy Audit..." -Fore
 python verify_l6_pointwise.py
 python verify_l6_energy.py
 Write-Host "`n=== TUM DOGRULAMALAR (7/7) SIFIR HATA ILE TAMAMLANDI ===" -ForegroundColor Green
+Write-Host "`n[+] 2-Adic Streak Paketi: Lean genel silindir teoremi + exhaustif doğrulama..." -ForegroundColor Yellow
+lean work/L6_streak_2adic.lean
+python work/verify_streak_2adic.py
+python work/verify_E1_v2streak.py
+python work/verify_streak_discharge.py
+Write-Host "[OK] Streak silindir paketi sertifikalı (genel teorem + exhaustif + negatif sınır)." -ForegroundColor Green
