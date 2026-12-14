@@ -37,6 +37,8 @@ structure TwoAdicClosureGate where
   ridoutHeight : EffectiveHeightBound
   szpiroExponent : Nat
   /-- 3^k ≠ 2^m için 2-adik kapanış ufku (N0): k > N0 + coeffBound ise rezonans kilitlenir -/
+  /-- UNPROVED assumption: asserts v2(3^k - 2^m) <= k + const for all k,m,
+      strictly stronger than the trivial bound ~1.585k; spot-checked only to k=45. -/
   twoAdicValuationCap : ∀ (k m v2Val : Nat),
     0 < k →
     3 ^ k ≠ 2 ^ m →
@@ -81,10 +83,12 @@ def combinedVerificationHorizon (pkg : EmriyeClosurePackage) : Nat :=
   pkg.gateE2.skolemHorizon +
   pkg.gateE3.optimalHeights.coeffBound
 
-/-- Ana Koşullu Kapanış Teoremi (v6.9):
-    L6-E1 (2-adik kapanış), L6-E2 (Navier-Stokes/RPF enerji sönümlemesi) ve
-    L6-E3 (Zilber-Pink krullDimension=0 AnglePath izolasyonu) altında
-    tüm Collatz-Emriye L6 kapanış eşiği tek bir sonlu tam sayı ufkuna indirgenir. -/
+/-- Bookkeeping lemma (v6.9): each component bound is dominated by their sum.
+    NOTE (referee audit): despite the historical name "closure reduction", this
+    theorem performs NO reduction of L6 — it only proves a <= a+b+c+d by omega.
+    The gate fields above are unproved hypotheses, e.g. twoAdicValuationCap
+    assumes v2(3^k - 2^m) <= k + const, strictly beyond the trivial ~1.585k
+    bound and currently unverified; it is a strong conjectural assumption. -/
 theorem l6_closure_conditional_reduction
     (pkg : EmriyeClosurePackage) :
     pkg.gateE1.ridoutHeight.coeffBound ≤ combinedVerificationHorizon pkg ∧

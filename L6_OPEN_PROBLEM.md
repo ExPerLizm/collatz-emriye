@@ -47,7 +47,7 @@ This document records the exact analytic and formal gaps separating the verified
   - `v2(3x+1)=1` climb streak of length `>= L` ⟺ `x ≡ -1 (mod 2^{L+1})` (two classes mod `2^{L+2}`).
   - Exactly `L` ⟺ `x ≡ 2^{L+1}-1 (mod 2^{L+2})`; exact streak at odd `x` is `v2(x+1) - 1`.
   - Scaled identity `2^L (h^L(x) + 1) = 3^L (x + 1)` proved by general induction (`iterate_scaled`); division corollary `iterate_division` machine-checked.
-  - Symbolic unbounded-`x` cylinders for `L=1..6` and exact cylinders `L=1..5` are Lean theorems; the all-`L` equivalence is a paper argument (`verify_streak_2adic.py` PASS: 524288 odd seeds).
+  - Symbolic unbounded-`x` cylinders for `L=1..6` and exact cylinders `L=1..5` are Lean theorems; **the all-`L` equivalence `streak_iff_dvd` is also proved in Lean** (`verify_streak_2adic.py` PASS: 524288 odd seeds).
   - Exact valuation partition: `v2(3x+1) = t ⟺ x ≡ 3^{-1}(2^t - 1) (mod 2^{t+1})` (`work/E1_v2streak_analysis.md`, `work/verify_E1_v2streak.py` PASS).
 
 ### Refuted — E1 uniform form is FALSE (must be restated in a.e./density form)

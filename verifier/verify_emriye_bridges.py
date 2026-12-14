@@ -96,10 +96,11 @@ def main() -> int:
     steps = verify_navier_stokes_rpf_l6_e2()
     tower_cap = verify_zilber_pink_isolation_l6_e3()
 
-    print(f"[PASS] Zero-Float AST Check: OK")
-    print(f"[PASS] L6-E1 TwoAdicClosureGate (max v2(3^k - 2^m)={max_v2}): OK")
-    print(f"[PASS] L6-E2 NavierStokesRPFEnergyGate ({steps} dissipative steps): OK")
-    print(f"[PASS] L6-E3 AnglePathSpiralIsolationGate (tower_cap={tower_cap}): OK")
+    print(f"[SCAFFOLD] Zero-Float AST Check: OK")
+    print(f"[SCAFFOLD] L6-E1 TwoAdicClosureGate (max v2(3^k - 2^m)={max_v2}, k<=45 spot-check only): OK")
+    print(f"[SCAFFOLD] L6-E2 NavierStokesRPFEnergyGate ({steps} steps; tautological arithmetic check): OK")
+    print(f"[SCAFFOLD] L6-E3 AnglePathSpiralIsolationGate (tower_cap={tower_cap}): OK")
+    print("[NOTE] These checks verify arithmetic consistency of the scaffolds, NOT the open gate hypotheses.")
     return 0
 
 
