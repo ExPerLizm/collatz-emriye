@@ -30,5 +30,9 @@ Write-Host "`n[+] Chain Structure Paketi: v2/oddPart, BlockStep, (*) zincir özd
 lean work/divergence_structure.lean
 lean work/minimal_counterexample.lean
 lean work/chain_structure.lean
+lean -o work/everett_bijection.olean work/everett_bijection.lean
+lean -o work/minimal_counterexample.olean work/minimal_counterexample.lean
+$env:LEAN_PATH = (Get-Location).Path
+lean work/periodicity_core.lean
 python work/verify_divergence_structure.py
 Write-Host "[OK] Zincir yapısı sertifikalı (carry, re-entry, min-cex, (*) özdeşlik)." -ForegroundColor Green
