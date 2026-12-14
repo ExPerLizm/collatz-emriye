@@ -91,3 +91,19 @@ This document records the exact analytic and formal gaps separating the verified
 - `orbitUnbounded` means **values unbounded**, NOT "converges to +∞". For ℕ orbits the dichotomy is bounded (finite range ⇒ eventually periodic orbit ⇒ bounded) vs unbounded — so `orbitUnbounded` IS the correct notion of Collatz divergence. Documented in-file.
 - **The bridge to the Bernstein–Lagarias Periodicity Conjecture is a literature correspondence, not a formal theorem.** BL's conjecture states `Q∞(Q_odd ∩ ℤ₂) ⊆ Q_odd` for the 2-adic parity conjugacy Q∞; our theorem is the ℕ-level reduction `unbounded ↔ non-periodic word`. Literature (Bernstein–Lagarias CJM 1996, §4) states the conjecture implies no divergent integer trajectories — i.e., our proved equivalence is the Nat-restriction of their conjecture's content. Formalizing `Q∞ : ℤ₂ → ℤ₂` itself requires p-adic infrastructure we deliberately avoid; the correspondence is cited, not claimed as Lean-proved.
 - Excluding `ρ ∈ ℕ₊` remains the open core; nothing here claims progress on it.
+
+---
+
+## 2026-12-15 — Smallest Missing Proposition (sharpened open core)
+
+With every proved layer combined, the entire Collatz conjecture reduces to **two** propositions:
+
+**P1 (aperiodicity exclusion):** `∀ x : ℕ, orbitUnbounded x → False`
+Equivalently: `∀ x, eventuallyPeriodic (wordBit x)` — *no positive integer has a non-eventually-periodic Collatz parity word.* This is the Nat-restriction of the Bernstein–Lagarias Periodicity Conjecture (CJM 1996, Thm 5.4 context); proved equivalent to divergence-exclusion via `periodEqOfDivergence_proved`. Cannot be attacked by density/Baker/p-adic tools (audit: structurally impossible — they bound measure or closed Diophantine systems only).
+
+**P2 (nontrivial-cycle exclusion):** `∀ x N P, orbitReturns-style return with N,P>0 → orbit reaches 1`
+Bounded orbits are eventually periodic (proved); periodic orbits on ℕ are cycles. Cycle-free is partial in literature (Steiner 1-cycles, Simons–de Weger ≤75, Hercher ≤91, Eliahou/Barina 2^71); our Lean files prove no odd 1-/2-cycles. Full cycle exclusion = separate open problem, NOT implied by P1.
+
+**Sharpened reformulation of P1 (for attack):** a counterexample yields `u_0 ∈ ℕ` satisfying `v2(3^{A_j}u_0+B_j)=C_j` for all j with `Σ D_j → −∞` (DIVERGENCE_STRUCTURE.md). The smallest missing lemma is therefore: **the infinite exact-valuation system has no positive-integer solution with total drift −∞**. Every finite prefix is solvable (cylinder_unique); only the archimedean accumulation fails — stated as a ∀-statement over block sequences, no 2-adic obstruction exists.
+
+No tool currently known to literature or this project breaks P1; this is the honest minimal form.
