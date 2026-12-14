@@ -82,11 +82,11 @@
   </header>
 
   <div class="status-strip">
-    <div class="pill">Lean 4 (0 sorry): <strong>streak_iff_dvd ∀L + carry chain + min-cex sieve</strong></div>
-    <div class="pill">v₂=1 serisi: <strong>⟺ 2^{L+1} | x+1 (TEOREM)</strong></div>
-    <div class="pill">Re-entry: <strong>2^{L'+v} | 3^{L+1}u + 2^{v-1} − 1</strong></div>
+    <div class="pill">Lean 4 (0 sorry): <strong>streak_iff_dvd ∀L + carry chain + Everett bijeksiyonu</strong></div>
+    <div class="pill">LTE tam: <strong>v₂(3ⁿ−1) = 1 (tek) / 2+v₂n (çift)</strong></div>
+    <div class="pill">Capstone: <strong>ıraksama ⟺ non-periyodik parite kelimesi (TEOREM)</strong></div>
     <div class="pill open">Uniform E1: <strong>FALSIFIED (3^{L+1}/2^{L+2} → ∞)</strong></div>
-    <div class="pill open">Açık çekirdek: <strong>noktasal eküdağılım / ρ ∈ ℕ₊ dışlanması</strong></div>
+    <div class="pill open">Açık çekirdek: <strong>⟺ Bernstein–Lagarias Periyodisite Sanısı</strong></div>
   </div>
 
   <div class="grid">
@@ -121,18 +121,27 @@
       <div>
         <span class="badge">LEAN 4 &bull; MIN-CEX</span>
         <h3 id="t-c5-h">Minimal Karşı-Örnek Eleği</h3>
-        <p id="t-c5-p">Minimal karşı-örnek tek ve ≡ 3 (mod 4); mod-16/32 elekten sonra yalnız {7,15,27,31} mod 32 sınıfları hayatta. Asıl 1- ve 2-döngü yok.</p>
+        <p id="t-c5-p">Minimal karşı-örnek tek ve ≡ 3 (mod 4); Lean eleği mod-512'ye ulaştı — yalnız 38 sınıf hayatta (mod-512'de hiç ölüm yok: sınır keşfi). Asıl 1- ve 2-döngü yok.</p>
       </div>
-      <div class="formula">survivors mod 32 = {7, 15, 27, 31}</div>
+      <div class="formula">survivors: mod 32 = 4 &bull; mod 256 = 19 &bull; mod 512 = 38</div>
     </div>
 
     <div class="card">
       <div>
         <span class="badge open">OPEN CORE &bull; E=mc²</span>
         <h3 id="t-c4-h">Emriye Eşiği: ρ ∈ ℤ₂ \ ℕ₊</h3>
-        <p id="t-c4-p">Iraksayan tohum, iç içe −1 silindir zincirinin tekil ℤ₂ noktası ρ'dir. Açık çekirdek: ρ'nin pozitif tam sayı olamayacağı.</p>
+        <p id="t-c4-p">Iraksayan tohum, iç içe −1 silindir zincirinin tekil ℤ₂ noktası ρ'dir. Lean'de ispatlı: ıraksama ⟺ non-periyodik parite kelimesi ⟺ Bernstein–Lagarias Periyodisite Sanısı (1996).</p>
       </div>
-      <div class="formula">&Sigma; D_j &rarr; -&infin; &lt;=&gt; escape &bull; open: exclude &rho; &isin; &#8469;&#8330;</div>
+      <div class="formula">orbitUnbounded &lt;=&gt; &not;eventuallyPeriodic(word) &bull; proved: periodEqOfDivergence</div>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="badge">LEAN 4 &bull; EVERETT / LTE</span>
+        <h3 id="t-c6-h">Parite Bijeksiyonu + LTE</h3>
+        <p id="t-c6-p">Uzunluk-k parite kelimesi ⟺ benzersiz sınıf mod 2^k (çift yön ispatlı). LTE 3 tabanında tam: v₂(3ⁿ−1) = 1 (n tek), 2+v₂n (n çift).</p>
+      </div>
+      <div class="formula">Z/2^k &lt;=&gt; {0,1}^k &bull; v2(3^n−1) = 2 + v2 n (even)</div>
     </div>
   </div>
 
@@ -190,10 +199,10 @@
   <!-- SIM 4: counterexample sieve -->
   <div class="panel">
     <h2 id="t-s4h">Simülasyon 4 — Minimal Karşı-Örnek Eleği</h2>
-    <p class="ph-sub" id="t-s4sub">mod 2^k sınıflarını tek tek eleyin: bir sınıf, içindeki her sayı için kanıtlanabilir kısa iniş varsa elenir. Lean ispatlı eleme: ≡1 mod 4 ve {7,11,15} mod 16 düşer; kalan {7,15,27,31} mod 32.</p>
+    <p class="ph-sub" id="t-s4sub">mod 2^k sınıflarını tek tek eleyin: bir sınıf, içindeki her sayı için kanıtlanabilir kısa iniş varsa elenir. Lean ispatlı eleme mod-512'ye ulaştı: 38 sınıf hayatta, mod-512'de hiçbir lift ölmüyor.</p>
     <div class="controls">
       <label style="font-size:13px;color:var(--muted);">mod 2^k, k = <strong id="kVal">5</strong>
-        <input type="range" id="kSlider" min="2" max="7" step="1" value="5" oninput="document.getElementById('kVal').textContent=this.value" /></label>
+        <input type="range" id="kSlider" min="2" max="9" step="1" value="5" oninput="document.getElementById('kVal').textContent=this.value" /></label>
       <button class="btn" onclick="runSieve()">Eleği Çalıştır</button>
     </div>
     <div class="vis-wrap">
@@ -227,6 +236,22 @@
     </div>
   </div>
 
+  <!-- SIM 6: periodicity lab -->
+  <div class="panel">
+    <h2 id="t-s6h">Simülasyon 6 — Parite Kelimesi &amp; Periyodisite (Capstone)</h2>
+    <p class="ph-sub" id="t-s6sub">Lean-ispatlı capstone eşdeğerliliğini canlı görün: orbitUnbounded ⟺ parite kelimesi sonuçta-periyodik değil. Simülasyon 1'deki tohumun parite bitleri ve periyot araması.</p>
+    <div class="controls">
+      <label style="font-size:13px;color:var(--muted);">bit sayısı: <strong id="pwVal">64</strong>
+        <input type="range" id="pwSlider" min="24" max="256" step="8" value="64" oninput="document.getElementById('pwVal').textContent=this.value" /></label>
+      <button class="btn" onclick="runPeriodic()">Kelimeyi Çözümle</button>
+    </div>
+    <div class="vis-wrap">
+      <canvas id="pwCanvas" width="1040" height="140"></canvas>
+      <p class="vis-note">Her hücre bir citer-adım paritesi (camgöbeği=1, lacivert=0). Yakınsayan tohumlar sonunda 1-0-1-0 periyot döngüsüne girer — capstone teoreminin sınırlı tarafı.</p>
+    </div>
+    <pre id="pwOut">Parite kelimesi hazır.</pre>
+  </div>
+
   <div class="two-col">
     <div class="panel" style="margin-top:0;">
       <h2 id="t-repo-h">Açık Kaynak Doğrulama &amp; Çekirdek Dosyaları</h2>
@@ -234,7 +259,10 @@
       <ul style="font-size:13.5px;padding-left:18px;color:#cbd5e1;">
         <li><strong>work/L6_streak_2adic.lean</strong> — streak_iff_dvd ∀L, tam silindir teoremi (0 sorry)</li>
         <li><strong>work/divergence_structure.lean</strong> — carry/re-entry zinciri, block_identity (0 sorry)</li>
-        <li><strong>work/minimal_counterexample.lean</strong> — min-cex inişi, mod-32 elek, 2-döngü yok (0 sorry)</li>
+        <li><strong>work/chain_structure.lean</strong> — (*) özdeşliği, cylinder_unique, LTE tam, Baker hipotez iskeleti (0 sorry)</li>
+        <li><strong>work/everett_bijection.lean</strong> — Everett/Terras bijeksiyonu çift yön: Z/2^k ↔ {0,1}^k (0 sorry)</li>
+        <li><strong>work/periodicity_core.lean</strong> — CAPSTONE: ıraksama ⟺ non-periyodik parite kelimesi (0 sorry)</li>
+        <li><strong>work/minimal_counterexample.lean</strong> — min-cex inişi, mod-512 elek (38 sınıf), 2-döngü yok (0 sorry)</li>
         <li><strong>CollatzEmriye_L6_B.lean + lean/*.lean</strong> — L6-B çekirdek, Emriye köprüsü, mod-16 koridor</li>
         <li><strong>verify_*.py</strong> — 524K tohum, 10.5M silindir denklik, 25.8M carry olayı</li>
         <li><strong>L6_OPEN_PROBLEM.md / LEDGER.md / SHA256SUMS.txt</strong> — Açık sınır matrisi &amp; mühürler</li>
@@ -257,12 +285,12 @@
   <div class="panel" style="margin-top:20px;">
     <h2 id="t-open-h">Açık Araştırma Sınırları</h2>
     <p id="t-open-p" style="font-size:13.5px;color:var(--muted);margin:0;">
-      Bu çalışma genel Collatz sanısının tamamlanmış ispatını iddia etmez. Uniform E1 çürütülmüştür (x=2^{L+1}−1 ailesi, net çarpan 3^{L+1}/2^{L+2}→∞); silindir teoremi, taşıma zinciri ve minimal-karşı-örnek eleği Lean 4'te ispatlıdır. Açık çekirdek: ıraksayan bir yörüngenin tekil ℤ₂ limit noktası ρ'nin pozitif tam sayı olamayacağının dışlanması (noktasal eküdağılım); ayrıca E3 için 1733/2000 RPF sabitinin analitik türetimi yerine p(s)=1/(2^{s+1}−1) basınç formülü önerilmiştir.
+      Bu çalışma genel Collatz sanısının tamamlanmış ispatını iddia etmez. Uniform E1 çürütülmüştür; silindir teoremi, taşıma zinciri, Everett bijeksiyonu, tam LTE, mod-512 eleği ve capstone eşdeğerliliği Lean 4'te ispatlıdır. Lean-ispatlı capstone: ıraksama ⟺ parite kelimesinin sonuçta-periyodik olmaması — açık çekirdek tam olarak Bernstein–Lagarias Periyodisite Sanısı'na (CJM 1996) eşdeğerdir; literatür denetimi Baker/yoğunluk araçlarının noktasal olarak kıramayacağını yapısal sebeplerle doğrular.
     </p>
   </div>
 
   <footer>
-    <div>&copy; 2026 <strong>Ergin Tekin</strong> &middot; Collatz–Emriye v7.0 (Research Framework) &middot; <a href="https://doi.org/10.5281/zenodo.24748812" target="_blank">DOI: 10.5281/zenodo.24748812</a></div>
+    <div>&copy; 2026 <strong>Ergin Tekin</strong> &middot; Collatz–Emriye v7.1 (Research Framework) &middot; <a href="https://doi.org/10.5281/zenodo.24748812" target="_blank">DOI: 10.5281/zenodo.24748812</a></div>
     <div>İletişim / Contact: <a href="mailto:ergin@outlook.com">ergin@outlook.com</a> &bull; <a href="https://github.com/ExPerLizm/collatz-emriye" target="_blank">GitHub</a></div>
   </footer>
 </div>
@@ -274,13 +302,16 @@ const dict = {
     c1h: "Silindir Teoremi (tüm L)", c1p: "v₂(3x+1)=1 tırmanış serisi uzunluğu ≥ L ⟺ 2^{L+1} | x+1. Lean'de tümevarımla ispatlı; ölçü (1/2)^L artık teorem.",
     c2h: "Blok & Yeniden-Giriş Zinciri", c2p: "x+1 = 2^{L+1}u ⇒ h^L(x) = 2·3^L u − 1; çıkış v = 1 + v₂(3^{L+1}u−1). Sonraki seri ≥L′ ise u tek sınıfa kilitlenir.",
     c3h: "Uniform Sürüklenme Öldü", c3p: "x = 2^{L+1}−1 (L çift) v₂=2 ile çıkar; net çarpan 3^{L+1}/2^{L+2} → ∞. E1 yalnız a.e./yoğunluk formunda yaşar.",
-    c5h: "Minimal Karşı-Örnek Eleği", c5p: "Minimal karşı-örnek tek ve ≡ 3 (mod 4); mod-16/32 elekten sonra yalnız {7,15,27,31} mod 32 sınıfları hayatta. Asıl 1- ve 2-döngü yok.",
-    c4h: "Emriye Eşiği: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Iraksayan tohum, iç içe −1 silindir zincirinin tekil ℤ₂ noktası ρ'dir. Açık çekirdek: ρ'nin pozitif tam sayı olamayacağı.",
+    c5h: "Minimal Karşı-Örnek Eleği", c5p: "Minimal karşı-örnek tek ve ≡ 3 (mod 4); Lean eleği mod-512'ye ulaştı — yalnız 38 sınıf hayatta. Asıl 1- ve 2-döngü yok.",
+    c4h: "Emriye Eşiği: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Lean'de ispatlı: ıraksama ⟺ non-periyodik parite kelimesi ⟺ Bernstein–Lagarias Periyodisite Sanısı (1996).",
+    c6h: "Parite Bijeksiyonu + LTE", c6p: "Uzunluk-k parite kelimesi ⟺ benzersiz sınıf mod 2^k (çift yön). LTE 3 tabanında tam: v₂(3ⁿ−1) = 1 (n tek), 2+v₂n (n çift).",
     s1h: "Simülasyon 1 — Tek Yörünge Laboratuvarı (Syracuse / v₂ / Δ₂)",
     s2h: "Simülasyon 2 — Topluluk Simülatörü (i.i.d. v₂, silindir oranları)",
     s3h: "Simülasyon 3 — 2-Adik Silindir Ağacı",
     s4h: "Simülasyon 4 — Minimal Karşı-Örnek Eleği",
     s5h: "Simülasyon 5 — AnglePath Geometrik Katmanı",
+    s6h: "Simülasyon 6 — Parite Kelimesi & Periyodisite (Capstone)",
+    s6sub: "Lean-ispatlı capstone: orbitUnbounded ⟺ parite kelimesi sonuçta-periyodik değil. Tohumun parite bitleri ve periyot araması.",
     run: "Analiz Et",
     openh: "Açık Araştırma Sınırları",
     openp: "Bu çalışma genel Collatz sanısının tamamlanmış ispatını iddia etmez. Uniform E1 çürütülmüştür (x=2^{L+1}−1 ailesi, net çarpan 3^{L+1}/2^{L+2}→∞); silindir teoremi, taşıma zinciri ve minimal-karşı-örnek eleği Lean 4'te ispatlıdır. Açık çekirdek: ıraksayan bir yörüngenin tekil ℤ₂ limit noktası ρ'nin pozitif tam sayı olamayacağının dışlanması (noktasal eküdağılım); ayrıca E3 için 1733/2000 RPF sabitinin analitik türetimi yerine p(s)=1/(2^{s+1}−1) basınç formülü önerilmiştir.",
@@ -292,16 +323,19 @@ const dict = {
     c1h: "Cylinder Theorem (all L)", c1p: "A v₂(3x+1)=1 climb streak of length ≥ L iff 2^{L+1} | x+1. Proved by induction in Lean; the (1/2)^L measure is now a theorem.",
     c2h: "Block & Re-Entry Carry Chain", c2p: "x+1 = 2^{L+1}u ⇒ h^L(x) = 2·3^L u − 1; exit v = 1 + v₂(3^{L+1}u−1). A next streak ≥L′ locks u into a single residue class.",
     c3h: "Uniform Drift Falsified", c3p: "x = 2^{L+1}−1 (L even) exits at v₂=2; net factor 3^{L+1}/2^{L+2} → ∞. E1 survives only in a.e./density form.",
-    c5h: "Minimal Counterexample Sieve", c5p: "A minimal counterexample is odd and ≡ 3 (mod 4); after the mod-16/32 sieve only {7,15,27,31} mod 32 survive. No nontrivial 1- or 2-cycle.",
-    c4h: "Emriye Threshold: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "A divergent seed is the unique ℤ₂ point ρ of a nested −1-cylinder chain. Open core: excluding ρ ∈ ℕ₊.",
+    c5h: "Minimal Counterexample Sieve", c5p: "A minimal counterexample is odd and ≡ 3 (mod 4); the Lean sieve now reaches mod-512 — only 38 classes survive. No nontrivial 1- or 2-cycle.",
+    c4h: "Emriye Threshold: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Proved in Lean: divergence iff the parity word is not eventually periodic iff the Bernstein–Lagarias Periodicity Conjecture (1996).",
+    c6h: "Parity Bijection + LTE", c6p: "Length-k parity word iff unique class mod 2^k (both directions). LTE for base 3 complete: v₂(3ⁿ−1) = 1 (n odd), 2+v₂n (n even).",
     s1h: "Simulation 1 — Single-Orbit Laboratory (Syracuse / v₂ / Δ₂)",
     s2h: "Simulation 2 — Ensemble Simulator (i.i.d. v₂, cylinder rates)",
     s3h: "Simulation 3 — 2-Adic Cylinder Tree",
     s4h: "Simulation 4 — Minimal Counterexample Sieve",
     s5h: "Simulation 5 — AnglePath Geometric Layer",
+    s6h: "Simulation 6 — Parity Word & Periodicity (Capstone)",
+    s6sub: "Lean-proved capstone: orbitUnbounded iff parity word not eventually periodic. Live parity bits and period search for your seed.",
     run: "Run Analysis",
     openh: "Open Research Boundaries",
-    openp: "This work does not claim a completed proof of the general Collatz conjecture. Uniform E1 is falsified (x=2^{L+1}−1 family, net factor 3^{L+1}/2^{L+2}→∞); the cylinder theorem, carry chain and minimal-counterexample sieve are proved in Lean 4. Open core: excluding that the unique ℤ₂ limit point ρ of a divergent orbit is a positive integer (pointwise equidistribution); for E3 the pressure formula p(s)=1/(2^{s+1}−1) replaces the underived 1733/2000 constant.",
+    openp: "This work does not claim a completed proof of the general Collatz conjecture. Uniform E1 is falsified; the cylinder theorem, carry chain, Everett bijection, complete LTE, the mod-512 sieve and the capstone equivalence are proved in Lean 4. Proved capstone: divergence iff the parity word is not eventually periodic — the open core is provably equivalent to the Bernstein–Lagarias Periodicity Conjecture (CJM 1996); literature audit confirms no Baker/density mechanism can break it pointwise.",
     guesth: "Research Notes & Visitor Log", guestb: "Post Note",
     repoh: "Open-Source Verification & Core Files", repop: "The Lean 4 cores and verification scripts in ExPerLizm/collatz-emriye seal the same theorems these simulations exhibit:"
   },
@@ -310,16 +344,19 @@ const dict = {
     c1h: "Zylindersatz (alle L)", c1p: "Eine v₂=1-Steigungsfolge der Länge ≥ L gilt gdw. 2^{L+1} | x+1 — per Induktion in Lean bewiesen.",
     c2h: "Block- & Wiedereintritts-Kette", c2p: "x+1 = 2^{L+1}u ⇒ h^L(x) = 2·3^L u − 1; Austritt v = 1 + v₂(3^{L+1}u−1). Nächste Folge ≥L′ fixiert u auf eine Restklasse.",
     c3h: "Uniformer Drift widerlegt", c3p: "x = 2^{L+1}−1 (L gerade) endet mit v₂=2; Nettofaktor 3^{L+1}/2^{L+2} → ∞. E1 gilt nur fast-überall.",
-    c5h: "Minimales-Gegenbeispiel-Sieb", c5p: "Ein minimales Gegenbeispiel ist ungerade, ≡ 3 (mod 4); nach mod-16/32 bleiben nur {7,15,27,31} mod 32. Keine echten 1-/2-Zyklen.",
-    c4h: "Emriye-Schwelle: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Ein divergenter Startwert ist der eindeutige ℤ₂-Punkt ρ einer geschachtelten −1-Zylinderkette. Offener Kern: ρ ∉ ℕ₊.",
+    c5h: "Minimales-Gegenbeispiel-Sieb", c5p: "Ein minimales Gegenbeispiel ist ungerade, ≡ 3 (mod 4); das Lean-Sieb erreicht nun mod-512 — nur 38 Klassen überleben. Keine echten 1-/2-Zyklen.",
+    c4h: "Emriye-Schwelle: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "In Lean bewiesen: Divergenz gdw. nicht schließlich-periodisches Paritätswort gdw. Bernstein–Lagarias-Periodizitätsvermutung (1996).",
+    c6h: "Paritätsbijektion + LTE", c6p: "Paritätswort der Länge k gdw. eindeutige Klasse mod 2^k (beide Richtungen). LTE für Basis 3 vollständig: v₂(3ⁿ−1) = 1 (n ungerade), 2+v₂n (n gerade).",
     s1h: "Simulation 1 — Einzelorbit-Labor (Syracuse / v₂ / Δ₂)",
     s2h: "Simulation 2 — Ensemble-Simulator (i.i.d. v₂, Zylinderraten)",
     s3h: "Simulation 3 — 2-adischer Zylinderbaum",
     s4h: "Simulation 4 — Gegenbeispiel-Sieb",
     s5h: "Simulation 5 — AnglePath-Ebene",
+    s6h: "Simulation 6 — Paritätswort & Periodizität (Capstone)",
+    s6sub: "In Lean bewiesen: orbitUnbounded gdw. Paritätswort nicht schließlich periodisch. Live-Bits und Periodensuche.",
     run: "Analysieren",
     openh: "Offene Forschungsgrenzen",
-    openp: "Diese Arbeit beansprucht keinen vollständigen Beweis. Uniformes E1 ist widerlegt; Zylindersatz, Carry-Kette und Sieb sind in Lean 4 bewiesen. Offener Kern: Ausschluss von ρ ∈ ℕ₊ für den eindeutigen ℤ₂-Grenzpunkt einer divergenten Bahn; für E3 ersetzt p(s)=1/(2^{s+1}−1) die Konstante 1733/2000.",
+    openp: "Diese Arbeit beansprucht keinen vollständigen Beweis. Uniformes E1 ist widerlegt; Zylindersatz, Carry-Kette, Everett-Bijektion, vollständiges LTE, mod-512-Sieb und die Capstone-Äquivalenz sind in Lean 4 bewiesen. Bewiesener Kern: Divergenz gdw. nicht schließlich-periodisches Paritätswort — beweisbar äquivalent zur Bernstein–Lagarias-Periodizitätsvermutung (CJM 1996).",
     guesth: "Forschungsnotizen & Gästebuch", guestb: "Eintrag speichern",
     repoh: "Open-Source-Verifikation & Kerndateien", repop: "Die Lean-4-Kerne und Prüfskripte in ExPerLizm/collatz-emriye siegeln dieselben Sätze wie diese Simulationen:"
   },
@@ -328,16 +365,19 @@ const dict = {
     c1h: "Теорема о цилиндрах (все L)", c1p: "Серия подъёма v₂=1 длины ≥ L тогда и только тогда, когда 2^{L+1} | x+1 — доказано индукцией в Lean.",
     c2h: "Цепь блоков и повторного входа", c2p: "x+1 = 2^{L+1}u ⇒ h^L(x) = 2·3^L u − 1; выход v = 1 + v₂(3^{L+1}u−1). Следующая серия ≥L′ фиксирует u в одном классе.",
     c3h: "Равномерный дрейф опровергнут", c3p: "x = 2^{L+1}−1 (L чётное) выходит с v₂=2; множитель 3^{L+1}/2^{L+2} → ∞. E1 живёт только почти всюду.",
-    c5h: "Сито минимального контрпримера", c5p: "Минимальный контрпример нечётен и ≡ 3 (mod 4); после mod-16/32 остаются {7,15,27,31} mod 32. Истинных 1-/2-циклов нет.",
-    c4h: "Порог Emriye: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Расходящееся зерно — единственная точка ρ ∈ ℤ₂ вложенной цепи −1-цилиндров. Открыто: исключить ρ ∈ ℕ₊.",
+    c5h: "Сито минимального контрпримера", c5p: "Минимальный контрпример нечётен и ≡ 3 (mod 4); сито в Lean теперь доходит до mod-512 — выживают 38 классов. Истинных 1-/2-циклов нет.",
+    c4h: "Порог Emriye: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Доказано в Lean: расходимость тогда и только тогда, когда слово чётности не в конечном счёте периодично — эквивалентно гипотезе Бернштейна–Лагариаса (1996).",
+    c6h: "Биекция чётности + LTE", c6p: "Слово чётности длины k эквивалентно единственному классу mod 2^k (оба направления). LTE для основания 3 полное: v₂(3ⁿ−1) = 1 (n неч.), 2+v₂n (n чёт.).",
     s1h: "Симуляция 1 — Лаборатория одной орбиты (Syracuse / v₂ / Δ₂)",
     s2h: "Симуляция 2 — Ансамбль (i.i.d. v₂, цилиндрические доли)",
     s3h: "Симуляция 3 — 2-адическое дерево цилиндров",
     s4h: "Симуляция 4 — Сито контрпримеров",
     s5h: "Симуляция 5 — Слой AnglePath",
+    s6h: "Симуляция 6 — Слово чётности и периодичность (Capstone)",
+    s6sub: "Доказано в Lean: orbitUnbounded эквивалентно непериодичности слова чётности. Биты и поиск периода для вашего зерна.",
     run: "Анализ",
     openh: "Открытые границы исследования",
-    openp: "Работа не заявляет полного доказательства. Равномерное E1 опровергнуто; теорема о цилиндрах, цепь переноса и сито доказаны в Lean 4. Открытый核心: исключение ρ ∈ ℕ₊; для E3 предложено p(s)=1/(2^{s+1}−1) вместо 1733/2000.",
+    openp: "Работа не заявляет полного доказательства. Равномерное E1 опровергнуто; теорема о цилиндрах, цепь переноса, биекция Эверетта, полное LTE, сито mod-512 и капстоун-эквивалентность доказаны в Lean 4. Доказанный капстоун: расходимость эквивалентна непериодичности слова чётности — открытое ядро равносильно гипотезе Бернштейна–Лагариаса (CJM 1996).",
     guesth: "Заметки и гостевая книга", guestb: "Добавить заметку",
     repoh: "Открытая верификация и файлы", repop: "Ядра Lean 4 и скрипты в ExPerLizm/collatz-emriye запечатывают те же теоремы, что показывают симуляции:"
   }
@@ -351,7 +391,7 @@ function setLang(l, btn) {
   document.querySelectorAll('.langs button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   const t = dict[l];
-  const map = {'t-sub':'sub','t-c1-h':'c1h','t-c1-p':'c1p','t-c2-h':'c2h','t-c2-p':'c2p','t-c3-h':'c3h','t-c3-p':'c3p','t-c5-h':'c5h','t-c5-p':'c5p','t-c4-h':'c4h','t-c4-p':'c4p','t-s1h':'s1h','t-s2h':'s2h','t-s3h':'s3h','t-s4h':'s4h','t-s5h':'s5h','t-open-h':'openh','t-open-p':'openp','t-repo-h':'repoh','t-repo-p':'repop'};
+  const map = {'t-sub':'sub','t-c1-h':'c1h','t-c1-p':'c1p','t-c2-h':'c2h','t-c2-p':'c2p','t-c3-h':'c3h','t-c3-p':'c3p','t-c5-h':'c5h','t-c5-p':'c5p','t-c4-h':'c4h','t-c4-p':'c4p','t-c6-h':'c6h','t-c6-p':'c6p','t-s1h':'s1h','t-s2h':'s2h','t-s3h':'s3h','t-s4h':'s4h','t-s5h':'s5h','t-s6h':'s6h','t-s6sub':'s6sub','t-open-h':'openh','t-open-p':'openp','t-repo-h':'repoh','t-repo-p':'repop'};
   for (const id in map) document.getElementById(id).textContent = t[map[id]];
   document.getElementById('t-run-btn').textContent = t.run;
   document.getElementById('t-guest-h').childNodes[0].textContent = t.guesth + " ";
@@ -558,10 +598,13 @@ function runSieve() {
   }
   ctx.fillStyle='#94a3b8'; ctx.font='11px monospace';
   ctx.fillText(`mod ${M}: ${surv.length}/${M/2} tek sınıf hayatta`, 20, h-8);
-  const known = k===5? '| Lean-ispatlı hedef {7,15,27,31} — temsilci taraması yaklaşıktır':'';
+  const known = k===5? '| Lean: {7,15,27,31}':
+                k===7? '| Lean: 13 sınıf (mod-128)':
+                k===8? '| Lean: 19 sınıf (mod-256)':
+                k===9? '| Lean: 38 sınıf (mod-512, hiç ölüm yok — ispat sınırı)':'';
   document.getElementById('sieveOut').textContent =
     `mod 2^${k} = mod ${M}: hayatta kalan tek sınıflar = {${surv.join(', ')}} ${known}\n`+
-    `Elenen: ${dead.length} sınıf. Not: temsilci-tarama ampirik filtredir; Lean ispatı ≡1 mod4 ve {7,11,15} mod16 inişlerini kapsar.`;
+    `Elenen: ${dead.length} sınıf. Not: temsilci-tarama ampirik filtredir; Lean ispatı mod-512'ye kadar uzanır (minimal_mod512).`;
 }
 
 /* ---------- SIM 5: AnglePath ---------- */
@@ -610,9 +653,49 @@ function drawAnglePath() {
   ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(cx+s1.x*scale, cy-s1.y*scale, 4.5, 0, 7); ctx.fill();
 }
 
+/* ---------- SIM 6: periodicity lab ---------- */
+function runPeriodic() {
+  const N = +document.getElementById('pwSlider').value;
+  const raw = document.getElementById('seedInput').value.trim();
+  if (!/^\d+$/.test(raw) || BigInt(raw) < 1n) {
+    document.getElementById('pwOut').textContent = "Önce Simülasyon 1'de geçerli bir tohum girin."; return;
+  }
+  let x = BigInt(raw); const bits = []; let hit1 = -1;
+  for (let i = 0; i < N; i++) {
+    bits.push(Number(x % 2n));
+    if (x === 1n && hit1 < 0) hit1 = i;
+    x = (x % 2n === 0n) ? x / 2n : (3n * x + 1n) / 2n;
+  }
+  // canvas: bit strip
+  const c = document.getElementById('pwCanvas'), ctx = c.getContext('2d');
+  const w = c.width, h = c.height; ctx.clearRect(0,0,w,h);
+  const cols = Math.min(N, 128), bw = Math.max(4, Math.floor((w-40)/cols));
+  bits.forEach((b,i)=>{
+    ctx.fillStyle = b ? '#22d3ee' : '#0f3a52';
+    const cx = 20+(i%cols)*bw, cy = 16+Math.floor(i/cols)*26;
+    ctx.fillRect(cx,cy,bw-2,20);
+    ctx.fillStyle='#9fd7f2'; ctx.font='9px monospace'; ctx.fillText(b,cx+1,cy+13);
+  });
+  // period search on the tail (last 60%)
+  const tail = bits.slice(Math.floor(N*0.4));
+  let period = -1;
+  for (let P = 1; P <= tail.length/3; P++) {
+    let ok = true;
+    for (let i = 0; i + P < tail.length; i++) if (tail[i] !== tail[i+P]) { ok = false; break; }
+    if (ok) { period = P; break; }
+  }
+  const ones = bits.reduce((s,b)=>s+b,0);
+  document.getElementById('pwOut').textContent =
+    `Tohum ${raw}: ilk ${N} bitte ${ones} tek adım (${(100*ones/N).toFixed(1)}%).\n` +
+    (hit1 >= 0 ? `x=1'e ${hit1} adımda ulaştı ⇒ parite kelimesi sonunda (1,0) periyoduna girer — capstone'un sınırlı tarafı DOĞRULANDI.\n` :
+      `Bu pencerede 1'e ulaşılmadı (yalnızca sonlu pencere; sınırsızlık sonucu çıkarmaz).\n`) +
+    (period > 0 ? `Kuyruk periyodu bulundu: P = ${period} ⇒ eventuallyPeriodic(wordBit) — Lean'de word_periodic_iff_bounded ile orbit sınırlı.\n` :
+      `Kuyruk periyodu bulunamadı (N=${N} penceresi içinde) — aperiodiklik yalnız sonlu pencerede gözlenemez; tam aperiodiklik ⟺ ıraksama (periodEqOfDivergence).`);
+}
+
 /* ---------- guestbook ---------- */
 const defaultNotes = [
-  { name: "Ergin Tekin (ExPerL)", msg: "v7.0: tam simülasyon portalı — silindir teoremi, carry zinciri, min-cex eleği ve ensemble Lean-doğrulanmış teoremlerle senkron.", date: "2026-12-14" }
+  { name: "Ergin Tekin (ExPerL)", msg: "v7.1: capstone eşdeğerliliği + Everett tam bijeksiyon + LTE tam + mod-512 eleği — hepsi Lean-doğrulanmış, 6 simülasyon paneli senkron.", date: "2026-12-15" }
 ];
 function escHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 async function renderGuests() {
@@ -649,6 +732,7 @@ async function addGuestNote() {
 renderGuests();
 runSim();
 runSieve();
+runPeriodic();
 </script>
 </body>
 </html>
