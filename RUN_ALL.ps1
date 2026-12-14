@@ -26,3 +26,9 @@ python work/verify_streak_2adic.py
 python work/verify_E1_v2streak.py
 python work/verify_streak_discharge.py
 Write-Host "[OK] Streak silindir paketi sertifikalı (genel teorem + exhaustif + negatif sınır)." -ForegroundColor Green
+Write-Host "`n[+] Chain Structure Paketi: v2/oddPart, BlockStep, (*) zincir özdeşliği..." -ForegroundColor Yellow
+lean work/divergence_structure.lean
+lean work/minimal_counterexample.lean
+lean work/chain_structure.lean
+python work/verify_divergence_structure.py
+Write-Host "[OK] Zincir yapısı sertifikalı (carry, re-entry, min-cex, (*) özdeşlik)." -ForegroundColor Green

@@ -605,3 +605,7 @@
 - **work/BRAINSTORM_SYNTHESIS.md:** convergent reformulation — divergence iff the exact-valuation system v2(3^{A_j}u0 + B_j) = C_j holds for all j on one integer u0 (necessary+sufficient in Z2, obstruction is archimedean); Bernstein-Lagarias parity 2-adic rho_par irrational iff divergence (equivalent, not weaker).
 - Import order: Everett 1977 parity bijection (cheap, Mathlib-free) -> chain_exact identity -> Baker bound as axiomatized hypothesis (v_j <= C·log block). Tao 2019 excluded (measure-zero, ~50pp).
 - Build plan T1-T8 filed (v2/oddPart -> BlockRecord/ChainRel -> chain_of_divergence -> chain_exact -> repayment dichotomy -> Nat-form density bound -> nested-cylinder coherence -> no_counterexample_below).
+
+## Seal Entry — 2026-12-14 (Chain Structure Layer — T1/T2/T4 implemented)
+- **work/chain_structure.lean (0 sorry, clean compile):** fuel-bounded v2aux/v2 + oddPart with full spec n = 2^{v2}·oddPart ∧ odd ∧ oddPart%2=1 (oddPart_spec_aux + v2aux_stable fuel-independence); BlockStep structure packaging streak/carry; comp/carryB/cumSum; **chain_exact** — the (*) iterated identity 2^{C_j}u_j = 3^{A_j}u_0 + B_j with B_{j+1} = 3^{a_j}B_j + 2^{C_j}(2^{v_j-1}-1); chain_dvd; exact_valuation (v2 = C exactly, not more, when u_{j+1} odd).
+- This makes the combinatorial brainstorm's (*) system a Lean object: divergence's necessary conditions now reduce to exact Nat equations, no reals/logs needed.
