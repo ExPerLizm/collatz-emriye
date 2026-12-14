@@ -630,3 +630,6 @@
 - **mod-256 sieve (`minimal_counterexample.lean`):** `minimal_mod256` — survivors 19 classes {27,31,47,63,71,91,103,111,127,155,159,167,191,207,223,231,239,251,255}; killed lifts {39,79,95,123,175,199,219} via 8-step affine descents (3^5=243<256).
 - **EVERETT BIDIRECTION COMPLETE (`everett_bijection.lean`):** `everett_surj` — every length-k parity word realized by unique class mod 2^k (via `citer_add_pow2_mul`, `citer_parity_add`, explicit 2-adic inverse `three_mul_unit`). The full Terras–Everett bijection Z/2^k ↔ {0,1}^k is now machine-proved: rho_par's nested-cylinder description is exact.
 - **AUDIT FINDING (literature):** the open core is provably-equivalent to the Bernstein–Lagarias Periodicity Conjecture (CJM 1996) restricted to N — no known mechanism (Baker/density/p-adic) attacks it; capstone in progress = formalize the equivalence itself.
+
+## Seal Entry — 2026-12-15 (Research Program established)
+- **work/RESEARCH_PROGRAM.md:** standing daily program — 120-min cycle (read ledger → one queue item → compile+seal+push → next READY), weekly rhythm (Mon/Wed/Fri Lean proofs, Tue/Thu lit+empirical, Sat audit-only, Sun reformulation), queue Q1–Q8 with acceptance criteria. P1/P2 open core referenced unchanged.
