@@ -245,6 +245,24 @@ theorem repay_dichotomy (L v y u : Nat)
     rw [Nat.add_mul_mod_self_left]
     exact Nat.mod_eq_of_lt hM
 
+/-- T7 stage-j cylinder residue: 3^{A_j} u_0 + B_j ≡ 0 (mod 2^{C_j}) —
+    u_0 is locked into a determined class at every depth. -/
+theorem cylinder_residue (a v u : Nat → Nat)
+    (hstep : ∀ i, 2 ^ comp a v i * u (i + 1)
+        = 3 ^ (a i) * u i + (2 ^ (v i - 1) - 1)) (j : Nat) :
+    (3 ^ cumSum a j * u 0 + carryB a v j) % 2 ^ cumSum (comp a v) j = 0 := by
+  have hd := chain_dvd a v u hstep j
+  exact Nat.mod_eq_zero_of_dvd hd
+
+/-- T7 nesting: the stage-(j+1) congruence restricts to stage-j since
+    2^{C_j} ∣ 2^{C_{j+1}} whenever comp ≥ 0 componentwise (always). -/
+theorem cylinders_nested (a v u : Nat → Nat)
+    (hstep : ∀ i, 2 ^ comp a v i * u (i + 1)
+        = 3 ^ (a i) * u i + (2 ^ (v i - 1) - 1)) (j : Nat) :
+    2 ^ cumSum (comp a v) (j + 1)
+      ∣ 3 ^ cumSum a (j + 1) * u 0 + carryB a v (j + 1) :=
+  chain_dvd a v u hstep (j + 1)
+
 end CollatzEmriye.ChainStructure
 
 /-! ## T3: orbit-derived block chains — the (*) system is unconditional
