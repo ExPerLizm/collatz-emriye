@@ -747,3 +747,345 @@ theorem orbit_chain_exact (x0 : Nat) (hx : x0 % 2 = 1) (hx0 : 0 < x0) (j : Nat) 
 
 end CollatzEmriye.ChainStructure.Orbit
 
+/-! ## LTE even case: v2(3^n - 1) = 2 + v2 n for even n
+
+    Route: v2(3^{2m} - 1) = v2(3^m - 1) + v2(3^m + 1) via v2 of a product,
+    with v2(3^m + 1) = 2 for odd m (3^m ≡ 3 mod 8) and = 1 for even m
+    (3^m ≡ 1 mod 4). Induction on k = v2 n, peeling n = 2 * (n/2). -/
+
+namespace CollatzEmriye.ChainStructure
+
+/-- If 2^k divides n (n > 0), then k ≤ v2 n. -/
+theorem pow2_dvd_le_v2 (k : Nat) :
+    ∀ n, 0 < n → 2 ^ k ∣ n → k ≤ v2 n := by
+  induction k with
+  | zero => intro n _ _; omega
+  | succ k ih =>
+    intro n hn hdvd
+    have h2 : (2:Nat) ∣ 2 ^ (k + 1) :=
+      ⟨2 ^ k, by rw [Nat.pow_succ, Nat.mul_comm]⟩
+    have hd2 : (2:Nat) ∣ n := Nat.dvd_trans h2 hdvd
+    have heven : n % 2 = 0 := Nat.mod_eq_zero_of_dvd hd2
+    have h2le : 2 ≤ n := Nat.le_of_dvd hn hd2
+    have hpos2 : 0 < n / 2 := Nat.div_pos h2le (by decide)
+    obtain ⟨c, hc⟩ := hdvd
+    have hn2 : n = 2 * (n / 2) := (Nat.mul_div_cancel' hd2).symm
+    have hrewrite : 2 ^ (k + 1) * c = 2 * (2 ^ k * c) := by
+      calc 2 ^ (k + 1) * c = 2 ^ k * 2 * c := by rw [Nat.pow_succ]
+        _ = 2 ^ k * (2 * c) := Nat.mul_assoc _ _ _
+        _ = 2 * (2 ^ k * c) := Nat.mul_left_comm _ _ _
+    have hn3 : n = 2 * (2 ^ k * c) := by rw [hc]; exact hrewrite
+    have hmul : 2 * (n / 2) = 2 * (2 ^ k * c) := by
+      rw [← hn2]; exact hn3
+    have hdiv : n / 2 = 2 ^ k * c :=
+      Nat.eq_of_mul_eq_mul_left (by decide : 0 < 2) hmul
+    have hIH := ih (n / 2) hpos2 ⟨c, hdiv⟩
+    have hv : v2 n = v2 (n / 2) + 1 := v2_even n heven h2le
+    omega
+
+/-- 2^k | n iff k ≤ v2 n (for n > 0). -/
+theorem pow2_dvd_iff_le_v2 (n k : Nat) (hn : 0 < n) :
+    2 ^ k ∣ n ↔ k ≤ v2 n :=
+  ⟨fun hd => pow2_dvd_le_v2 k n hn hd,
+   fun hk => by
+     obtain ⟨e, _⟩ := oddPart_spec n hn
+     exact Nat.dvd_trans (Nat.pow_dvd_pow 2 hk) ⟨oddPart n, e⟩⟩
+
+/-- v2 of a product of positive numbers. -/
+theorem v2_mul (x y : Nat) (hx : 0 < x) (hy : 0 < y) :
+    v2 (x * y) = v2 x + v2 y := by
+  have hxy : 0 < x * y := Nat.mul_pos hx hy
+  have hcomm : ∀ a b c d : Nat, (a * b) * (c * d) = (a * c) * (b * d) := by
+    intro a b c d
+    calc (a * b) * (c * d) = a * (b * (c * d)) := Nat.mul_assoc a b (c * d)
+      _ = a * (c * (b * d)) := by rw [Nat.mul_left_comm b c d]
+      _ = (a * c) * (b * d) := (Nat.mul_assoc a c (b * d)).symm
+  obtain ⟨ex, eox⟩ := oddPart_spec x hx
+  obtain ⟨ey, eoy⟩ := oddPart_spec y hy
+  have hdvd : 2 ^ (v2 x + v2 y) ∣ x * y := by
+    rw [Nat.pow_add]
+    obtain ⟨px, hpx⟩ := Orbit.pow2_dvd_of_v2 x
+    obtain ⟨py, hpy⟩ := Orbit.pow2_dvd_of_v2 y
+    refine ⟨px * py, ?_⟩
+    rw [← hcomm (2 ^ v2 x) px (2 ^ v2 y) py, ← hpx, ← hpy]
+  have hge : v2 x + v2 y ≤ v2 (x * y) :=
+    (pow2_dvd_iff_le_v2 _ _ hxy).mp hdvd
+  rcases Nat.lt_or_ge (v2 x + v2 y) (v2 (x * y)) with hlt | hge'
+  · have hgt : v2 x + v2 y + 1 ≤ v2 (x * y) := by omega
+    obtain ⟨w, hw⟩ := (pow2_dvd_iff_le_v2 _ _ hxy).mpr hgt
+    have hfact : x * y = 2 ^ (v2 x + v2 y) * (oddPart x * oddPart y) := by
+      rw [Nat.pow_add, ← hcomm (2 ^ v2 x) (oddPart x) (2 ^ v2 y) (oddPart y),
+        ← ex, ← ey]
+    have hpow : 2 ^ (v2 x + v2 y + 1) = 2 ^ (v2 x + v2 y) * 2 :=
+      Nat.pow_succ _ _
+    rw [hpow, Nat.mul_assoc] at hw
+    have hpos2 : 0 < 2 ^ (v2 x + v2 y) := Nat.pow_pos (by decide)
+    have hEq : oddPart x * oddPart y = 2 * w :=
+      Nat.eq_of_mul_eq_mul_left hpos2 (hfact.symm.trans hw)
+    have hodd : (oddPart x * oddPart y) % 2 = 1 := by
+      rw [Nat.mul_mod, eox, eoy]
+    rw [hEq] at hodd
+    omega
+  · omega
+
+/-- v2 m = 2 iff m ≡ 4 (mod 8) (for m > 0). -/
+theorem v2_eq_two_iff (m : Nat) (hm : 0 < m) : v2 m = 2 ↔ m % 8 = 4 := by
+  constructor
+  · intro hv
+    obtain ⟨e, eo⟩ := oddPart_spec m hm
+    rw [hv] at e
+    have h22 : (2:Nat) ^ 2 = 4 := rfl
+    rw [h22] at e
+    omega
+  · intro h8
+    have heven : m % 2 = 0 := by omega
+    have h2 : 2 ≤ m := by omega
+    rw [v2_even m heven h2]
+    have h2' : (m / 2) % 2 = 0 := by omega
+    have h3 : 2 ≤ m / 2 := by omega
+    rw [v2_even (m / 2) h2' h3]
+    have hodd : ((m / 2) / 2) % 2 = 1 := by omega
+    rw [v2_odd _ hodd]
+
+/-- 3^n mod 8 is 1 for even n, 3 for odd n. -/
+theorem pow3_mod8 (n : Nat) : 3 ^ n % 8 = if n % 2 = 0 then 1 else 3 := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    rw [Nat.pow_succ, Nat.mul_mod, ih]
+    rcases Nat.mod_two_eq_zero_or_one k with hk | hk
+    · rw [ite_eq_left hk]
+      simp [Nat.add_mod, hk]
+    · rw [ite_eq_right (by omega : ¬ k % 2 = 0)]
+      simp [Nat.add_mod, hk]
+
+/-- For odd m, 3^m + 1 ≡ 4 (mod 8), so v2(3^m + 1) = 2. -/
+theorem v2_three_pow_add_one_odd (m : Nat) (hm : m % 2 = 1) :
+    v2 (3 ^ m + 1) = 2 := by
+  apply (v2_eq_two_iff _ (Nat.succ_pos _)).mpr
+  have h8 := pow3_mod8 m
+  rw [ite_eq_right (by omega : ¬ m % 2 = 0)] at h8
+  omega
+
+/-- For even m, 3^m + 1 ≡ 2 (mod 4), so v2(3^m + 1) = 1. -/
+theorem v2_three_pow_add_one_even (m : Nat) (hm : m % 2 = 0) :
+    v2 (3 ^ m + 1) = 1 := by
+  apply (v2_eq_one_iff _ (Nat.succ_pos _)).mpr
+  have h4 := pow3_mod4 m
+  rw [ite_eq_left hm] at h4
+  omega
+
+/-- Doubling step: v2(3^{2m} - 1) = v2(3^m - 1) + v2(3^m + 1). -/
+theorem v2_three_pow_two_mul_sub_one (m : Nat) (hm : 0 < m) :
+    v2 (3 ^ (2 * m) - 1) = v2 (3 ^ m - 1) + v2 (3 ^ m + 1) := by
+  have hm1 : 1 ≤ m := hm
+  have h3 : 3 ≤ 3 ^ m := by
+    calc 3 = 3 ^ 1 := by decide
+      _ ≤ 3 ^ m := Nat.pow_le_pow_right (by decide) hm1
+  have hA : 0 < 3 ^ m - 1 := by omega
+  have hB : 0 < 3 ^ m + 1 := Nat.succ_pos _
+  have hpow : 3 ^ (2 * m) = 3 ^ m * 3 ^ m := by
+    rw [show 2 * m = m + m by omega, Nat.pow_add]
+  have hsub : 3 ^ m * 3 ^ m - 1 = (3 ^ m - 1) * (3 ^ m + 1) := by
+    have ha1 : 1 ≤ 3 ^ m := by omega
+    have h1 : 3 ^ m * 3 ^ m = (3 ^ m - 1) * 3 ^ m + 3 ^ m := by
+      calc 3 ^ m * 3 ^ m = ((3 ^ m - 1) + 1) * 3 ^ m := by
+            rw [Nat.sub_add_cancel ha1]
+        _ = (3 ^ m - 1) * 3 ^ m + 1 * 3 ^ m := Nat.add_mul _ _ _
+        _ = (3 ^ m - 1) * 3 ^ m + 3 ^ m := by rw [Nat.one_mul]
+    have h2 : (3 ^ m - 1) * 3 ^ m + 3 ^ m - 1
+        = (3 ^ m - 1) * (3 ^ m + 1) := by
+      rw [Nat.mul_add, Nat.mul_one]
+      omega
+    rw [h1]; exact h2
+  rw [hpow, hsub, v2_mul _ _ hA hB]
+
+/-- Even-case LTE by induction on k = v2 n. -/
+theorem v2_three_pow_sub_one_even_aux (k : Nat) :
+    ∀ n, v2 n = k → 0 < n → n % 2 = 0 → v2 (3 ^ n - 1) = 2 + k := by
+  induction k with
+  | zero =>
+    intro n hv hn0 he
+    obtain ⟨e, eo⟩ := oddPart_spec n hn0
+    rw [hv] at e
+    simp at e
+    rw [← e] at eo
+    omega
+  | succ k ih =>
+    intro n hv hn0 he
+    obtain ⟨c, hc⟩ := Nat.dvd_of_mod_eq_zero he
+    have hc0 : 0 < c := by omega
+    have hv2 : v2 n = v2 c + 1 := by
+      rw [hc]; exact Orbit.v2_two_mul c hc0
+    rw [hv2] at hv
+    have hvc : v2 c = k := by omega
+    rw [hc, v2_three_pow_two_mul_sub_one c hc0]
+    rcases Nat.mod_two_eq_zero_or_one c with hco | hco
+    · have h1 := ih c hvc hc0 hco
+      have h2 := v2_three_pow_add_one_even c hco
+      have hsum : v2 (3 ^ c - 1) + v2 (3 ^ c + 1) = 2 + (k + 1) := by omega
+      exact hsum
+    · have hco1 : c % 2 = 1 := hco
+      have h1 := v2_three_pow_sub_one_odd c hco1
+      have h2 := v2_three_pow_add_one_odd c hco1
+      have hv0 : v2 c = 0 := v2_odd c hco1
+      have hsum : v2 (3 ^ c - 1) + v2 (3 ^ c + 1) = 2 + (k + 1) := by omega
+      exact hsum
+
+/-- Even-exponent case of the LTE classification:
+    v2(3^n - 1) = 2 + v2 n whenever n is even and positive. -/
+theorem v2_three_pow_sub_one_even (n : Nat) (hn : n % 2 = 0) (hn0 : 0 < n) :
+    v2 (3 ^ n - 1) = 2 + v2 n :=
+  v2_three_pow_sub_one_even_aux (v2 n) n rfl hn0 hn
+
+end CollatzEmriye.ChainStructure
+
+/-! ## Baker/p-adic linear-forms bound — CONDITIONAL section
+
+    The re-entry relation `2^{L'+v} * u' = 3^{L+1} * u + 2^{v-1} - 1`
+    (proved unconditionally as `reentry_combine` / `orbit_reentry_block`)
+    is exactly the shape to which lower bounds for linear forms in
+    p-adic logarithms apply (Bugeaud–Laurent, J. Number Theory 1996;
+    Matveev).  Those bounds would give `L' + v ≤ C·log u·log(max(a,v))`.
+
+    Core Lean has no real logarithms, so `nlog2` is a Nat-valued
+    ⌊log₂⌋ surrogate, and `PadicLogBound C` packages the required
+    number-theoretic input as a `Prop`.  It is NEVER asserted as a
+theorem or axiom: every result below takes `hB : PadicLogBound C` as an
+    explicit hypothesis argument, so all statements are conditional. -/
+
+namespace CollatzEmriye.ChainStructure.Baker
+
+open CollatzEmriye.ChainStructure
+open CollatzEmriye.ChainStructure.Orbit
+
+section BakerBound
+
+/-- Nat-valued surrogate for ⌊log₂ n⌋ (floor log base 2), used only
+    inside the Baker hypothesis and its consequences. -/
+def nlog2 : Nat → Nat
+  | 0 => 0
+  | 1 => 0
+  | n + 2 => nlog2 (n / 2 + 1) + 1
+termination_by n => n
+decreasing_by omega
+
+/-- One re-entry block of the (*) system: exit valuation `v` from climb
+    `L` with odd part `u`, followed by a re-entry climb `L'` with odd
+    part `u'`, satisfies the exact re-entry equation.  For orbit-derived
+    sequences this is `orbit_reentry_block` below (a repackaging of
+    `Orbit.reentry_combine` / `orbit_hstep`). -/
+def ReentryBlock (L v L' u u' : Nat) : Prop :=
+  2 ^ (L' + v) * u' = 3 ^ (L + 1) * u + 2 ^ (v - 1) - 1
+
+/-- **Unproven number-theoretic input (Bugeaud–Laurent / Matveev).**
+    For every re-entry block, the combined re-entry climb and exit
+    valuation is bounded by `C` times the logarithmic heights of the odd
+    part `u` and of the block data (`L + 1 + v` dominates
+    `max (L+1) v`, the "max(a_i, v_i)" factor; core Lean has no `max`
+    on Nat in this fragment, so the sum surrogate is used).
+
+    Kept as a hypothesis parameter — never an axiom. -/
+def PadicLogBound (C : Nat) : Prop :=
+  ∀ L v L' u u' : Nat, ReentryBlock L v L' u u' →
+    0 < u → 0 < u' →
+    L' + v ≤ C * (nlog2 u + 1) * (nlog2 (L + 1 + v) + 1)
+
+/-- The orbit-derived sequences satisfy the re-entry block equation at
+    every index: with `L = aSeq j - 1`, `v = vSeq j`, `L' = aSeq (j+1) - 1`,
+    `u = uSeq j`, `u' = uSeq (j+1)` this is exactly `orbit_hstep` after
+    unfolding `comp` (since `comp = v - 1 + a_{j+1}` and `a_i = L_i + 1`). -/
+theorem orbit_reentry_block (x0 : Nat) (hx : x0 % 2 = 1) (hx0 : 0 < x0)
+    (j : Nat) :
+    ReentryBlock (aSeq x0 j - 1) (vSeq x0 j) (aSeq x0 (j + 1) - 1)
+      (uSeq x0 j) (uSeq x0 (j + 1)) := by
+  have hstep := orbit_hstep x0 hx hx0 j
+  have hxj : xSeq x0 j % 2 = 1 := xSeq_odd x0 hx hx0 j
+  have hxjp : 0 < xSeq x0 j := by
+    rcases Nat.eq_zero_or_pos (xSeq x0 j) with h0 | hp
+    · rw [h0] at hxj; simp at hxj
+    · exact hp
+  have hv : 2 ≤ vSeq x0 j := exitVal_ge_two _ hxj hxjp
+  have ha1 : 1 ≤ aSeq x0 j := by
+    show 1 ≤ climbLen (xSeq x0 j) + 1; omega
+  have ha1' : 1 ≤ aSeq x0 (j + 1) := by
+    show 1 ≤ climbLen (xSeq x0 (j + 1)) + 1; omega
+  show 2 ^ (aSeq x0 (j + 1) - 1 + vSeq x0 j) * uSeq x0 (j + 1)
+      = 3 ^ (aSeq x0 j - 1 + 1) * uSeq x0 j + 2 ^ (vSeq x0 j - 1) - 1
+  have e1 : aSeq x0 j - 1 + 1 = aSeq x0 j := by omega
+  have e2 : aSeq x0 (j + 1) - 1 + vSeq x0 j
+      = comp (aSeq x0) (vSeq x0) j := by
+    show aSeq x0 (j + 1) - 1 + vSeq x0 j
+        = vSeq x0 j - 1 + aSeq x0 (j + 1)
+    omega
+  rw [e1, e2]
+  have hpow : 0 < 2 ^ (vSeq x0 j - 1) := Nat.pow_pos (by decide)
+  rw [hstep]
+  omega
+
+/-- Odd block parameters are positive (needed to discharge the side
+    conditions of `PadicLogBound`). -/
+theorem uSeq_pos (x0 : Nat) (hx : x0 % 2 = 1) (hx0 : 0 < x0) (j : Nat) :
+    0 < uSeq x0 j := by
+  have hxj : xSeq x0 j % 2 = 1 := xSeq_odd x0 hx hx0 j
+  have hxjp : 0 < xSeq x0 j := by
+    rcases Nat.eq_zero_or_pos (xSeq x0 j) with h0 | hp
+    · rw [h0] at hxj; simp at hxj
+    · exact hp
+  obtain ⟨hu_eq, _⟩ := uOf_spec (xSeq x0 j) hxj hxjp
+  exact oddpart_pos _ _ _ hu_eq
+
+/-- **Conditional Baker bound.**  Under `hB : PadicLogBound C` (the
+    unproven Bugeaud–Laurent/Matveev input), every orbit block satisfies
+
+        (next climb) + (exit valuation)
+          ≤ C · (⌊log₂ u_j⌋ + 1) · (⌊log₂ (a_j + v_j)⌋ + 1).
+
+    This is the valuation cap that, combined with `density_bound` /
+    `orbit_chain_exact` (the unconditional (*) system), is the missing
+    analytic input for divergence exclusion. -/
+theorem reentry_bounded_of_baker (C : Nat) (hB : PadicLogBound C)
+    (x0 : Nat) (hx : x0 % 2 = 1) (hx0 : 0 < x0) (j : Nat) :
+    aSeq x0 (j + 1) - 1 + vSeq x0 j
+      ≤ C * (nlog2 (uSeq x0 j) + 1)
+          * (nlog2 (aSeq x0 j + vSeq x0 j) + 1) := by
+  have hblk := orbit_reentry_block x0 hx hx0 j
+  have hu : 0 < uSeq x0 j := uSeq_pos x0 hx hx0 j
+  have hu' : 0 < uSeq x0 (j + 1) := uSeq_pos x0 hx hx0 (j + 1)
+  have hb := hB _ _ _ _ _ hblk hu hu'
+  have ha1 : 1 ≤ aSeq x0 j := by
+    show 1 ≤ climbLen (xSeq x0 j) + 1; omega
+  have e1 : aSeq x0 j - 1 + 1 = aSeq x0 j := by omega
+  rw [e1] at hb
+  exact hb
+
+/-- Uniform-in-depth form of the conditional bound. -/
+theorem reentry_bounded_all_of_baker (C : Nat) (hB : PadicLogBound C)
+    (x0 : Nat) (hx : x0 % 2 = 1) (hx0 : 0 < x0) :
+    ∀ j, aSeq x0 (j + 1) - 1 + vSeq x0 j
+      ≤ C * (nlog2 (uSeq x0 j) + 1)
+          * (nlog2 (aSeq x0 j + vSeq x0 j) + 1) :=
+  fun j => reentry_bounded_of_baker C hB x0 hx hx0 j
+
+/-- Corollary: the exit valuation alone is logarithmically bounded. -/
+theorem vSeq_le_of_baker (C : Nat) (hB : PadicLogBound C)
+    (x0 : Nat) (hx : x0 % 2 = 1) (hx0 : 0 < x0) (j : Nat) :
+    vSeq x0 j
+      ≤ C * (nlog2 (uSeq x0 j) + 1)
+          * (nlog2 (aSeq x0 j + vSeq x0 j) + 1) := by
+  have h := reentry_bounded_of_baker C hB x0 hx hx0 j
+  omega
+
+/-- Corollary: the next climb length alone is logarithmically bounded. -/
+theorem climb_len_le_of_baker (C : Nat) (hB : PadicLogBound C)
+    (x0 : Nat) (hx : x0 % 2 = 1) (hx0 : 0 < x0) (j : Nat) :
+    aSeq x0 (j + 1) - 1
+      ≤ C * (nlog2 (uSeq x0 j) + 1)
+          * (nlog2 (aSeq x0 j + vSeq x0 j) + 1) := by
+  have h := reentry_bounded_of_baker C hB x0 hx hx0 j
+  omega
+
+end BakerBound
+
+end CollatzEmriye.ChainStructure.Baker
+
