@@ -3,7 +3,7 @@
 This document records the exact analytic and formal gaps separating the verified **Collatz–Emriye** framework (`CollatzEmriye_L6_B.lean`, `lean/CollatzEmriye_L6_E_Bridge.lean`, `lean/CollatzEmriye_L6_B_Implications.lean`, `lean/CollatzEmriye_L6_Cantor_Ext.lean`, `verify_l6_e_gates.py`, `audit_l6_modules.py`, `index.html`) from a complete proof of the general Collatz (`3n + 1`) conjecture.
 
 ## Status Summary
-- **Verified / Sealed:** Local 2-adic mechanics, Mersenne tail collapse (`L5.5`), mod-16 partition / pointwise corridor descent (`L6-B` / `L6-C` with `code_sorry=0` across 9 Lean files), zero-float / rational gate scripts (`verify_l6_e_gates.py`), static audit (`audit_l6_modules.py`), and `SHA256SUMS.txt` / `LEDGER.md` integrity seals.
+- **Verified / Sealed:** Local 2-adic mechanics, Mersenne tail collapse (`L5.5`), mod-16 partition / pointwise corridor descent (`L6-B` / `L6-C`), plus the `work/` campaign layer — streak cylinder theorem ∀L, carry/re-entry chain, full LTE (both parities), Everett bijection (both directions), mod-512 sieve, capstone equivalence, Z2 streams — `code_sorry=0` across 17 Lean files; zero-float / rational gate scripts (`verify_l6_e_gates.py`), static audit (`audit_l6_modules.py`), and `SHA256SUMS.txt` / `LEDGER.md` integrity seals.
 - **Open / Unproved:** Global `L6` closure, full exclusion of zero-measure exceptional families, general infinite-step analytic bounds on conditional transitions, and the infinite-dimensional transfer-operator bridge (`r_ess <= 1733/2000 = 0.8665`).
 
 ---
@@ -25,7 +25,7 @@ This document records the exact analytic and formal gaps separating the verified
 ## 3. Gate `L6-E3`: Truncation-to-Operator RPF Bridge (`1733/2000`), Null Families & Emriye Bridge
 - **What is observed:**
   - Finite truncation profiles (`k = 8, 16, 24, 32, 48, 64, 128, 256, 512`) and null-family stress tests (`2^a - 1`, `2^a + 1`, `2^a - 3` for `a in {5, 8, 12, 16, 20, 24}`) show that finite-orbit empirical multipliers `3 * 2^(-v2_avg)` can remain above `0.8665` even when long `v2 = 1` streaks and `v2 >= 4` bursts occur—for instance `2^24 - 1` (`16777215`, `174` steps, `max_streak=23`, `break_ge3=[23:6, ge4:5]`, `emp_mult=0.908038`, `vs_rpf=+0.041538`), `2^5 - 1` (`31`, `emp_mult=0.911942`, `vs_rpf=+0.045442`), and `2^8 + 1` (`257`, `emp_mult=0.877965`, `vs_rpf=+0.011465`), while `2^24 - 3` (`16777213`, `emp_mult=0.857152`, `vs_rpf=-0.009348`) sits just below `0.8665`.
-  - Emriye bridge components (`ExoticFourSphere` and the 42-file `ZilberPinkHeights` collection) provide structural and zero-float links toward the `L6` threshold, without replacing an analytic operator proof.
+  - Emriye bridge components (`ExoticFourSphere` and the `ZilberPinkHeights` collection — external references, not present in this repo; see `work/REFEREE_AUDIT.md`) provide structural and zero-float links toward the `L6` threshold, without replacing an analytic operator proof. Per the referee audit the bridge currently contributes no verified Collatz content; `lean/CollatzConditionalBridges.lean` has been rebuilt on proved `work/` lemmas only.
 - **Required theorem:**
   1. Establish the Ruelle–Perron–Frobenius (RPF) essential spectral radius bound `r_ess(P) <= 1733/2000 (0.8665)` on an explicit function/Banach space and bound the truncation error between finite `k`-level approximations and the infinite-dimensional operator.
   2. Explicitly exclude zero-measure arithmetic/structural families (`2^a - 1`, `2^a + 1`, `2^a - 3`, and resonant sub-families) from generating non-trivial cycles or escaping orbits.
@@ -34,7 +34,7 @@ This document records the exact analytic and formal gaps separating the verified
 ---
 
 ## Next Engineering & Proof Steps
-1. Keep `CollatzEmriye_L6_B.lean` open obligations explicit (`4` axioms) while keeping all `9` Lean files at `code_sorry=0`.
+1. Keep `CollatzEmriye_L6_B.lean` open obligations explicit (`4` axioms) while keeping all `17` Lean files at `code_sorry=0`.
 2. Isolate the exact carry-dependence invariant needed to bound `Δ_2(r)` across repeated `3 (mod 4) <-> 1 (mod 4)` transitions (`L6-E1` / `L6-E2`).
 3. Keep external Lean problem graphs isolated to standalone files while maintaining synchronized `LEDGER.md` and `SHA256SUMS.txt` seals.
 
@@ -72,12 +72,15 @@ This document records the exact analytic and formal gaps separating the verified
 
 ### Proven (Lean 4 core, 0 sorry)
 - **`work/chain_structure.lean`** — the (*) system as a Lean object: `orbit_chain_exact` gives `2^{C_j}·u_j = 3^{A_j}·u_0 + B_j` UNCONDITIONALLY for every odd positive seed (re-encoding of the orbit, no divergence hypothesis). `exact_valuation`: `v2(3^{A_{j+1}}u_0+B_{j+1}) = C_{j+1}` exactly. `density_bound`: `3^{A_j} ≤ u_j·2^{C_j}`. `repay_dichotomy`: `v ≤ L+2` OR single exceptional class `3^{L+1}u ≡ 1 (mod 2^{L+2})`. `cylinder_unique`: `u_0` pinned to a unique class mod `2^{C_j}`. LTE odd case `v2(3^n−1)=1` for n odd.
-- **`work/minimal_counterexample.lean`** — sieve now reaches **mod 128**: `minimal_mod128` forces any minimal counterexample into 13 classes {27,31,39,47,63,71,79,91,95,103,111,123,127}.
-- **`work/everett_bijection.lean`** — length-k parity vector determines `x mod 2^k` (Everett injectivity direction).
+- **`work/minimal_counterexample.lean`** — sieve now reaches **mod 512**: `minimal_mod512` (38 survivor classes; no lifts die at mod 512 — descent needs `3^o < 512`, i.e. ≤5 odd steps, all survivors take ≥6). Earlier: `minimal_mod256` (19 classes), `minimal_mod128` (13 classes).
+- **`work/everett_bijection.lean`** — full bijection both directions: `everett_bijection` (length-k parity word determines `x mod 2^k`) and `everett_surj` (every word realized).
+- **`work/periodicity_core.lean`** — capstone `periodEqOfDivergence_proved`: `orbitUnbounded x ↔ ¬ eventuallyPeriodic (wordBit x)`, plus trichotomy `periodic word ⟺ orbitReturns ⟺ orbitBounded`.
+- **`work/z2_streams.lean`** — Z2 as compatible residue streams; `exists_z2_of_bits` (every bit sequence is a parity word of some z ∈ ℤ₂); `parityWordPrefix` + `cstepMod` well-definedness.
+- **`work/p1_obligations.lean`** — quantified gates `P1 ⟺ P1' ⟺ P1''` and the exact reduction `CollatzConjecture ⟸ P1 ∧ P2`, conversely `Collatz ⟹ P1`.
 
 ### Open core (unchanged, now sharper)
 - Divergence ⟺ infinite consistent (*) system on one `u_0 ∈ ℕ` ⟺ `ρ_par ∈ ℤ₂ \ ℕ` (Bernstein–Lagarias parity 2-adic irrational). All 2-adic obstructions are vacuous — every finite block word is realized; the wall is purely archimedean.
-- Next gates in flight: LTE even case `v2(3^n−1)=2+v2 n`, mod-256 sieve, `BakerV2Bound` as section hypothesis (p-adic Bugeaud–Laurent, never axiom), Everett surjectivity.
+- Gates since closed: LTE even case `v2(3^n−1)=2+v2 n` (`v2_three_pow_sub_one_even`), mod-256/512 sieves, `PadicLogBound` hypothesis section (never axiom), Everett surjectivity. Remaining leads: `OnesDensityBound` (López–Stoll: divergent orbit's parity word must have ones-density exactly log₃2), `DubickasComplexity` (>1.7095·L), `ShadowHeightBound` — see `work/BL_LITERATURE_2026.md`.
 
 ---
 

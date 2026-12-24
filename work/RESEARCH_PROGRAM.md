@@ -18,13 +18,13 @@
 
 ## İş Kuyruğu (öncelik sırasıyla)
 
-### Q1 — [READY] Stream-tabanlı ℤ₂ modülü (BL tam ifadesi için altyapı)
+### Q1 — [DONE 2026-12-24] Stream-tabanlı ℤ₂ modülü (BL tam ifadesi için altyapı)
 `work/z2_streams.lean` (yeni): `Z2 := { w : Nat → Nat // ∀ k, w(k+1) % 2^k = w k }` — uyumlu artıklar ailesi. Görevler: `Z2.ofNat`, `Z2.digits`, mod-2^k izdüşümü, `Q∞`'in bit-hesaplanabilirliği (`citer_add_pow2_mul` ile mod-2^k bağımlılığı), `Q∞` sürjeksiyonunun sonlu-önek diyagonal argümanı. **Kabul:** dosya 0 sorry derlenir; `everett_surj`'in sonsuz karşılığı en az bir ara lemma olarak ispatlanır. **Boyut:** ~250–400 satır.
 
-### Q2 — [READY] P1'e yönelik koşullu indirgeme zinciri
+### Q2 — [DONE 2026-12-24] P1'e yönelik koşullu indirgeme zinciri
 `work/conditional_p1.lean`: `PadicLogBound C` + ek makul hipotezler (ör. `RepayDensityBound`) altında `¬ orbitUnbounded` ispatı denemesi — zincirin hangi halkasının eksik kaldığını `OpenObligations`-tarzı `Prop` kayıtlarıyla belgele. Amaç: ispat değil, **minimal eksik halkanın makine-okunur listesi**. **Kabul:** en az bir zincir halkası ispatlı + kalan boşluklar isimli `Prop` olarak. **Boyut:** ~150–250 satır.
 
-### Q3 — [READY] Empirik P1 taraması
+### Q3 — [DONE 2026-12-24] Empirik P1 taraması
 `work/verify_p1_scan.py`: 2^24'e kadar tüm tohumlarda parite kelimesi periyot tespiti + `u_j` büyüme oranı `A_j/C_j` histogramı; `density_bound`'un `3^{A_j} ≤ u_j 2^{C_j}` doygunluk oranını ölç (ne kadar sıkı?). Çıktı: `work/P1_SCAN.md` + LEDGER. **Kabul:** 0 ihlal + istatistik tablosu.
 
 ### Q4 — [READY] mod-1024 eleği (sınır testi)
@@ -33,10 +33,10 @@ mod-512'de ölüm yoktu; mod-1024'te (k=10) ölüm olup olmadığını hesapla (
 ### Q5 — [BLOCKED→Q1] `Q∞` ℤ₂'de bijeksiyon + Φ formülü
 Q1 sonrası. `Φ(Σ2^{dᵢ}) = −Σ 2^{dᵢ}3^{−i−1}` (Bernstein formülü) — işaretli ℤ₂ değerleri gerekir; zorluk yüksek, önce Q1 raporu okunmalı.
 
-### Q6 — [READY] Periyodik kelime → çevrim yapısı (P2 tarafı)
+### Q6 — [DONE 2026-12-24] Periyodik kelime → çevrim yapısı (P2 tarafı)
 `periodicity_core.lean`'e ekle: `orbitReturns x` + başlangıç konumu periyot içinde → `orbitReturns (citer N x)` kalıtımı; minimal çevrim uzunluğu `P` için `3^s < 2^P` zorunluluğu (`iterate_word_identity` + `citer P y = y`'den `2^P y = 3^s y + c` ⇒ `(2^P−3^s)y = c` — işaret analizi). **Kabul:** `cycle_mult_bound : orbitReturns x → 3^{oddCount} < 2^P ∨ ...` şeklinde en az bir yeni teorem. **Boyut:** ~100–150 satır.
 
-### Q7 — [READY] LEDGER/README arkeolojisi
+### Q7 — [DONE 2026-12-24] LEDGER/README arkeolojisi
 `EMRIYE_BRIDGE_REV_20261208.md`, eski `AlpogeClosurePackage` referansları, `index.html` repo listesi — bayat isim/iddia taraması; hepsini ya güncelle ya "tarihsel kayıt" etiketiyle işaretle.
 
 ### Q8 — [HOLD] Zilber–Pink / aritmetik geometri köprüsü

@@ -1,4 +1,6 @@
 # COLLATZ-EMRİYE v6.9 — 08-12-2026 EMRİYE KÖPRÜSÜ (önceki adıyla Emriye) & ARİTMETİK GEOMETRİ KOŞULLU KÖPRÜSÜ
+
+> **HISTORICAL RECORD (2026-12-24):** The theorem names below (`TwoAdicClosureGate`, `NavierStokesRPFEnergyGate`, `AnglePathSpiralIsolationGate`, `l6_closure_conditional_reduction`, `energy_strict_contraction_beyond_skolem`) no longer exist — `lean/CollatzConditionalBridges.lean` was rebuilt after the referee audit; current gates are `TwoAdicCoprimalityGate`/`MinimalDescentGate`/`ParityCylinderGate`. Keep for provenance only.
 - **Tarih:** 2026-12-08 / 2026-12-09
 - **Durum:** AKTİF BİRİNCİL ÖNCELİK (İleri Seviye Formalizasyon Tamamlandı)
 - **Kaynak Koleksiyon:** 42 Dosyalık Lean 4 Aritmetik Geometri & Etkili Yükseklik Paketi

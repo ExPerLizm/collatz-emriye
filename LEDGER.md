@@ -633,3 +633,11 @@
 
 ## Seal Entry — 2026-12-15 (Research Program established)
 - **work/RESEARCH_PROGRAM.md:** standing daily program — 120-min cycle (read ledger → one queue item → compile+seal+push → next READY), weekly rhythm (Mon/Wed/Fri Lean proofs, Tue/Thu lit+empirical, Sat audit-only, Sun reformulation), queue Q1–Q8 with acceptance criteria. P1/P2 open core referenced unchanged.
+
+## [2026-12-24] Research Program — Cycle 1 Seals
+- [CERTIFIED] work/z2_streams.lean: Z2 residue streams; exists_z2_of_bits (every bit sequence realized as parity word) — 0 sorry.
+- [CERTIFIED] work/p1_obligations.lean: P1 iff P1' iff P1'' (all machine-checked); CollatzConjecture <= P1 ∧ P2, and Collatz => P1 — 0 sorry.
+- [CERTIFIED] work/cycle_bounds.lean: cycle_denominator_bound (positive P-cycle => 3^s < 2^P), cycle_eq_div (x = B/(2^P-3^s)), cycle_small_periods (P<=3 => P=2, x in {1,2}) — 0 sorry.
+- [EMPIRICAL] work/empirical_scan.py over 2^20 seeds: parity 8/12-bit windows saturate (256/256, 4096/4096) — no short-window obstruction detected; drift mean ~0.67-2.0 v2/step.
+- [AUDIT] work/Q7_AUDIT.md: 18 rows flagged, 14 fixed (portal BL overclaim relabelled in 4 languages, CI periodicity_core.olean, stale counts).
+- [LITERATURE] work/BL_LITERATURE_2026.md: strongest importable leads — Lopez-Stoll ones-density = log_3 2; Dubickas complexity > 1.7095 L; shadow-height bound (unrefereed). No mechanism known to close P1 pointwise.

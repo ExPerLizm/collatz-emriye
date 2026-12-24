@@ -42,6 +42,7 @@ jobs:
           LEAN="$HOME/.elan/bin/lean"
           "$LEAN" -o work/everett_bijection.olean work/everett_bijection.lean
           "$LEAN" -o work/minimal_counterexample.olean work/minimal_counterexample.lean
+          LEAN_PATH="$(pwd)" "$LEAN" -o work/periodicity_core.olean work/periodicity_core.lean
           for f in *.lean lean/*.lean work/*.lean; do
             echo "=== Compiling $f ==="
             LEAN_PATH="$(pwd)" "$LEAN" "$f"

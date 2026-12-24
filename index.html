@@ -86,7 +86,7 @@
     <div class="pill">LTE tam: <strong>v₂(3ⁿ−1) = 1 (tek) / 2+v₂n (çift)</strong></div>
     <div class="pill">Capstone: <strong>ıraksama ⟺ non-periyodik parite kelimesi (TEOREM)</strong></div>
     <div class="pill open">Uniform E1: <strong>FALSIFIED (3^{L+1}/2^{L+2} → ∞)</strong></div>
-    <div class="pill open">Açık çekirdek: <strong>⟺ Bernstein–Lagarias Periyodisite Sanısı</strong></div>
+    <div class="pill open">Açık çekirdek: <strong>ıraksama ⟺ non-periyodik kelime (ispatlı) · literatür karşılığı: BL Periyodisite Sanısı</strong></div>
   </div>
 
   <div class="grid">
@@ -130,7 +130,7 @@
       <div>
         <span class="badge open">OPEN CORE &bull; E=mc²</span>
         <h3 id="t-c4-h">Emriye Eşiği: ρ ∈ ℤ₂ \ ℕ₊</h3>
-        <p id="t-c4-p">Iraksayan tohum, iç içe −1 silindir zincirinin tekil ℤ₂ noktası ρ'dir. Lean'de ispatlı: ıraksama ⟺ non-periyodik parite kelimesi ⟺ Bernstein–Lagarias Periyodisite Sanısı (1996).</p>
+        <p id="t-c4-p">Iraksayan tohum, iç içe −1 silindir zincirinin tekil ℤ₂ noktası ρ'dir. Lean'de ispatlı: ıraksama ⟺ non-periyodik parite kelimesi. Literatür karşılığı (Lean-ispatlı değil): Bernstein–Lagarias Periyodisite Sanısı'nın (1996) ℕ-kısıtı.</p>
       </div>
       <div class="formula">orbitUnbounded &lt;=&gt; &not;eventuallyPeriodic(word) &bull; proved: periodEqOfDivergence</div>
     </div>
@@ -262,6 +262,9 @@
         <li><strong>work/chain_structure.lean</strong> — (*) özdeşliği, cylinder_unique, LTE tam, Baker hipotez iskeleti (0 sorry)</li>
         <li><strong>work/everett_bijection.lean</strong> — Everett/Terras bijeksiyonu çift yön: Z/2^k ↔ {0,1}^k (0 sorry)</li>
         <li><strong>work/periodicity_core.lean</strong> — CAPSTONE: ıraksama ⟺ non-periyodik parite kelimesi (0 sorry)</li>
+        <li><strong>work/z2_streams.lean</strong> — ℤ₂ kalıntı akışları, exists_z2_of_bits (0 sorry)</li>
+        <li><strong>work/p1_obligations.lean</strong> — P1⟺P1'⟺P1'' kapıları, Collatz ⟸ P1∧P2 indirgemesi (0 sorry)</li>
+        <li><strong>work/cycle_bounds.lean</strong> — çevrim payda sınırı 3^s&lt;2^P, küçük periyotlar (0 sorry)</li>
         <li><strong>work/minimal_counterexample.lean</strong> — min-cex inişi, mod-512 elek (38 sınıf), 2-döngü yok (0 sorry)</li>
         <li><strong>CollatzEmriye_L6_B.lean + lean/*.lean</strong> — L6-B çekirdek, Emriye köprüsü, mod-16 koridor</li>
         <li><strong>verify_*.py</strong> — 524K tohum, 10.5M silindir denklik, 25.8M carry olayı</li>
@@ -285,7 +288,7 @@
   <div class="panel" style="margin-top:20px;">
     <h2 id="t-open-h">Açık Araştırma Sınırları</h2>
     <p id="t-open-p" style="font-size:13.5px;color:var(--muted);margin:0;">
-      Bu çalışma genel Collatz sanısının tamamlanmış ispatını iddia etmez. Uniform E1 çürütülmüştür; silindir teoremi, taşıma zinciri, Everett bijeksiyonu, tam LTE, mod-512 eleği ve capstone eşdeğerliliği Lean 4'te ispatlıdır. Lean-ispatlı capstone: ıraksama ⟺ parite kelimesinin sonuçta-periyodik olmaması — açık çekirdek tam olarak Bernstein–Lagarias Periyodisite Sanısı'na (CJM 1996) eşdeğerdir; literatür denetimi Baker/yoğunluk araçlarının noktasal olarak kıramayacağını yapısal sebeplerle doğrular.
+      Bu çalışma genel Collatz sanısının tamamlanmış ispatını iddia etmez. Uniform E1 çürütülmüştür; silindir teoremi, taşıma zinciri, Everett bijeksiyonu, tam LTE, mod-512 eleği ve capstone eşdeğerliliği Lean 4'te ispatlıdır. Lean-ispatlı capstone: ıraksama ⟺ parite kelimesinin sonuçta-periyodik olmaması — açık çekirdek literatürde Bernstein–Lagarias Periyodisite Sanısı'nın (CJM 1996) ℕ-kısıtı olarak bilinir; literatür denetimi Baker/yoğunluk araçlarının noktasal olarak kıramayacağını yapısal sebeplerle doğrular.
     </p>
   </div>
 
@@ -303,7 +306,7 @@ const dict = {
     c2h: "Blok & Yeniden-Giriş Zinciri", c2p: "x+1 = 2^{L+1}u ⇒ h^L(x) = 2·3^L u − 1; çıkış v = 1 + v₂(3^{L+1}u−1). Sonraki seri ≥L′ ise u tek sınıfa kilitlenir.",
     c3h: "Uniform Sürüklenme Öldü", c3p: "x = 2^{L+1}−1 (L çift) v₂=2 ile çıkar; net çarpan 3^{L+1}/2^{L+2} → ∞. E1 yalnız a.e./yoğunluk formunda yaşar.",
     c5h: "Minimal Karşı-Örnek Eleği", c5p: "Minimal karşı-örnek tek ve ≡ 3 (mod 4); Lean eleği mod-512'ye ulaştı — yalnız 38 sınıf hayatta. Asıl 1- ve 2-döngü yok.",
-    c4h: "Emriye Eşiği: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Lean'de ispatlı: ıraksama ⟺ non-periyodik parite kelimesi ⟺ Bernstein–Lagarias Periyodisite Sanısı (1996).",
+    c4h: "Emriye Eşiği: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Lean'de ispatlı: ıraksama ⟺ non-periyodik parite kelimesi. Literatür karşılığı: BL Periyodisite Sanısı'nın (1996) ℕ-kısıtı.",
     c6h: "Parite Bijeksiyonu + LTE", c6p: "Uzunluk-k parite kelimesi ⟺ benzersiz sınıf mod 2^k (çift yön). LTE 3 tabanında tam: v₂(3ⁿ−1) = 1 (n tek), 2+v₂n (n çift).",
     s1h: "Simülasyon 1 — Tek Yörünge Laboratuvarı (Syracuse / v₂ / Δ₂)",
     s2h: "Simülasyon 2 — Topluluk Simülatörü (i.i.d. v₂, silindir oranları)",
@@ -314,7 +317,7 @@ const dict = {
     s6sub: "Lean-ispatlı capstone: orbitUnbounded ⟺ parite kelimesi sonuçta-periyodik değil. Tohumun parite bitleri ve periyot araması.",
     run: "Analiz Et",
     openh: "Açık Araştırma Sınırları",
-    openp: "Bu çalışma genel Collatz sanısının tamamlanmış ispatını iddia etmez. Uniform E1 çürütülmüştür (x=2^{L+1}−1 ailesi, net çarpan 3^{L+1}/2^{L+2}→∞); silindir teoremi, taşıma zinciri ve minimal-karşı-örnek eleği Lean 4'te ispatlıdır. Açık çekirdek: ıraksayan bir yörüngenin tekil ℤ₂ limit noktası ρ'nin pozitif tam sayı olamayacağının dışlanması (noktasal eküdağılım); ayrıca E3 için 1733/2000 RPF sabitinin analitik türetimi yerine p(s)=1/(2^{s+1}−1) basınç formülü önerilmiştir.",
+    openp: "Bu çalışma genel Collatz sanısının tamamlanmış ispatını iddia etmez. Uniform E1 çürütülmüştür; silindir teoremi, taşıma zinciri, Everett bijeksiyonu, tam LTE, mod-512 eleği ve capstone eşdeğerliliği Lean 4'te ispatlıdır. Lean-ispatlı capstone: ıraksama ⟺ parite kelimesinin sonuçta-periyodik olmaması — açık çekirdek literatürde Bernstein–Lagarias Periyodisite Sanısı'nın (CJM 1996) ℕ-kısıtı olarak bilinir.",
     guesth: "Araştırma Notları & Ziyaretçi Defteri", guestb: "Not Ekle",
     repoh: "Açık Kaynak Doğrulama & Çekirdek Dosyaları", repop: "GitHub deposundaki (ExPerLizm/collatz-emriye) Lean 4 çekirdekleri ve doğrulama betikleri bu sayfadaki simülasyonlarla aynı teoremleri mühürler:"
   },
@@ -324,7 +327,7 @@ const dict = {
     c2h: "Block & Re-Entry Carry Chain", c2p: "x+1 = 2^{L+1}u ⇒ h^L(x) = 2·3^L u − 1; exit v = 1 + v₂(3^{L+1}u−1). A next streak ≥L′ locks u into a single residue class.",
     c3h: "Uniform Drift Falsified", c3p: "x = 2^{L+1}−1 (L even) exits at v₂=2; net factor 3^{L+1}/2^{L+2} → ∞. E1 survives only in a.e./density form.",
     c5h: "Minimal Counterexample Sieve", c5p: "A minimal counterexample is odd and ≡ 3 (mod 4); the Lean sieve now reaches mod-512 — only 38 classes survive. No nontrivial 1- or 2-cycle.",
-    c4h: "Emriye Threshold: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Proved in Lean: divergence iff the parity word is not eventually periodic iff the Bernstein–Lagarias Periodicity Conjecture (1996).",
+    c4h: "Emriye Threshold: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Proved in Lean: divergence iff the parity word is not eventually periodic. Literature correspondence (not Lean-proved): the ℕ-restriction of the Bernstein–Lagarias Periodicity Conjecture (1996).",
     c6h: "Parity Bijection + LTE", c6p: "Length-k parity word iff unique class mod 2^k (both directions). LTE for base 3 complete: v₂(3ⁿ−1) = 1 (n odd), 2+v₂n (n even).",
     s1h: "Simulation 1 — Single-Orbit Laboratory (Syracuse / v₂ / Δ₂)",
     s2h: "Simulation 2 — Ensemble Simulator (i.i.d. v₂, cylinder rates)",
@@ -335,7 +338,7 @@ const dict = {
     s6sub: "Lean-proved capstone: orbitUnbounded iff parity word not eventually periodic. Live parity bits and period search for your seed.",
     run: "Run Analysis",
     openh: "Open Research Boundaries",
-    openp: "This work does not claim a completed proof of the general Collatz conjecture. Uniform E1 is falsified; the cylinder theorem, carry chain, Everett bijection, complete LTE, the mod-512 sieve and the capstone equivalence are proved in Lean 4. Proved capstone: divergence iff the parity word is not eventually periodic — the open core is provably equivalent to the Bernstein–Lagarias Periodicity Conjecture (CJM 1996); literature audit confirms no Baker/density mechanism can break it pointwise.",
+    openp: "This work does not claim a completed proof of the general Collatz conjecture. Uniform E1 is falsified; the cylinder theorem, carry chain, Everett bijection, complete LTE, the mod-512 sieve and the capstone equivalence are proved in Lean 4. Proved capstone: divergence iff the parity word is not eventually periodic — the open core corresponds, as a literature identification, to the ℕ-restriction of the Bernstein–Lagarias Periodicity Conjecture (CJM 1996); literature audit confirms no Baker/density mechanism can break it pointwise.",
     guesth: "Research Notes & Visitor Log", guestb: "Post Note",
     repoh: "Open-Source Verification & Core Files", repop: "The Lean 4 cores and verification scripts in ExPerLizm/collatz-emriye seal the same theorems these simulations exhibit:"
   },
@@ -345,7 +348,7 @@ const dict = {
     c2h: "Block- & Wiedereintritts-Kette", c2p: "x+1 = 2^{L+1}u ⇒ h^L(x) = 2·3^L u − 1; Austritt v = 1 + v₂(3^{L+1}u−1). Nächste Folge ≥L′ fixiert u auf eine Restklasse.",
     c3h: "Uniformer Drift widerlegt", c3p: "x = 2^{L+1}−1 (L gerade) endet mit v₂=2; Nettofaktor 3^{L+1}/2^{L+2} → ∞. E1 gilt nur fast-überall.",
     c5h: "Minimales-Gegenbeispiel-Sieb", c5p: "Ein minimales Gegenbeispiel ist ungerade, ≡ 3 (mod 4); das Lean-Sieb erreicht nun mod-512 — nur 38 Klassen überleben. Keine echten 1-/2-Zyklen.",
-    c4h: "Emriye-Schwelle: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "In Lean bewiesen: Divergenz gdw. nicht schließlich-periodisches Paritätswort gdw. Bernstein–Lagarias-Periodizitätsvermutung (1996).",
+    c4h: "Emriye-Schwelle: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "In Lean bewiesen: Divergenz gdw. nicht schließlich-periodisches Paritätswort. Literatur-Entsprechung (nicht Lean-bewiesen): die ℕ-Einschränkung der Bernstein–Lagarias-Periodizitätsvermutung (1996).",
     c6h: "Paritätsbijektion + LTE", c6p: "Paritätswort der Länge k gdw. eindeutige Klasse mod 2^k (beide Richtungen). LTE für Basis 3 vollständig: v₂(3ⁿ−1) = 1 (n ungerade), 2+v₂n (n gerade).",
     s1h: "Simulation 1 — Einzelorbit-Labor (Syracuse / v₂ / Δ₂)",
     s2h: "Simulation 2 — Ensemble-Simulator (i.i.d. v₂, Zylinderraten)",
@@ -356,7 +359,7 @@ const dict = {
     s6sub: "In Lean bewiesen: orbitUnbounded gdw. Paritätswort nicht schließlich periodisch. Live-Bits und Periodensuche.",
     run: "Analysieren",
     openh: "Offene Forschungsgrenzen",
-    openp: "Diese Arbeit beansprucht keinen vollständigen Beweis. Uniformes E1 ist widerlegt; Zylindersatz, Carry-Kette, Everett-Bijektion, vollständiges LTE, mod-512-Sieb und die Capstone-Äquivalenz sind in Lean 4 bewiesen. Bewiesener Kern: Divergenz gdw. nicht schließlich-periodisches Paritätswort — beweisbar äquivalent zur Bernstein–Lagarias-Periodizitätsvermutung (CJM 1996).",
+    openp: "Diese Arbeit beansprucht keinen vollständigen Beweis. Uniformes E1 ist widerlegt; Zylindersatz, Carry-Kette, Everett-Bijektion, vollständiges LTE, mod-512-Sieb und die Capstone-Äquivalenz sind in Lean 4 bewiesen. Bewiesener Kern: Divergenz gdw. nicht schließlich-periodisches Paritätswort — literaturseitig identifiziert mit der ℕ-Einschränkung der Bernstein–Lagarias-Periodizitätsvermutung (CJM 1996).",
     guesth: "Forschungsnotizen & Gästebuch", guestb: "Eintrag speichern",
     repoh: "Open-Source-Verifikation & Kerndateien", repop: "Die Lean-4-Kerne und Prüfskripte in ExPerLizm/collatz-emriye siegeln dieselben Sätze wie diese Simulationen:"
   },
@@ -366,7 +369,7 @@ const dict = {
     c2h: "Цепь блоков и повторного входа", c2p: "x+1 = 2^{L+1}u ⇒ h^L(x) = 2·3^L u − 1; выход v = 1 + v₂(3^{L+1}u−1). Следующая серия ≥L′ фиксирует u в одном классе.",
     c3h: "Равномерный дрейф опровергнут", c3p: "x = 2^{L+1}−1 (L чётное) выходит с v₂=2; множитель 3^{L+1}/2^{L+2} → ∞. E1 живёт только почти всюду.",
     c5h: "Сито минимального контрпримера", c5p: "Минимальный контрпример нечётен и ≡ 3 (mod 4); сито в Lean теперь доходит до mod-512 — выживают 38 классов. Истинных 1-/2-циклов нет.",
-    c4h: "Порог Emriye: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Доказано в Lean: расходимость тогда и только тогда, когда слово чётности не в конечном счёте периодично — эквивалентно гипотезе Бернштейна–Лагариаса (1996).",
+    c4h: "Порог Emriye: ρ ∈ ℤ₂ \\ ℕ₊", c4p: "Доказано в Lean: расходимость тогда и только тогда, когда слово чётности не в конечном счёте периодично. Литературный аналог (не доказан в Lean): ℕ-ограничение гипотезы Бернштейна–Лагариаса (1996).",
     c6h: "Биекция чётности + LTE", c6p: "Слово чётности длины k эквивалентно единственному классу mod 2^k (оба направления). LTE для основания 3 полное: v₂(3ⁿ−1) = 1 (n неч.), 2+v₂n (n чёт.).",
     s1h: "Симуляция 1 — Лаборатория одной орбиты (Syracuse / v₂ / Δ₂)",
     s2h: "Симуляция 2 — Ансамбль (i.i.d. v₂, цилиндрические доли)",
@@ -377,7 +380,7 @@ const dict = {
     s6sub: "Доказано в Lean: orbitUnbounded эквивалентно непериодичности слова чётности. Биты и поиск периода для вашего зерна.",
     run: "Анализ",
     openh: "Открытые границы исследования",
-    openp: "Работа не заявляет полного доказательства. Равномерное E1 опровергнуто; теорема о цилиндрах, цепь переноса, биекция Эверетта, полное LTE, сито mod-512 и капстоун-эквивалентность доказаны в Lean 4. Доказанный капстоун: расходимость эквивалентна непериодичности слова чётности — открытое ядро равносильно гипотезе Бернштейна–Лагариаса (CJM 1996).",
+    openp: "Работа не заявляет полного доказательства. Равномерное E1 опровергнуто; теорема о цилиндрах, цепь переноса, биекция Эверетта, полное LTE, сито mod-512 и капстоун-эквивалентность доказаны в Lean 4. Доказанный капстоун: расходимость эквивалентна непериодичности слова чётности — открытое ядро литературно отождествляется с ℕ-ограничением гипотезы Бернштейна–Лагариаса (CJM 1996).",
     guesth: "Заметки и гостевая книга", guestb: "Добавить заметку",
     repoh: "Открытая верификация и файлы", repop: "Ядра Lean 4 и скрипты в ExPerLizm/collatz-emriye запечатывают те же теоремы, что показывают симуляции:"
   }
